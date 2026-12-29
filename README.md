@@ -8,8 +8,18 @@
 
 A video-to-workflow platform that turns demonstrated business processes into evidence-linked, reviewable and testable automations.
 
-![FlowForge project cover](docs/assets/cover.png)
+![FlowForge project cover](docs/assets/cover.gif)
 
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=nextjs,react,ts,nodejs,python,fastapi,supabase,postgres,docker,git" alt="Next.js, React, TypeScript, Node.js, Python, FastAPI, Supabase, PostgreSQL, Docker and Git">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Temporal-0f172a?style=flat-square&logo=temporal&logoColor=white" alt="Temporal">
+  <img src="https://img.shields.io/badge/FFmpeg-286b32?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg">
+  <img src="https://img.shields.io/badge/Ollama-planned-555555?style=flat-square&logo=ollama&logoColor=white" alt="Ollama planned">
+  <img src="https://img.shields.io/badge/n8n-export%20planned-ea4b71?style=flat-square&logo=n8n&logoColor=white" alt="n8n export planned">
+</p>
 ![Development](https://img.shields.io/badge/Status-Active%20development-2563eb?style=flat-square)
 ![Product](https://img.shields.io/badge/Product-AI%20Workflow%20Platform-0f172a?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Architecture-Local%20first-0f766e?style=flat-square)
