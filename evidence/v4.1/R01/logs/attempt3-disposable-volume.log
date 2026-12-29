@@ -1,0 +1,35 @@
+R01 disposable-volume proof 2026-12-23T16:26:29.6198427+06:00
+disposable stack created from a brand-new volume (not the project volume); state captured before teardown:
+ffprobe_auth_FlowForge | Up 51 seconds | []
+ffprobe_db_FlowForge | Up 55 seconds (healthy) | [5432/tcp -> 127.0.0.1:54322]
+ffprobe_inbucket_FlowForge | Up 55 seconds (healthy) | [8025/tcp -> 127.0.0.1:54324]
+ffprobe_kong_FlowForge | Up 51 seconds (healthy) | [8000/tcp -> 127.0.0.1:54321]
+ffprobe_rest_FlowForge | Up 51 seconds | [3000/tcp -> :0]
+
+roles created by supabase/init/db-init.sh:
+anon,authenticated,authenticator,service_role,supabase_auth_admin
+ Container ffprobe_kong_FlowForge Stopping 
+ Container ffprobe_inbucket_FlowForge Stopping 
+ Container ffprobe_kong_FlowForge Stopped 
+ Container ffprobe_kong_FlowForge Removing 
+ Container ffprobe_kong_FlowForge Removed 
+ Container ffprobe_auth_FlowForge Stopping 
+ Container ffprobe_rest_FlowForge Stopping 
+ Container ffprobe_rest_FlowForge Stopped 
+ Container ffprobe_rest_FlowForge Removing 
+ Container ffprobe_auth_FlowForge Stopped 
+ Container ffprobe_auth_FlowForge Removing 
+ Container ffprobe_rest_FlowForge Removed 
+ Container ffprobe_inbucket_FlowForge Stopped 
+ Container ffprobe_inbucket_FlowForge Removing 
+ Container ffprobe_auth_FlowForge Removed 
+ Container ffprobe_db_FlowForge Stopping 
+ Container ffprobe_inbucket_FlowForge Removed 
+ Container ffprobe_db_FlowForge Stopped 
+ Container ffprobe_db_FlowForge Removing 
+ Container ffprobe_db_FlowForge Removed 
+ Volume ffprobe_ffprobe_db Removing 
+ Network ffprobe_default Removing 
+ Volume ffprobe_ffprobe_db Removed 
+ Network ffprobe_default Removed 
+disposable volume removed; project volume untouched

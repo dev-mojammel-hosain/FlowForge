@@ -1,0 +1,52 @@
+﻿  26542 services/api/app/ir.py
+  18296 services/api/app/flows.py
+  18031 services/api/app/routers/flows.py
+  26920 services/api/app/review.py
+   9664 services/api/app/routers/review.py
+  17524 services/api/app/capability_schema.py
+  37592 services/api/app/proposals.py
+   3178 services/api/app/main.py
+   4743 services/api/app/dependencies.py
+   5502 services/api/app/auth.py
+  18044 services/api/app/accounts.py
+   2905 services/api/app/db.py
+   5044 services/api/app/errors.py
+  12787 services/api/app/config.py
+   8079 services/api/tests/test_ir.py
+   4049 services/api/tests/test_ir_route.py
+  22819 services/api/tests/test_review.py
+  10432 services/api/tests/conftest.py
+   6385 apps/web/src/lib/api/flows.ts
+   4246 apps/web/src/lib/api/review.ts
+   3209 apps/web/src/lib/api/client.ts
+   7389 apps/web/src/lib/review-payload.ts
+   5982 apps/web/src/lib/evidence-rules.ts
+  16387 apps/web/src/motion/inventory.ts
+node : node:fs:1794
+At line:1 char:1
++ node -e "const fs=require('fs');for(const f of ['services/api/app/ir. ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:fs:1794:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  const stats = binding.stat(
+                        ^
+
+Error: ENOENT: no such file or directory, stat 'E:\workstation\Personal 
+Projects\FlowForge\packages\contracts\src\ir\index.ts'
+    at Object.statSync (node:fs:1794:25)
+    at [eval]:1:1023
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3 {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'E:\\workstation\\Personal Projects\\FlowForge\\packages\\contracts\\src\\ir\\index.ts'
+}
+
+Node.js v24.21.0

@@ -1,0 +1,103 @@
+{
+  "batch": "B02",
+  "generatedAt": "2026-12-23T10:29:52.570Z",
+  "profile": "LOCAL_ZERO",
+  "host": "127.0.0.1",
+  "doctor": {
+    "ok": true,
+    "counts": {
+      "pass": 8,
+      "warn": 1,
+      "fail": 0,
+      "defer": 4
+    },
+    "checks": [
+      {
+        "id": "node",
+        "group": "core",
+        "status": "pass"
+      },
+      {
+        "id": "npm",
+        "group": "core",
+        "status": "pass"
+      },
+      {
+        "id": "docker",
+        "group": "core",
+        "status": "pass"
+      },
+      {
+        "id": "supabase",
+        "group": "core",
+        "status": "pass"
+      },
+      {
+        "id": "temporal",
+        "group": "core",
+        "status": "pass"
+      },
+      {
+        "id": "python",
+        "group": "core",
+        "status": "pass"
+      },
+      {
+        "id": "ffmpeg",
+        "group": "media",
+        "status": "defer"
+      },
+      {
+        "id": "ollama",
+        "group": "inference",
+        "status": "defer"
+      },
+      {
+        "id": "ports",
+        "group": "core",
+        "status": "pass"
+      },
+      {
+        "id": "postgres",
+        "group": "core",
+        "status": "warn"
+      },
+      {
+        "id": "bindings",
+        "group": "core",
+        "status": "defer"
+      },
+      {
+        "id": "disk",
+        "group": "core",
+        "status": "pass"
+      },
+      {
+        "id": "optionalModel",
+        "group": "inference",
+        "status": "defer"
+      }
+    ]
+  },
+  "started": [
+    "temporal",
+    "supabase"
+  ],
+  "restarted": [
+    "temporal",
+    "supabase"
+  ],
+  "temporal": {
+    "reachableAfterStart": true,
+    "reachableAfterRestart": true,
+    "dbFile": "data/temporal/temporal-dev.db",
+    "dbBytesBefore": 757760,
+    "dbBytesAfter": 757760,
+    "persistent": true
+  },
+  "supabase": {
+    "reachableAfterStart": true,
+    "reachableAfterRestart": true
+  },
+  "stopped": true
+}

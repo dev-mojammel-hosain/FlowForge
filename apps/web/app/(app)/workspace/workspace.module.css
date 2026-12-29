@@ -1,0 +1,465 @@
+/*
+ * D03 workspace canvas.
+ *
+ * One reading column, hairline sections, and a dense table where the mono
+ * columns right-align so revisions and timestamps can be compared down the
+ * page. No container card around the list.
+ */
+
+.page {
+  display: grid;
+  gap: var(--spacing-28);
+  max-width: var(--layout-content);
+}
+
+.intro {
+  display: grid;
+  gap: var(--spacing-8);
+  max-width: var(--layout-reading);
+}
+
+.eyebrow {
+  color: var(--text-tertiary);
+}
+
+.lead {
+  max-width: 62ch;
+}
+
+.panel {
+  display: grid;
+  gap: var(--spacing-16);
+  padding-top: var(--spacing-24);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.panelHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  flex-wrap: wrap;
+}
+
+.panelMeta {
+  color: var(--text-tertiary);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+}
+
+.emptyState {
+  display: grid;
+  gap: var(--spacing-8);
+  max-width: 64ch;
+  padding: var(--spacing-20);
+  border: 1px dashed var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+}
+
+.emptyBody {
+  max-width: 58ch;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--border-strong);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+}
+
+.table th {
+  text-align: left;
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  font-weight: var(--type-label-weight);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  padding: var(--spacing-8) var(--spacing-12);
+  border-bottom: 1px solid var(--border-hairline);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--spacing-8) var(--spacing-12);
+  height: var(--size-row);
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: middle;
+}
+
+.table tr:hover td {
+  background: var(--surface-raised);
+}
+
+/* Revision and last-change columns compare down the page. */
+.table th:nth-child(3),
+.table th:nth-child(4),
+.table td:nth-child(3),
+.table td:nth-child(4) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th:nth-child(3),
+.table td:nth-child(3) {
+  width: 88px;
+}
+
+.table th:nth-child(4),
+.table td:nth-child(4) {
+  width: 180px;
+}
+
+.table th:nth-child(5),
+.table td:nth-child(5) {
+  width: 264px;
+}
+
+.tableEmpty {
+  color: var(--text-secondary);
+}
+
+/* §2 · Header action, notices and the search toolbar --------------------- */
+
+.retryLink {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  padding: 0 var(--spacing-16);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  color: var(--intent-primary);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  transition: background-color var(--motion-control) var(--ease-out);
+}
+
+.retryLink:hover {
+  background: var(--surface-neutral);
+}
+
+.createForm {
+  display: grid;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-16);
+  padding: var(--spacing-16);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  max-width: 520px;
+}
+
+.formActions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  flex-wrap: wrap;
+}
+
+.commandMessage {
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  color: var(--text-tertiary);
+  min-height: 16px;
+}
+
+.commandMessage[data-tone='ok'] {
+  color: var(--intent-primary);
+}
+
+.commandMessage[data-tone='error'] {
+  color: var(--intent-destructive);
+}
+
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  flex-wrap: wrap;
+}
+
+.searchForm {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.searchLabel {
+  color: var(--text-tertiary);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-wrap: wrap;
+}
+
+.searchInput {
+  min-height: var(--size-touch);
+  min-width: 240px;
+  padding: 0 var(--spacing-12);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--surface-editor);
+  color: var(--text-primary);
+  font-size: var(--type-body-size);
+  transition: border-color var(--motion-state) var(--ease-out);
+}
+
+.searchInput::placeholder {
+  color: var(--text-tertiary);
+}
+
+.searchInput:hover {
+  border-color: var(--text-secondary);
+}
+
+.searchInput:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-light);
+  outline-offset: 1px;
+  border-color: var(--focus-light);
+}
+
+.searchButton {
+  min-height: var(--size-touch);
+  padding: 0 var(--spacing-16);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-editor);
+  color: var(--text-primary);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  transition:
+    background-color var(--motion-control) var(--ease-out),
+    border-color var(--motion-control) var(--ease-out);
+}
+
+.searchButton:hover {
+  background: var(--surface-neutral);
+  border-color: var(--border-control);
+}
+
+.clearSearch {
+  min-height: var(--size-touch);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--spacing-8);
+  color: var(--intent-primary);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.countLine {
+  color: var(--text-tertiary);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+}
+
+.listNotice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-subtle);
+  border-left-width: 2px;
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+}
+
+.listNotice[data-tone='error'] {
+  background: var(--intent-destructive-subtle);
+  border-color: color-mix(in srgb, var(--intent-destructive) 36%, var(--intent-destructive-subtle));
+  border-left-color: var(--intent-destructive);
+  color: var(--intent-destructive);
+}
+
+.flowName {
+  font-weight: var(--type-label-weight);
+}
+
+.sampleTag {
+  margin-left: var(--spacing-8);
+  padding: 0 var(--spacing-8);
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--intent-question) 28%, var(--intent-question-subtle));
+  background: var(--intent-question-subtle);
+  color: var(--intent-question);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  font-weight: var(--type-label-weight);
+  white-space: nowrap;
+}
+
+/* §3 · Rename controls and the reset dialog ------------------------------- */
+
+.renameBlock {
+  display: grid;
+  gap: var(--spacing-4);
+  justify-items: start;
+}
+
+.rename {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.renameSummary {
+  min-height: var(--size-touch);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--spacing-8);
+  border-radius: var(--radius-control);
+  color: var(--intent-primary);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  cursor: pointer;
+  transition: background-color var(--motion-control) var(--ease-out);
+}
+
+.renameSummary:hover {
+  background: var(--surface-neutral);
+}
+
+.renameForm {
+  display: grid;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  min-width: 260px;
+}
+
+.dialog {
+  width: min(92vw, 480px);
+  max-width: 480px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.dialog::backdrop {
+  background: var(--scrim);
+}
+
+.dialogPanel {
+  display: grid;
+  gap: var(--spacing-12);
+  padding: var(--spacing-24);
+  background: var(--surface-editor);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elevation-popover);
+}
+
+.dialogHint {
+  color: var(--text-secondary);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-8);
+  padding-top: var(--spacing-4);
+}
+
+.panelEnter {
+  animation: ff-panel-in var(--motion-panel) var(--ease-out) both;
+}
+
+.panelExit {
+  animation: ff-panel-out var(--motion-exit) var(--ease-in) both;
+}
+
+@keyframes ff-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-travel-panel));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ff-panel-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(var(--motion-travel));
+  }
+}
+
+/* §4 · Reflow ------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .page {
+    gap: var(--spacing-20);
+  }
+
+  .panel {
+    padding-top: var(--spacing-16);
+  }
+
+  .searchInput {
+    min-width: 0;
+    flex: 1 1 180px;
+  }
+
+  .table th:nth-child(5),
+  .table td:nth-child(5) {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panelEnter,
+  .panelExit {
+    animation: none;
+    transform: none;
+  }
+}
+
+
+
+.editCell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  align-items: flex-start;
+}
+
+.editorLink {
+  color: var(--intent-primary);
+  font: 500 var(--type-label-size) / var(--type-label-line) Inter, system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorLink:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-light);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}

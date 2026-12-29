@@ -1,0 +1,58 @@
+{
+  "batch": "B04",
+  "run": "e8bb7205b19fded8",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-17T12:38:27.591Z",
+  "checks": [
+    {
+      "name": "tenant migrations apply twice in disposable databases",
+      "assertions": [
+        "every migration applies to two throwaway databases and both catalogs are identical"
+      ],
+      "command": "node scripts/db/migrations.mjs",
+      "exitCode": 0,
+      "testsRun": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1408,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "catalog tenant isolation and F-066",
+      "assertions": [
+        "catalog discovery covers every app table with forced RLS and policies, no browser grants, no public functions, plus constraints and role behavior"
+      ],
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2721,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "direct Supabase access matrix",
+      "assertions": [
+        "publishable key and a signed-in user cannot read or write tenant tables or list private objects, while the FastAPI path answers"
+      ],
+      "command": "node scripts/db/direct-access.mjs",
+      "exitCode": 0,
+      "testsRun": 11,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 4348,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 3,
+    "testsRun": 13,
+    "skipped": 0,
+    "durationMs": 8477
+  }
+}

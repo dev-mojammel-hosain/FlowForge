@@ -1,0 +1,56 @@
+{
+  "batch": "B08",
+  "generatedAt": "2026-12-23T12:50:15.831Z",
+  "checks": [
+    {
+      "name": "the sample is a labelled, non-executable fixture",
+      "ok": true
+    },
+    {
+      "name": "no control can trigger an effect from a draft",
+      "ok": true,
+      "detail": "0 control(s)"
+    },
+    {
+      "name": "a created draft appears in the tenant list",
+      "ok": true,
+      "detail": "Refund intake 203758"
+    },
+    {
+      "name": "the name search returns the matching workflow",
+      "ok": true
+    },
+    {
+      "name": "a search with no match says so instead of showing an empty table",
+      "ok": true
+    },
+    {
+      "name": "the second tab renames under the current revision",
+      "ok": true
+    },
+    {
+      "name": "the stale form reports a conflict and offers a reload",
+      "ok": true
+    },
+    {
+      "name": "the refused rename wrote nothing",
+      "ok": true
+    },
+    {
+      "name": "sample reset 1 completed",
+      "ok": true
+    },
+    {
+      "name": "sample reset 2 completed",
+      "ok": true
+    },
+    {
+      "name": "two resets kept the user’s own workflow untouched",
+      "ok": true
+    }
+  ],
+  "totals": {
+    "checks": 11,
+    "passed": 11
+  }
+}

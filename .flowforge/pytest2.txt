@@ -1,0 +1,70 @@
+﻿api = <httpx.AsyncClient object at 0x00000118A2EC0190>
+tenant_db = 'postgresql://postgres:postgres@127.0.0.1:54322/ff_test_tenant_6b799cfadc'
+signing_key = <cryptography.hazmat.bindings._rust.openssl.ec.ECPrivateKey object at 0x00000118A2A796F0>
+
+    async def test_scenario_typed_values_currency_and_immutable_version(
+        api: httpx.AsyncClient, tenant_db: str, signing_key: ec.EllipticCurvePrivateKey
+    ) -> None:
+        owner_id, workspace_id, flow_id = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+        seed_workspace(tenant_db, workspace_id=workspace_id, owner_id=owner_id, name="Typed Workspace")
+        seed_flow(tenant_db, workspace_id, owner_id, flow_id, invoice_graph())
+        owner = bearer(mint_access_token(signing_key, user_id=owner_id))
+        assert (await api.post("/api/v1/session/open", headers=owner)).status_code == 200
+        base = f"/api/v1/workspaces/{workspace_id}/flows/{flow_id}/scenarios"
+    
+        cases = (
+            ("pasted expression", invoice_inputs(**{"bill.invoice_id": "${7*7}"}), "inputs.bill.invoice_id", "untrusted_expression"),
+            ("template expression", invoice_inputs(**{"bill.supplier_code": "{{secret}}"}), "inputs.bill.supplier_code", "untrusted_expression"),
+            ("float money", invoice_inputs(**{"bill.amount_minor": 1250.5}), "inputs.bill.amount_minor", "wrong_type"),
+            ("boolean money", invoice_inputs(**{"bill.amount_minor": True}), "inputs.bill.amount_minor", "wrong_type"),
+            ("unknown field", invoice_inputs(**{"bill.total": 1}), "inputs.bill.total", "unknown_field"),
+            ("short currency", invoice_inputs(**{"bill.currency": "usd"}), "inputs.bill.currency", "invalid_currency"),
+            ("bad date", invoice_inputs(**{"bill.issue_date": "08/12/2026"}), "inputs.bill.issue_date", "invalid_pattern"),
+        )
+        for label, inputs, field, code in cases:
+            refused = await api.post(f"{base}", json={"name": label, "inputs": inputs}, headers=owner)
+            assert refused.status_code == 422, f"{label}: {refused.text}"
+            issues = refused.json()["error"]["field_issues"]
+            assert any(issue["field"] == field and issue["code"] == code for issue in issues), f"{label}: {issues}"
+    
+        # A currency that differs from the policy stops before any effect is expected.
+        mismatched = await api.post(
+            f"{base}",
+            json={"name": "euro sample", "inputs": invoice_inputs(**{"bill.currency": "EUR"})},
+            headers=owner,
+        )
+        assert mismatched.status_code == 201, mismatched.text
+        expected = mismatched.json()["expected"]
+>       assert expected["status"] == "blocked" and expected["reason"] == "currency_mismatch"
+E       AssertionError: assert ('blocked' == 'blocked'
+E         
+E           blocked and 'missing_input' == 'currency_mismatch'
+E         
+E         - currency_mismatch
+E         + missing_input)
+
+tests\test_scenarios.py:226: AssertionError
+---------------------------- Captured stderr call -----------------------------
+{"ts":1798100987.868,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","request_id":"01ee27393d734b4b9fef703316717a03","method":"POST","path":"/api/v1/session/open","status":200,"duration_ms":32.7,"has_query":false}
+{"ts":1798100987.992,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","request_id":"e562061dd88e42faa1d38c8a414ea5b9","method":"POST","path":"/api/v1/workspaces/9a09b58b-3915-4e3d-90bd-622e54fdf3ec/flows/b1d2ff8b-c736-4c3e-8847-e9f9cbf6bb2c/scenarios","status":422,"duration_ms":123.0,"has_query":false}
+{"ts":1798100988.027,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","request_id":"2f95ef32123546a2892e66ac3f67036a","method":"POST","path":"/api/v1/workspaces/9a09b58b-3915-4e3d-90bd-622e54fdf3ec/flows/b1d2ff8b-c736-4c3e-8847-e9f9cbf6bb2c/scenarios","status":422,"duration_ms":33.8,"has_query":false}
+{"ts":1798100988.061,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","request_id":"90819a025cfa440187a403cc6771487a","method":"POST","path":"/api/v1/workspaces/9a09b58b-3915-4e3d-90bd-622e54fdf3ec/flows/b1d2ff8b-c736-4c3e-8847-e9f9cbf6bb2c/scenarios","status":422,"duration_ms":33.2,"has_query":false}
+{"ts":1798100988.094,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","request_id":"ad58edc458e047d7b921a65b1323b8cd","method":"POST","path":"/api/v1/workspaces/9a09b58b-3915-4e3d-90bd-622e54fdf3ec/flows/b1d2ff8b-c736-4c3e-8847-e9f9cbf6bb2c/scenarios","status":422,"duration_ms":32.2,"has_query":false}
+{"ts":1798100988.129,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","request_id":"70638e536f4246a68126ee9e87187d17","method":"POST","path":"/api/v1/workspaces/9a09b58b-3915-4e3d-90bd-622e54fdf3ec/flows/b1d2ff8b-c736-4c3e-8847-e9f9cbf6bb2c/scenarios","status":422,"duration_ms":33.8,"has_query":false}
+{"ts":1798100988.174,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","request_id":"864e17be743b4c0092d01de4fa600c4d","method":"POST","path":"/api/v1/workspaces/9a09b58b-3915-4e3d-90bd-622e54fdf3ec/flows/b1d2ff8b-c736-4c3e-8847-e9f9cbf6bb2c/scenarios","status":422,"duration_ms":44.1,"has_query":false}
+{"ts":1798100988.226,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","request_id":"8b808bb956994aa49d47eb5b0db72d67","method":"POST","path":"/api/v1/workspaces/9a09b58b-3915-4e3d-90bd-622e54fdf3ec/flows/b1d2ff8b-c736-4c3e-8847-e9f9cbf6bb2c/scenarios","status":422,"duration_ms":50.4,"has_query":false}
+{"ts":1798100988.284,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","request_id":"a318070bd08d4f7c9011fb394e0c722e","method":"POST","path":"/api/v1/workspaces/9a09b58b-3915-4e3d-90bd-622e54fdf3ec/flows/b1d2ff8b-c736-4c3e-8847-e9f9cbf6bb2c/scenarios","status":201,"duration_ms":57.1,"has_query":false}
+------------------------------ Captured log call ------------------------------
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+=========================== short test summary info ===========================
+FAILED tests/test_scenarios.py::test_scenario_expectations_boundaries_and_operator_change
+FAILED tests/test_scenarios.py::test_scenario_typed_values_currency_and_immutable_version
+2 failed, 4 passed in 2.79s

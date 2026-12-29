@@ -1,0 +1,24 @@
+{
+  "batch": "B07",
+  "generatedAt": "2026-12-28T13:12:55.204Z",
+  "scanned": {
+    "files": 28,
+    "directory": "apps/web/.next/static"
+  },
+  "publishableKeyInBundle": false,
+  "findings": [],
+  "checks": [
+    {
+      "name": "no service-role key or role name in the client bundle",
+      "ok": true
+    },
+    {
+      "name": "no tenant database URL in the client bundle",
+      "ok": true
+    },
+    {
+      "name": "no literal bearer token or private key in the client bundle",
+      "ok": true
+    }
+  ]
+}

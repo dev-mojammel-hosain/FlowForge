@@ -1,0 +1,72 @@
+{
+  "batch": "B06",
+  "run": "987647008184d977",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-17T14:27:02.276Z",
+  "checks": [
+    {
+      "name": "D01 token and motion inventory",
+      "assertions": [
+        "every D01 colour, type, spacing and motion variable is mirrored exactly; every component file and text role has one inventory entry with trigger, tier, reduced fallback and a named browser test"
+      ],
+      "command": "node --test --test-reporter=tap apps/web/tests/inventory.test.mjs apps/web/tests/tokens.test.mjs",
+      "exitCode": 0,
+      "testsRun": 12,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 213,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "web foundation strict typecheck",
+      "assertions": [
+        "the Next.js App Router app, primitives and browser tests typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node node_modules/typescript/bin/tsc -p apps/web/tsconfig.json --noEmit",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1583,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "web production build",
+      "assertions": [
+        "next build compiles the Node-runtime App Router foundation without errors and keeps the gallery development-only"
+      ],
+      "command": "node scripts/web/build.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 4383,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "component gallery browser proof",
+      "assertions": [
+        "Playwright visits every gallery variant with keyboard and touch sizes, proves no hydration error or invisible SSR text, checks tooltip, dialog focus, tabs, dropdown, rows, progress and reduced motion, compares light and dark screenshots and records sanitized traces"
+      ],
+      "command": "node scripts/web/run-e2e.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 32021,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 4,
+    "testsRun": 12,
+    "skipped": 0,
+    "durationMs": 38200
+  }
+}

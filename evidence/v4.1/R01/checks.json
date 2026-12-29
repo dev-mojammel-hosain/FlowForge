@@ -1,0 +1,47 @@
+{
+  "item": "R01",
+  "checks": [
+    {
+      "name": "npm test — whole Node suite, including the loopback binding policy",
+      "command": "npm test",
+      "exitCode": 0,
+      "evidence": "logs/attempt3-node-test.log"
+    },
+    {
+      "name": "provider origin policy — 77 parser, settings, redirect and proxy checks",
+      "command": "services/api/.venv/Scripts/python.exe -m pytest tests/test_local_origin.py -q (cwd services/api)",
+      "exitCode": 0,
+      "evidence": "logs/attempt3-origin-pytest.log"
+    },
+    {
+      "name": "live bindings — every published port on 127.0.0.1, no non-loopback answer",
+      "command": "node scripts/local/verify-bindings.mjs",
+      "exitCode": 0,
+      "evidence": "logs/attempt3-verify-bindings.log"
+    },
+    {
+      "name": "B02 replay — lifecycle, doctor preflight and the live start/restart probe",
+      "command": "npm run check -- B02",
+      "exitCode": 0,
+      "evidence": "logs/attempt3-b02-replay.log"
+    },
+    {
+      "name": "B14 replay — catalog, tenant migrations, RLS isolation, build and secret scan",
+      "command": "npm run check -- B14",
+      "exitCode": 0,
+      "evidence": "logs/attempt3-b14-replay.log"
+    },
+    {
+      "name": "auth chain — signup, ES256 password grant, JWKS publication, PostgREST",
+      "command": "node scripts/local/verify-auth.mjs",
+      "exitCode": 0,
+      "evidence": "logs/attempt3-auth-smoke.log"
+    },
+    {
+      "name": "disposable fresh volume — bootstrap roles and containers on a brand-new database",
+      "command": "docker compose -f data/run/compose-probe.yaml --project-name ffprobe up -d --wait, then psql role check, then down -v",
+      "exitCode": 0,
+      "evidence": "logs/attempt3-disposable-volume.log"
+    }
+  ]
+}

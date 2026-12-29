@@ -1,0 +1,30 @@
+﻿        owner = bearer(mint_access_token(signing_key, user_id=owner_id))
+        viewer = bearer(mint_access_token(signing_key, user_id=viewer_id))
+        assert (await api.post("/api/v1/session/open", headers=owner)).status_code == 200
+        assert (await api.post("/api/v1/session/open", headers=viewer)).status_code == 200
+        base = f"/api/v1/workspaces/{workspace_id}/flows/{flow_id}/scenarios"
+        scenarios_url = f"/api/v1/workspaces/{workspace_id}/scenarios"
+    
+        preview = await api.post(f"{base}/preview", json={"inputs": invoice_inputs()}, headers=owner)
+        assert preview.status_code == 200, preview.text
+        body = preview.json()
+        assert body["expected"]["status"] == "evaluated"
+        assert body["expected"]["rows"] == 1 and body["expected"]["messages"] == 0
+        assert body["expected"]["path"][-1] == "end"
+        condition = body["condition"]
+>       assert condition["node"] == "large" and condition["ref"] == "bill.amount_minor"
+               ^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests\test_scenarios.py:83: TypeError
+---------------------------- Captured stderr call -----------------------------
+{"ts":1798101039.021,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","request_id":"1b1d4fdcaca84ec0aecdd11898027011","method":"POST","path":"/api/v1/session/open","status":200,"duration_ms":35.4,"has_query":false}
+{"ts":1798101039.032,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","request_id":"464a156bd9e64136a8d8c3bd699990c2","method":"POST","path":"/api/v1/session/open","status":200,"duration_ms":9.8,"has_query":false}
+{"ts":1798101039.169,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","request_id":"5151f39b07d2440bb15c686bedb3c09a","method":"POST","path":"/api/v1/workspaces/9f134101-ed7b-42f9-8273-d1be4b7a08b3/flows/c3cf63ff-424a-44f5-9ee5-59196acba2bc/scenarios/preview","status":200,"duration_ms":136.3,"has_query":false}
+------------------------------ Captured log call ------------------------------
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+=========================== short test summary info ===========================
+FAILED tests/test_scenarios.py::test_scenario_expectations_boundaries_and_operator_change
+1 failed, 2 passed in 1.85s

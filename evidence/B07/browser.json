@@ -1,0 +1,17 @@
+{
+  "batch": "B07",
+  "generatedAt": "2026-12-23T12:51:35.632Z",
+  "baseURL": "http://127.0.0.1:3100",
+  "signedInVia": "local Supabase password grant through the server action",
+  "checks": [
+    {
+      "name": "reduced motion removes the panel animation",
+      "ok": true,
+      "detail": "none"
+    }
+  ],
+  "totals": {
+    "checks": 1,
+    "passed": 1
+  }
+}

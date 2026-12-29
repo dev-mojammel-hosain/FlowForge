@@ -1,0 +1,1 @@
+﻿- [ ] B18 | BLOCKED | Persistent simulation and recovery | 2026-12-24T10:58:29.375Z Prerequisite repair R06 is pending and gated at B18; B18 was started out of v41 dispatch order at 16:57 Dhaka before the 17:00 cutoff and no B18 work was performed. Resume action: run node .flowforge/v41.mjs next, complete R06, then restart B18 with a fresh run.

@@ -1,0 +1,6 @@
+﻿ok - the FastAPI boundary answers on loopback before the browser runs (127.0.0.1:8013)
+ok - a synthetic local Supabase account exists for the proof
+  Ô£ô  1 apps\web\tests\editor.spec.ts:95:1 ÔÇ║ the editor edits the compiled draft by keyboard and saves typed scenarios (18.9s)
+ok - the requested Playwright slice passed (exit 0)
+ok - every browser assertion in the evidence report recorded a pass (25 checks)
+SIGN-IN PROOF PASS: 4 orchestration facts, 25 browser checks

@@ -1,0 +1,72 @@
+{
+  "batch": "B02",
+  "run": "97cd20c1f77b7d1b",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-17T11:45:29.755Z",
+  "checks": [
+    {
+      "name": "local service profile",
+      "assertions": [
+        "loopback-only hosts, distinct ports, private data directories, a secret-free environment sample and pinned core and deferred tool groups"
+      ],
+      "command": "node --test --test-reporter=tap tests/local-profile.test.mjs",
+      "exitCode": 0,
+      "testsRun": 7,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 190,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "doctor preflight behavior",
+      "assertions": [
+        "actionable output for a missing core tool, a stopped Docker daemon, a busy port, an unavailable optional model, low or unmeasured disk and an outdated tool"
+      ],
+      "command": "node --test --test-reporter=tap tests/local-doctor.test.mjs tests/local-detect.test.mjs",
+      "exitCode": 0,
+      "testsRun": 16,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 313,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "local service lifecycle",
+      "assertions": [
+        "idempotent start, recorded-pid stop that preserves the dev database, restart persistence and actionable missing-tool failures"
+      ],
+      "command": "node --test --test-reporter=tap tests/local-services.test.mjs",
+      "exitCode": 0,
+      "testsRun": 13,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 222,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "live local services readiness and restart probe",
+      "assertions": [
+        "Supabase and the persistent Temporal dev server answer after start and after a restart with the same non-empty dev database"
+      ],
+      "command": "node scripts/local/verify-services.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 51239,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 4,
+    "testsRun": 36,
+    "skipped": 0,
+    "durationMs": 51964
+  }
+}

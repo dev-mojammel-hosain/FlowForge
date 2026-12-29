@@ -1,0 +1,92 @@
+{
+  "batch": "B16",
+  "generatedAt": "2026-12-23T16:56:28.281Z",
+  "baseURL": "http://127.0.0.1:3100",
+  "signedInVia": "local Supabase password grant through the server action",
+  "checks": [
+    {
+      "name": "the signed-in review route renders the studio and the stored transcript",
+      "ok": true
+    },
+    {
+      "name": "adjacent identical observations merge and uncovered intervals appear as gaps",
+      "ok": true,
+      "detail": "3 observations, 2 gaps"
+    },
+    {
+      "name": "the merged row carries its merged count badge",
+      "ok": true
+    },
+    {
+      "name": "the same-origin stream reports the real analysis state with its transport label",
+      "ok": true
+    },
+    {
+      "name": "clicking the entered total opens its exact interval at 00:00",
+      "ok": true
+    },
+    {
+      "name": "clicking the 01:53 correction moves the playhead to 01:53.0",
+      "ok": true
+    },
+    {
+      "name": "the first citation chip seeks to 00:41.0",
+      "ok": true
+    },
+    {
+      "name": "the keyboard ArrowRight seeks forward by five seconds",
+      "ok": true
+    },
+    {
+      "name": "the comparison question shows and the equality row is unresolved before a choice",
+      "ok": true
+    },
+    {
+      "name": "choosing “$1,000 or more” resolves only the equality row to notify",
+      "ok": true
+    },
+    {
+      "name": "a strict greater-than changes only the equality row",
+      "ok": true
+    },
+    {
+      "name": "the answer is confirmed with its rule chip and provenance message",
+      "ok": true
+    },
+    {
+      "name": "the regeneration diff shows the locked destination and the changed comparison",
+      "ok": true
+    },
+    {
+      "name": "a status refresh keeps the playhead and the selected line in place",
+      "ok": true
+    },
+    {
+      "name": "a refresh adds no duplicate rows",
+      "ok": true
+    },
+    {
+      "name": "the confirmed answer survives a full reload",
+      "ok": true
+    },
+    {
+      "name": "the 768 layout reflows without horizontal scrolling",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "the 390 layout reflows without horizontal scrolling",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "reduced motion sets the playhead transition to the 1 ms token",
+      "ok": true,
+      "detail": "0.001s"
+    }
+  ],
+  "totals": {
+    "checks": 19,
+    "passed": 19
+  }
+}

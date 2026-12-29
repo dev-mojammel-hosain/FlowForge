@@ -1,0 +1,642 @@
+/* Workflow list editor (D07). Every value comes from tokens.css. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  max-width: var(--layout-content);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  max-width: var(--layout-reading);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: var(--type-eyebrow-tracking);
+}
+
+.lead {
+  margin: 0;
+}
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-20);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-panel);
+  background: var(--surface-editor);
+}
+
+.retryLink {
+  color: var(--intent-primary);
+  font: 500 var(--type-label-size) / var(--type-label-line) Inter, system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  align-self: flex-start;
+  min-height: var(--size-touch);
+  display: inline-flex;
+  align-items: center;
+}
+
+.retryLink:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-light);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-control);
+}
+
+.editorRoot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+/* Two-pane composition: 280 px navigator, the inspector, and the evidence drawer. */
+.editor {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 300px;
+  column-gap: var(--spacing-24);
+  align-items: start;
+}
+
+.columnHead {
+  text-transform: uppercase;
+  letter-spacing: var(--type-eyebrow-tracking);
+  margin: 0 0 var(--spacing-12);
+}
+
+.navigator {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 0;
+  transition:
+    opacity var(--motion-panel) var(--ease-out),
+    transform var(--motion-panel) var(--ease-out);
+}
+
+.stepList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.stepItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: var(--size-touch);
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-control) var(--ease-out);
+}
+
+.stepItem:hover {
+  background: var(--surface-neutral);
+}
+
+.stepItem[aria-current='step'] {
+  border-color: var(--border-control);
+  background: var(--surface-editor);
+}
+
+.stepItem:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-light);
+  outline-offset: 1px;
+}
+
+.stepLabel {
+  font: 500 var(--type-label-size) / var(--type-label-line) Inter, system-ui, sans-serif;
+}
+
+.stepOp {
+  font: 400 var(--type-caption-size) / var(--type-caption-line) 'IBM Plex Mono', ui-monospace, monospace;
+  color: var(--text-tertiary);
+}
+
+.navHint {
+  margin: var(--spacing-12) 0 0;
+}
+
+.inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  min-width: 0;
+  border-left: 1px solid var(--border-hairline);
+  padding-left: var(--spacing-24);
+  transition:
+    opacity var(--motion-panel) var(--ease-out),
+    transform var(--motion-panel) var(--ease-out);
+}
+
+.back {
+  display: none;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-height: var(--size-touch);
+  padding: 0 var(--spacing-8);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+  background: var(--surface-editor);
+  color: var(--intent-primary);
+  font: 500 var(--type-label-size) / var(--type-label-line) Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.back:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-light);
+  outline-offset: 1px;
+}
+
+.inspectorHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+}
+
+.opLine {
+  margin: var(--spacing-4) 0 0;
+}
+
+.opVersion {
+  color: var(--text-tertiary);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding-top: var(--spacing-12);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.blockHead {
+  text-transform: uppercase;
+  letter-spacing: var(--type-eyebrow-tracking);
+  margin: 0;
+  color: var(--text-tertiary);
+}
+
+.bindingList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.binding {
+  display: grid;
+  grid-template-columns: 14px auto minmax(0, 1fr);
+  column-gap: var(--spacing-8);
+  row-gap: 2px;
+  align-items: center;
+  padding: var(--spacing-4) var(--spacing-12);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.shape {
+  width: 10px;
+  height: 10px;
+  background: var(--text-tertiary);
+  display: inline-block;
+}
+
+.shape[data-shape='diamond'] {
+  transform: rotate(45deg);
+  background: var(--intent-primary);
+}
+
+.shape[data-shape='square'] {
+  background: var(--text-secondary);
+}
+
+.shape[data-shape='key'] {
+  border-radius: 50%;
+  background: var(--intent-question);
+}
+
+.shape[data-shape='pill'] {
+  width: 14px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--text-secondary);
+}
+
+.shape[data-shape='ring'] {
+  border-radius: 50%;
+  border: 2px solid var(--intent-destructive);
+  background: transparent;
+}
+
+.bindingLabel {
+  font: 500 var(--type-label-size) / var(--type-label-line) Inter, system-ui, sans-serif;
+}
+
+.bindingPath {
+  font: 400 var(--type-mono-size) / var(--type-mono-line) 'IBM Plex Mono', ui-monospace, monospace;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.bindingDetail {
+  grid-column: 2 / -1;
+  margin: 0;
+}
+
+.choiceSet {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.choiceSet legend {
+  padding: 0;
+  margin-bottom: var(--spacing-4);
+}
+
+.choiceRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-height: var(--size-touch);
+  padding: 0 var(--spacing-12);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-editor);
+  font: 500 var(--type-label-size) / var(--type-label-line) Inter, system-ui, sans-serif;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-control) var(--ease-out),
+    background-color var(--motion-control) var(--ease-out);
+}
+
+.choice[data-checked='true'] {
+  border-color: var(--border-control);
+  background: var(--intent-success-subtle);
+}
+
+.choice:focus-within {
+  outline: var(--focus-ring-width) solid var(--focus-light);
+  outline-offset: 1px;
+}
+
+.choice input:focus-visible {
+  outline: none;
+}
+
+.moneyRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  max-width: 280px;
+}
+
+.fieldLabel {
+  color: var(--text-secondary);
+}
+
+.moneyInput,
+.textInput {
+  min-height: var(--size-touch);
+  padding: 0 var(--spacing-12);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--surface-editor);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.moneyInput:focus-visible,
+.textInput:focus-visible,
+.select:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-light);
+  outline-offset: 1px;
+}
+
+.moneyInput[aria-invalid='true'],
+.textInput[aria-invalid='true'] {
+  border-color: var(--intent-destructive);
+}
+
+.hint {
+  margin: 0;
+}
+
+.fieldError {
+  margin: 0;
+  color: var(--intent-destructive);
+  font: 500 var(--type-caption-size) / var(--type-caption-line) Inter, system-ui, sans-serif;
+}
+
+.boundaryTable {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 480px;
+  margin-top: var(--spacing-8);
+}
+
+.boundaryTable caption {
+  text-align: left;
+  margin-bottom: var(--spacing-4);
+}
+
+.boundaryTable th,
+.boundaryTable td {
+  padding: var(--spacing-4) var(--spacing-12);
+  border-bottom: 1px solid var(--border-hairline);
+  text-align: left;
+}
+
+.boundaryTable th:nth-child(2),
+.boundaryTable td.numeric {
+  text-align: right;
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.affectedRow {
+  background: var(--intent-success-subtle);
+  transition: background-color var(--motion-state) var(--ease-out);
+}
+
+.select {
+  min-height: var(--size-touch);
+  max-width: 320px;
+  padding: 0 var(--spacing-12);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--surface-editor);
+  color: var(--text-primary);
+  font: 400 var(--type-body-size) / var(--type-body-line) Inter, system-ui, sans-serif;
+}
+
+.diagnostics {
+  border: 1px solid var(--intent-destructive);
+  border-radius: var(--radius-panel);
+  background: var(--intent-destructive-subtle);
+  padding: var(--spacing-12) var(--spacing-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.diagnostics ul {
+  margin: 0;
+  padding-left: var(--spacing-16);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  align-items: center;
+}
+
+.saveStatus {
+  margin: 0;
+  min-height: var(--type-label-line);
+}
+
+.identity {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+}
+
+.evidence {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  min-width: 0;
+  border-left: 1px solid var(--border-hairline);
+  padding-left: var(--spacing-20);
+}
+
+.evidenceList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.evidenceItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding-bottom: var(--spacing-12);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.timecodes {
+  margin: 0;
+}
+
+.segmentRefs {
+  margin: 0;
+}
+
+.conflict {
+  border: 1px solid var(--intent-question);
+  border-radius: var(--radius-panel);
+  background: var(--intent-question-subtle);
+  padding: var(--spacing-16) var(--spacing-20);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  align-items: flex-start;
+}
+
+.scenarios {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: var(--spacing-20) var(--spacing-24);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-panel);
+  background: var(--surface-editor);
+}
+
+.scenariosHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.scenarioStatus {
+  margin: 0;
+  min-height: var(--type-label-line);
+}
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.scenarioTable {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 640px;
+}
+
+.scenarioTable th,
+.scenarioTable td {
+  padding: var(--spacing-8) var(--spacing-12);
+  border-bottom: 1px solid var(--border-hairline);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.scenarioTable td.numeric {
+  text-align: right;
+}
+
+.rowActions {
+  display: flex;
+  gap: var(--spacing-8);
+  flex-wrap: wrap;
+}
+
+.scenarioForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding-top: var(--spacing-16);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-12) var(--spacing-16);
+}
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
+.fieldGrid > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+.boundaryGen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding-top: var(--spacing-16);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.boundaryControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--spacing-12);
+}
+
+.boundaryControls > label {
+  flex-basis: 100%;
+}
+
+.boundaryControls > input {
+  max-width: 240px;
+}
+
+.runBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  align-items: flex-start;
+  padding-top: var(--spacing-16);
+  border-top: 1px solid var(--border-hairline);
+}
+
+/* 1280: the navigator narrows and the evidence drawer moves under the editor. */
+@media (max-width: 1279px) {
+  .editor {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .evidence {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--border-hairline);
+    padding-left: 0;
+    padding-top: var(--spacing-16);
+  }
+}
+
+/* 1024 and below: the inspector replaces the navigator as an accessible detail view. */
+@media (max-width: 1023px) {
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--spacing-16);
+  }
+
+  .editor[data-detail='false'] .inspector,
+  .editor[data-detail='false'] .evidence {
+    display: none;
+  }
+
+  .editor[data-detail='true'] .navigator {
+    display: none;
+  }
+
+  .inspector {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .back {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .fieldGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scenarios {
+    padding: var(--spacing-16);
+  }
+}
+
+/* Reduced motion: the tokens already collapse every tier to 1 ms and travel to 0. */

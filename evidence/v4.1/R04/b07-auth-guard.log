@@ -1,0 +1,40 @@
+﻿TAP version 13
+# Subtest: the return path allowlist keeps only implemented destinations
+ok 1 - the return path allowlist keeps only implemented destinations
+  ---
+  duration_ms: 1.4008
+  type: 'test'
+  ...
+# Subtest: open-redirect and traversal inputs fall back to the default
+ok 2 - open-redirect and traversal inputs fall back to the default
+  ---
+  duration_ms: 0.2407
+  type: 'test'
+  ...
+# Subtest: auth failures never enumerate accounts and stay actionable
+ok 3 - auth failures never enumerate accounts and stay actionable
+  ---
+  duration_ms: 0.3258
+  type: 'test'
+  ...
+# Subtest: the command list contains only implemented destinations
+ok 4 - the command list contains only implemented destinations
+  ---
+  duration_ms: 1.014
+  type: 'test'
+  ...
+# Subtest: the cross-tab session signal carries no identity
+ok 5 - the cross-tab session signal carries no identity
+  ---
+  duration_ms: 0.5022
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 199.7902

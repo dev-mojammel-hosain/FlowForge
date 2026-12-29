@@ -1,0 +1,7 @@
+﻿Temporal worker probe (sanitized)
+Date: 2026-12-18 (Asia/Dhaka)
+Server: 127.0.0.1:7233 (self-hosted Temporal dev server)
+Workflow: AnalysisWorkflow
+Activity: observe_window
+Queues: b12-control-probe, b12-analysis-probe (probe only)
+Result: worker registered and connected to 127.0.0.1:7233

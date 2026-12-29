@@ -1,0 +1,128 @@
+{
+  "batch": "B13",
+  "run": "b0af2d6d848ae788",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-18T15:21:27.582Z",
+  "checks": [
+    {
+      "name": "timestamped observation pipeline (F-015)",
+      "assertions": [
+        "F-015 a real silent clip is decoded with FFmpeg presentation timestamps and scene cuts plus regular anchors select bounded representative frames, ordered visual segments land within the source duration and near the hand-labeled 3 s and 6 s cuts, every frame reference exists on disk, a nine-second silent clip reports an empty speech track, a narrated clip reports speech unavailable without inventing narration, an audio-only source stops as unsupported_stream with no segments, an undecodable file is refused before a job, the timeline is guarded and paged, foreign scope is a neutral 404 and a withdrawn consent blocks the next read; a local OCR fixture proves masked text, raw references and text segments"
+      ],
+      "command": "node scripts/api/run-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 28998,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "offline asset manifest keeps FFmpeg pinned",
+      "assertions": [
+        "the provisioned FFmpeg build carries an exact digest, a missing or unpinned asset stays unavailable, a mismatch blocks the profile and a path cannot escape the offline root"
+      ],
+      "command": "node --test --test-reporter=tap tests/offline-assets.test.mjs",
+      "exitCode": 0,
+      "testsRun": 5,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 173,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "tenant migrations apply twice with segment and observation tables",
+      "assertions": [
+        "all twelve migrations apply to two throwaway databases with identical catalogs covering ordered segments, observations and the analysis model and availability columns"
+      ],
+      "command": "node scripts/db/migrations.mjs",
+      "exitCode": 0,
+      "testsRun": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2263,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "catalog isolation for observation tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including segments and observations, while the worker can read the source and both decisions"
+      ],
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 5063,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including the timeline and segment read routes"
+      ],
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1926,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "observation surface strict typecheck",
+      "assertions": [
+        "the signed-in surfaces and the analysis event-stream route typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node node_modules/typescript/bin/tsc -p apps/web/tsconfig.json --noEmit",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1602,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "web production build",
+      "assertions": [
+        "next build compiles the guarded workspace routes and the analysis event stream on the Node runtime without errors"
+      ],
+      "command": "node scripts/web/build.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 4511,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node scripts/web/secret-scan.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1818,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 8,
+    "testsRun": 7,
+    "skipped": 0,
+    "durationMs": 46354
+  }
+}

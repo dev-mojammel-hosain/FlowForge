@@ -1,0 +1,58 @@
+{
+  "batch": "B03",
+  "generatedAt": "2026-12-17T12:16:22.404Z",
+  "host": "127.0.0.1",
+  "apiPort": 8000,
+  "databaseDownPort": 8099,
+  "checks": [
+    {
+      "name": "liveness answers with a typed envelope and the caller request id",
+      "ok": true,
+      "detail": "HTTP 200, request_id b03-live-request-01"
+    },
+    {
+      "name": "a generated request id is a 32 character hex id echoed in the header",
+      "ok": true,
+      "detail": "id d48d63faecb54fdbbe35980bf4e49998"
+    },
+    {
+      "name": "malformed JSON becomes a 400 json_invalid envelope",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "name": "a foreign origin is rejected with 403 origin_denied",
+      "ok": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "name": "a declared loopback origin passes",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "a cancelled request is logged and the process keeps serving",
+      "ok": true,
+      "detail": "abort=true, logged=true, live=200"
+    },
+    {
+      "name": "logs keep correlation ids and never contain the probe secret",
+      "ok": true,
+      "detail": "correlation present, secret absent"
+    },
+    {
+      "name": "an unavailable database is a normalized 503 while liveness stays 200",
+      "ok": true,
+      "detail": "live 200, ready 503"
+    }
+  ],
+  "logs": {
+    "lines": 14,
+    "containsRequestCancelled": true,
+    "secretLeaked": false
+  },
+  "database": {
+    "started": false,
+    "detail": "gateway answered HTTP 200"
+  }
+}

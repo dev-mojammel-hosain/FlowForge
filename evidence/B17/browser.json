@@ -1,0 +1,119 @@
+{
+  "batch": "B17",
+  "generatedAt": "2026-12-24T09:08:32.804Z",
+  "baseURL": "http://127.0.0.1:3100",
+  "signedInVia": "local Supabase password grant through the server action",
+  "checks": [
+    {
+      "name": "the step navigator lists the invoice steps with readable labels and operation versions",
+      "ok": true,
+      "detail": "Open document\ninput.document@3 | Read invoice\ninvoice.extract@4 | Append row\nsheets.append@3 | Check amount\ncondition.if"
+    },
+    {
+      "name": "ArrowDown moves the selection and the inspector follows it",
+      "ok": true
+    },
+    {
+      "name": "the inspector shows the operation, the variable binding and the exact threshold",
+      "ok": true
+    },
+    {
+      "name": "the evidence drawer shows the linked citation for the selected step",
+      "ok": true
+    },
+    {
+      "name": "changing the operator highlights only the equality row",
+      "ok": true
+    },
+    {
+      "name": "ArrowRight restores greater-than-or-equal and the equality row notifies again",
+      "ok": true
+    },
+    {
+      "name": "saving the draft compiles it and shows the decision identity",
+      "ok": true,
+      "detail": "074339667339"
+    },
+    {
+      "name": "an edit clears the compiled identity until the draft is saved again",
+      "ok": true
+    },
+    {
+      "name": "undo restores the graph and the decision stays stale until a fresh save",
+      "ok": true
+    },
+    {
+      "name": "the resaved graph compiles to the same decision identity",
+      "ok": true
+    },
+    {
+      "name": "a saved scenario below the threshold expects one row and no message",
+      "ok": true
+    },
+    {
+      "name": "the equality case expects the row and one message",
+      "ok": true
+    },
+    {
+      "name": "money with three decimals is refused beside its field and nothing saves",
+      "ok": true
+    },
+    {
+      "name": "a pasted executable expression is refused beside its field",
+      "ok": true
+    },
+    {
+      "name": "a corrected-to-EUR sample stops before effects and says why",
+      "ok": true
+    },
+    {
+      "name": "restoring USD brings the expected effects back",
+      "ok": true
+    },
+    {
+      "name": "changing the recipient invalidates the previous decision identity",
+      "ok": true,
+      "detail": "96ac86528682"
+    },
+    {
+      "name": "the boundary generator creates below, at and above cases with distinct expectations",
+      "ok": true
+    },
+    {
+      "name": "deleting a scenario removes only that scenario",
+      "ok": true
+    },
+    {
+      "name": "a stale save shows the revision conflict and writes nothing",
+      "ok": true
+    },
+    {
+      "name": "loading the server revision recovers and the next save succeeds",
+      "ok": true
+    },
+    {
+      "name": "the 768 detail view returns focus to the selected step",
+      "ok": true,
+      "detail": "large"
+    },
+    {
+      "name": "the 768 layout reflows without horizontal scrolling",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "the 390 layout reflows without horizontal scrolling",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "reduced motion collapses the editor transitions to the 1 ms token",
+      "ok": true,
+      "detail": "0.001s"
+    }
+  ],
+  "totals": {
+    "checks": 25,
+    "passed": 25
+  }
+}

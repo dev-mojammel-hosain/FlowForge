@@ -1,0 +1,11 @@
+﻿
+FullName                                                                        
+--------                                                                        
+C:\Users\jisan\AppData\Local\Programs\DockerDesktop\7zr.exe                     
+C:\Users\jisan\AppData\Local\Programs\DockerDesktop\courgette64.exe             
+C:\Users\jisan\AppData\Local\Programs\DockerDesktop\Docker Desktop Installer.exe
+C:\Users\jisan\AppData\Local\Programs\DockerDesktop\Docker Desktop.exe          
+C:\Users\jisan\AppData\Local\Programs\DockerDesktop\DockerCli.exe               
+C:\Users\jisan\AppData\Local\Programs\DockerDesktop\InstallerCli.exe            
+
+

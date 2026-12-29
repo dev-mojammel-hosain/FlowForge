@@ -1,0 +1,1479 @@
+{
+  "schema": "flowforge.ir/1",
+  "limits": {
+    "nodes": 30,
+    "edges": 50,
+    "paths": 10,
+    "effects": 5,
+    "safeInteger": 9007199254740991
+  },
+  "vectors": [
+    {
+      "name": "invoice",
+      "graph": {
+        "schema": "flowforge.ir/1",
+        "name": "Invoice intake",
+        "trigger": {
+          "kind": "manual",
+          "accept": [
+            "upload_pdf",
+            "drive_pdf"
+          ]
+        },
+        "policy": {
+          "approval": "before_effects",
+          "business_key": [
+            "bill.supplier_code",
+            "bill.invoice_id"
+          ],
+          "on_missing": "request_correction",
+          "currency": "USD",
+          "allowed_targets": [
+            "ledger",
+            "finance"
+          ]
+        },
+        "nodes": [
+          {
+            "id": "source",
+            "op": "input.document@3",
+            "args": {}
+          },
+          {
+            "id": "bill",
+            "op": "invoice.extract@4",
+            "args": {
+              "file": {
+                "ref": "source.file"
+              },
+              "schema": "usd_invoice/1"
+            }
+          },
+          {
+            "id": "row",
+            "op": "sheets.append@3",
+            "args": {
+              "target": {
+                "literal": "ledger"
+              },
+              "fields": [
+                {
+                  "ref": "bill.supplier_code"
+                },
+                {
+                  "ref": "bill.invoice_id"
+                },
+                {
+                  "ref": "bill.issue_date"
+                },
+                {
+                  "ref": "bill.currency"
+                },
+                {
+                  "ref": "bill.amount_minor"
+                }
+              ],
+              "row": {
+                "supplier_code": {
+                  "ref": "bill.supplier_code"
+                },
+                "invoice_id": {
+                  "ref": "bill.invoice_id"
+                },
+                "issue_date": {
+                  "ref": "bill.issue_date"
+                },
+                "currency": {
+                  "ref": "bill.currency"
+                },
+                "amount_minor": {
+                  "ref": "bill.amount_minor"
+                }
+              }
+            }
+          },
+          {
+            "id": "large",
+            "op": "condition.if@3",
+            "args": {
+              "predicate": {
+                "gte": [
+                  {
+                    "ref": "bill.amount_minor"
+                  },
+                  {
+                    "literal": 100000
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "message",
+            "op": "slack.post@3",
+            "args": {
+              "target": {
+                "literal": "finance"
+              },
+              "text": {
+                "concat": [
+                  {
+                    "literal": "Review invoice "
+                  },
+                  {
+                    "ref": "bill.invoice_id"
+                  },
+                  {
+                    "literal": " for USD "
+                  },
+                  {
+                    "money_2dp": {
+                      "ref": "bill.amount_minor"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "end",
+            "op": "finish@2",
+            "args": {}
+          }
+        ],
+        "edges": [
+          {
+            "from": "source",
+            "port": "next",
+            "to": "bill"
+          },
+          {
+            "from": "bill",
+            "port": "next",
+            "to": "row"
+          },
+          {
+            "from": "row",
+            "port": "next",
+            "to": "large"
+          },
+          {
+            "from": "large",
+            "port": "true",
+            "to": "message"
+          },
+          {
+            "from": "large",
+            "port": "false",
+            "to": "end"
+          },
+          {
+            "from": "message",
+            "port": "next",
+            "to": "end"
+          }
+        ]
+      },
+      "canonical": "{\"edges\":[{\"from\":\"bill\",\"port\":\"next\",\"to\":\"row\"},{\"from\":\"large\",\"port\":\"false\",\"to\":\"end\"},{\"from\":\"large\",\"port\":\"true\",\"to\":\"message\"},{\"from\":\"message\",\"port\":\"next\",\"to\":\"end\"},{\"from\":\"row\",\"port\":\"next\",\"to\":\"large\"},{\"from\":\"source\",\"port\":\"next\",\"to\":\"bill\"}],\"nodes\":[{\"args\":{\"file\":{\"ref\":\"source.file\"},\"schema\":\"usd_invoice/1\"},\"id\":\"bill\",\"op\":\"invoice.extract@4\"},{\"args\":{},\"id\":\"end\",\"op\":\"finish@2\"},{\"args\":{\"predicate\":{\"gte\":[{\"ref\":\"bill.amount_minor\"},{\"literal\":100000}]}},\"id\":\"large\",\"op\":\"condition.if@3\"},{\"args\":{\"target\":{\"literal\":\"finance\"},\"text\":{\"concat\":[{\"literal\":\"Review invoice \"},{\"ref\":\"bill.invoice_id\"},{\"literal\":\" for USD \"},{\"money_2dp\":{\"ref\":\"bill.amount_minor\"}}]}},\"id\":\"message\",\"op\":\"slack.post@3\"},{\"args\":{\"fields\":[{\"ref\":\"bill.supplier_code\"},{\"ref\":\"bill.invoice_id\"},{\"ref\":\"bill.issue_date\"},{\"ref\":\"bill.currency\"},{\"ref\":\"bill.amount_minor\"}],\"row\":{\"amount_minor\":{\"ref\":\"bill.amount_minor\"},\"currency\":{\"ref\":\"bill.currency\"},\"invoice_id\":{\"ref\":\"bill.invoice_id\"},\"issue_date\":{\"ref\":\"bill.issue_date\"},\"supplier_code\":{\"ref\":\"bill.supplier_code\"}},\"target\":{\"literal\":\"ledger\"}},\"id\":\"row\",\"op\":\"sheets.append@3\"},{\"args\":{},\"id\":\"source\",\"op\":\"input.document@3\"}],\"policy\":{\"allowed_targets\":[\"ledger\",\"finance\"],\"approval\":\"before_effects\",\"business_key\":[\"bill.supplier_code\",\"bill.invoice_id\"],\"currency\":\"USD\",\"on_missing\":\"request_correction\"},\"schema\":\"flowforge.ir/1\",\"trigger\":{\"accept\":[\"drive_pdf\",\"upload_pdf\"],\"kind\":\"manual\"}}",
+      "decisionIdentity": "14411be3d4694be6079e0bbd5b3f4bdb20acf1cbddda7fb4ccbba3addaf7ee54",
+      "workflowIdentity": "68567d7a87ed1ed2a543caa835d4d1efe373e6058784f136a9448431b0c5583a"
+    },
+    {
+      "name": "invoice-reordered",
+      "graph": {
+        "edges": [
+          {
+            "to": "end",
+            "port": "next",
+            "from": "message"
+          },
+          {
+            "to": "end",
+            "port": "false",
+            "from": "large"
+          },
+          {
+            "to": "message",
+            "port": "true",
+            "from": "large"
+          },
+          {
+            "to": "large",
+            "port": "next",
+            "from": "row"
+          },
+          {
+            "to": "row",
+            "port": "next",
+            "from": "bill"
+          },
+          {
+            "to": "bill",
+            "port": "next",
+            "from": "source"
+          }
+        ],
+        "nodes": [
+          {
+            "args": {},
+            "op": "finish@2",
+            "id": "end"
+          },
+          {
+            "args": {
+              "text": {
+                "concat": [
+                  {
+                    "literal": "Review invoice "
+                  },
+                  {
+                    "ref": "bill.invoice_id"
+                  },
+                  {
+                    "literal": " for USD "
+                  },
+                  {
+                    "money_2dp": {
+                      "ref": "bill.amount_minor"
+                    }
+                  }
+                ]
+              },
+              "target": {
+                "literal": "finance"
+              }
+            },
+            "op": "slack.post@3",
+            "id": "message"
+          },
+          {
+            "args": {
+              "predicate": {
+                "gte": [
+                  {
+                    "ref": "bill.amount_minor"
+                  },
+                  {
+                    "literal": 100000
+                  }
+                ]
+              }
+            },
+            "op": "condition.if@3",
+            "id": "large"
+          },
+          {
+            "args": {
+              "row": {
+                "amount_minor": {
+                  "ref": "bill.amount_minor"
+                },
+                "currency": {
+                  "ref": "bill.currency"
+                },
+                "issue_date": {
+                  "ref": "bill.issue_date"
+                },
+                "invoice_id": {
+                  "ref": "bill.invoice_id"
+                },
+                "supplier_code": {
+                  "ref": "bill.supplier_code"
+                }
+              },
+              "fields": [
+                {
+                  "ref": "bill.supplier_code"
+                },
+                {
+                  "ref": "bill.invoice_id"
+                },
+                {
+                  "ref": "bill.issue_date"
+                },
+                {
+                  "ref": "bill.currency"
+                },
+                {
+                  "ref": "bill.amount_minor"
+                }
+              ],
+              "target": {
+                "literal": "ledger"
+              }
+            },
+            "op": "sheets.append@3",
+            "id": "row"
+          },
+          {
+            "args": {
+              "schema": "usd_invoice/1",
+              "file": {
+                "ref": "source.file"
+              }
+            },
+            "op": "invoice.extract@4",
+            "id": "bill"
+          },
+          {
+            "args": {},
+            "op": "input.document@3",
+            "id": "source"
+          }
+        ],
+        "policy": {
+          "allowed_targets": [
+            "ledger",
+            "finance"
+          ],
+          "currency": "USD",
+          "on_missing": "request_correction",
+          "business_key": [
+            "bill.supplier_code",
+            "bill.invoice_id"
+          ],
+          "approval": "before_effects"
+        },
+        "trigger": {
+          "accept": [
+            "upload_pdf",
+            "drive_pdf"
+          ],
+          "kind": "manual"
+        },
+        "name": "Invoice intake",
+        "schema": "flowforge.ir/1"
+      },
+      "canonical": "{\"edges\":[{\"from\":\"bill\",\"port\":\"next\",\"to\":\"row\"},{\"from\":\"large\",\"port\":\"false\",\"to\":\"end\"},{\"from\":\"large\",\"port\":\"true\",\"to\":\"message\"},{\"from\":\"message\",\"port\":\"next\",\"to\":\"end\"},{\"from\":\"row\",\"port\":\"next\",\"to\":\"large\"},{\"from\":\"source\",\"port\":\"next\",\"to\":\"bill\"}],\"nodes\":[{\"args\":{\"file\":{\"ref\":\"source.file\"},\"schema\":\"usd_invoice/1\"},\"id\":\"bill\",\"op\":\"invoice.extract@4\"},{\"args\":{},\"id\":\"end\",\"op\":\"finish@2\"},{\"args\":{\"predicate\":{\"gte\":[{\"ref\":\"bill.amount_minor\"},{\"literal\":100000}]}},\"id\":\"large\",\"op\":\"condition.if@3\"},{\"args\":{\"target\":{\"literal\":\"finance\"},\"text\":{\"concat\":[{\"literal\":\"Review invoice \"},{\"ref\":\"bill.invoice_id\"},{\"literal\":\" for USD \"},{\"money_2dp\":{\"ref\":\"bill.amount_minor\"}}]}},\"id\":\"message\",\"op\":\"slack.post@3\"},{\"args\":{\"fields\":[{\"ref\":\"bill.supplier_code\"},{\"ref\":\"bill.invoice_id\"},{\"ref\":\"bill.issue_date\"},{\"ref\":\"bill.currency\"},{\"ref\":\"bill.amount_minor\"}],\"row\":{\"amount_minor\":{\"ref\":\"bill.amount_minor\"},\"currency\":{\"ref\":\"bill.currency\"},\"invoice_id\":{\"ref\":\"bill.invoice_id\"},\"issue_date\":{\"ref\":\"bill.issue_date\"},\"supplier_code\":{\"ref\":\"bill.supplier_code\"}},\"target\":{\"literal\":\"ledger\"}},\"id\":\"row\",\"op\":\"sheets.append@3\"},{\"args\":{},\"id\":\"source\",\"op\":\"input.document@3\"}],\"policy\":{\"allowed_targets\":[\"ledger\",\"finance\"],\"approval\":\"before_effects\",\"business_key\":[\"bill.supplier_code\",\"bill.invoice_id\"],\"currency\":\"USD\",\"on_missing\":\"request_correction\"},\"schema\":\"flowforge.ir/1\",\"trigger\":{\"accept\":[\"drive_pdf\",\"upload_pdf\"],\"kind\":\"manual\"}}",
+      "decisionIdentity": "14411be3d4694be6079e0bbd5b3f4bdb20acf1cbddda7fb4ccbba3addaf7ee54",
+      "workflowIdentity": "68567d7a87ed1ed2a543caa835d4d1efe373e6058784f136a9448431b0c5583a"
+    },
+    {
+      "name": "invoice-threshold",
+      "graph": {
+        "schema": "flowforge.ir/1",
+        "name": "Invoice intake",
+        "trigger": {
+          "kind": "manual",
+          "accept": [
+            "upload_pdf",
+            "drive_pdf"
+          ]
+        },
+        "policy": {
+          "approval": "before_effects",
+          "business_key": [
+            "bill.supplier_code",
+            "bill.invoice_id"
+          ],
+          "on_missing": "request_correction",
+          "currency": "USD",
+          "allowed_targets": [
+            "ledger",
+            "finance"
+          ]
+        },
+        "nodes": [
+          {
+            "id": "source",
+            "op": "input.document@3",
+            "args": {}
+          },
+          {
+            "id": "bill",
+            "op": "invoice.extract@4",
+            "args": {
+              "file": {
+                "ref": "source.file"
+              },
+              "schema": "usd_invoice/1"
+            }
+          },
+          {
+            "id": "row",
+            "op": "sheets.append@3",
+            "args": {
+              "target": {
+                "literal": "ledger"
+              },
+              "fields": [
+                {
+                  "ref": "bill.supplier_code"
+                },
+                {
+                  "ref": "bill.invoice_id"
+                },
+                {
+                  "ref": "bill.issue_date"
+                },
+                {
+                  "ref": "bill.currency"
+                },
+                {
+                  "ref": "bill.amount_minor"
+                }
+              ],
+              "row": {
+                "supplier_code": {
+                  "ref": "bill.supplier_code"
+                },
+                "invoice_id": {
+                  "ref": "bill.invoice_id"
+                },
+                "issue_date": {
+                  "ref": "bill.issue_date"
+                },
+                "currency": {
+                  "ref": "bill.currency"
+                },
+                "amount_minor": {
+                  "ref": "bill.amount_minor"
+                }
+              }
+            }
+          },
+          {
+            "id": "large",
+            "op": "condition.if@3",
+            "args": {
+              "predicate": {
+                "gte": [
+                  {
+                    "ref": "bill.amount_minor"
+                  },
+                  {
+                    "literal": 100001
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "message",
+            "op": "slack.post@3",
+            "args": {
+              "target": {
+                "literal": "finance"
+              },
+              "text": {
+                "concat": [
+                  {
+                    "literal": "Review invoice "
+                  },
+                  {
+                    "ref": "bill.invoice_id"
+                  },
+                  {
+                    "literal": " for USD "
+                  },
+                  {
+                    "money_2dp": {
+                      "ref": "bill.amount_minor"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "end",
+            "op": "finish@2",
+            "args": {}
+          }
+        ],
+        "edges": [
+          {
+            "from": "source",
+            "port": "next",
+            "to": "bill"
+          },
+          {
+            "from": "bill",
+            "port": "next",
+            "to": "row"
+          },
+          {
+            "from": "row",
+            "port": "next",
+            "to": "large"
+          },
+          {
+            "from": "large",
+            "port": "true",
+            "to": "message"
+          },
+          {
+            "from": "large",
+            "port": "false",
+            "to": "end"
+          },
+          {
+            "from": "message",
+            "port": "next",
+            "to": "end"
+          }
+        ]
+      },
+      "canonical": "{\"edges\":[{\"from\":\"bill\",\"port\":\"next\",\"to\":\"row\"},{\"from\":\"large\",\"port\":\"false\",\"to\":\"end\"},{\"from\":\"large\",\"port\":\"true\",\"to\":\"message\"},{\"from\":\"message\",\"port\":\"next\",\"to\":\"end\"},{\"from\":\"row\",\"port\":\"next\",\"to\":\"large\"},{\"from\":\"source\",\"port\":\"next\",\"to\":\"bill\"}],\"nodes\":[{\"args\":{\"file\":{\"ref\":\"source.file\"},\"schema\":\"usd_invoice/1\"},\"id\":\"bill\",\"op\":\"invoice.extract@4\"},{\"args\":{},\"id\":\"end\",\"op\":\"finish@2\"},{\"args\":{\"predicate\":{\"gte\":[{\"ref\":\"bill.amount_minor\"},{\"literal\":100001}]}},\"id\":\"large\",\"op\":\"condition.if@3\"},{\"args\":{\"target\":{\"literal\":\"finance\"},\"text\":{\"concat\":[{\"literal\":\"Review invoice \"},{\"ref\":\"bill.invoice_id\"},{\"literal\":\" for USD \"},{\"money_2dp\":{\"ref\":\"bill.amount_minor\"}}]}},\"id\":\"message\",\"op\":\"slack.post@3\"},{\"args\":{\"fields\":[{\"ref\":\"bill.supplier_code\"},{\"ref\":\"bill.invoice_id\"},{\"ref\":\"bill.issue_date\"},{\"ref\":\"bill.currency\"},{\"ref\":\"bill.amount_minor\"}],\"row\":{\"amount_minor\":{\"ref\":\"bill.amount_minor\"},\"currency\":{\"ref\":\"bill.currency\"},\"invoice_id\":{\"ref\":\"bill.invoice_id\"},\"issue_date\":{\"ref\":\"bill.issue_date\"},\"supplier_code\":{\"ref\":\"bill.supplier_code\"}},\"target\":{\"literal\":\"ledger\"}},\"id\":\"row\",\"op\":\"sheets.append@3\"},{\"args\":{},\"id\":\"source\",\"op\":\"input.document@3\"}],\"policy\":{\"allowed_targets\":[\"ledger\",\"finance\"],\"approval\":\"before_effects\",\"business_key\":[\"bill.supplier_code\",\"bill.invoice_id\"],\"currency\":\"USD\",\"on_missing\":\"request_correction\"},\"schema\":\"flowforge.ir/1\",\"trigger\":{\"accept\":[\"drive_pdf\",\"upload_pdf\"],\"kind\":\"manual\"}}",
+      "decisionIdentity": "331d00ee02527ac3774e3f6d8afca05dc9c852a72a279f6704203634f7a493c7",
+      "workflowIdentity": "96d084d71b534ba164f2533c61dc1c6eab400549aa895e837cba82b8a26bea02"
+    },
+    {
+      "name": "lead",
+      "graph": {
+        "schema": "flowforge.ir/1",
+        "name": "Lead qualification",
+        "trigger": {
+          "kind": "manual",
+          "accept": [
+            "record"
+          ]
+        },
+        "policy": {
+          "approval": "before_effects",
+          "business_key": [
+            "lead.lead_id"
+          ],
+          "on_missing": "request_correction",
+          "allowed_targets": [
+            "sales"
+          ]
+        },
+        "nodes": [
+          {
+            "id": "lead",
+            "op": "input.record@2",
+            "args": {
+              "schema": "lead/1"
+            }
+          },
+          {
+            "id": "qualified",
+            "op": "condition.if@3",
+            "args": {
+              "predicate": {
+                "gte": [
+                  {
+                    "ref": "lead.score"
+                  },
+                  {
+                    "literal": 80
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "notify",
+            "op": "slack.post@3",
+            "args": {
+              "target": {
+                "literal": "sales"
+              },
+              "text": {
+                "concat": [
+                  {
+                    "literal": "Qualified lead "
+                  },
+                  {
+                    "ref": "lead.lead_id"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "end",
+            "op": "finish@2",
+            "args": {}
+          }
+        ],
+        "edges": [
+          {
+            "from": "lead",
+            "port": "next",
+            "to": "qualified"
+          },
+          {
+            "from": "qualified",
+            "port": "true",
+            "to": "notify"
+          },
+          {
+            "from": "qualified",
+            "port": "false",
+            "to": "end"
+          },
+          {
+            "from": "notify",
+            "port": "next",
+            "to": "end"
+          }
+        ]
+      },
+      "canonical": "{\"edges\":[{\"from\":\"lead\",\"port\":\"next\",\"to\":\"qualified\"},{\"from\":\"notify\",\"port\":\"next\",\"to\":\"end\"},{\"from\":\"qualified\",\"port\":\"false\",\"to\":\"end\"},{\"from\":\"qualified\",\"port\":\"true\",\"to\":\"notify\"}],\"nodes\":[{\"args\":{},\"id\":\"end\",\"op\":\"finish@2\"},{\"args\":{\"schema\":\"lead/1\"},\"id\":\"lead\",\"op\":\"input.record@2\"},{\"args\":{\"target\":{\"literal\":\"sales\"},\"text\":{\"concat\":[{\"literal\":\"Qualified lead \"},{\"ref\":\"lead.lead_id\"}]}},\"id\":\"notify\",\"op\":\"slack.post@3\"},{\"args\":{\"predicate\":{\"gte\":[{\"ref\":\"lead.score\"},{\"literal\":80}]}},\"id\":\"qualified\",\"op\":\"condition.if@3\"}],\"policy\":{\"allowed_targets\":[\"sales\"],\"approval\":\"before_effects\",\"business_key\":[\"lead.lead_id\"],\"on_missing\":\"request_correction\"},\"schema\":\"flowforge.ir/1\",\"trigger\":{\"accept\":[\"record\"],\"kind\":\"manual\"}}",
+      "decisionIdentity": "67f254ce30b45b0c895537e69e5422a64068c7f2a0cff33183bf606211d8ae55",
+      "workflowIdentity": "254680f758a43f75f95f6d16153598a906f16131d6694bef0f01e72632cca46c"
+    }
+  ],
+  "negatives": [
+    {
+      "name": "cycle",
+      "graph": {
+        "schema": "flowforge.ir/1",
+        "name": "Invoice intake",
+        "trigger": {
+          "kind": "manual",
+          "accept": [
+            "upload_pdf",
+            "drive_pdf"
+          ]
+        },
+        "policy": {
+          "approval": "before_effects",
+          "business_key": [
+            "bill.supplier_code",
+            "bill.invoice_id"
+          ],
+          "on_missing": "request_correction",
+          "currency": "USD",
+          "allowed_targets": [
+            "ledger",
+            "finance"
+          ]
+        },
+        "nodes": [
+          {
+            "id": "source",
+            "op": "input.document@3",
+            "args": {}
+          },
+          {
+            "id": "bill",
+            "op": "invoice.extract@4",
+            "args": {
+              "file": {
+                "ref": "source.file"
+              },
+              "schema": "usd_invoice/1"
+            }
+          },
+          {
+            "id": "row",
+            "op": "sheets.append@3",
+            "args": {
+              "target": {
+                "literal": "ledger"
+              },
+              "fields": [
+                {
+                  "ref": "bill.supplier_code"
+                },
+                {
+                  "ref": "bill.invoice_id"
+                },
+                {
+                  "ref": "bill.issue_date"
+                },
+                {
+                  "ref": "bill.currency"
+                },
+                {
+                  "ref": "bill.amount_minor"
+                }
+              ],
+              "row": {
+                "supplier_code": {
+                  "ref": "bill.supplier_code"
+                },
+                "invoice_id": {
+                  "ref": "bill.invoice_id"
+                },
+                "issue_date": {
+                  "ref": "bill.issue_date"
+                },
+                "currency": {
+                  "ref": "bill.currency"
+                },
+                "amount_minor": {
+                  "ref": "bill.amount_minor"
+                }
+              }
+            }
+          },
+          {
+            "id": "large",
+            "op": "condition.if@3",
+            "args": {
+              "predicate": {
+                "gte": [
+                  {
+                    "ref": "bill.amount_minor"
+                  },
+                  {
+                    "literal": 100000
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "message",
+            "op": "slack.post@3",
+            "args": {
+              "target": {
+                "literal": "finance"
+              },
+              "text": {
+                "concat": [
+                  {
+                    "literal": "Review invoice "
+                  },
+                  {
+                    "ref": "bill.invoice_id"
+                  },
+                  {
+                    "literal": " for USD "
+                  },
+                  {
+                    "money_2dp": {
+                      "ref": "bill.amount_minor"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "end",
+            "op": "finish@2",
+            "args": {}
+          }
+        ],
+        "edges": [
+          {
+            "from": "source",
+            "port": "next",
+            "to": "bill"
+          },
+          {
+            "from": "bill",
+            "port": "next",
+            "to": "row"
+          },
+          {
+            "from": "row",
+            "port": "next",
+            "to": "large"
+          },
+          {
+            "from": "large",
+            "port": "true",
+            "to": "message"
+          },
+          {
+            "from": "large",
+            "port": "false",
+            "to": "end"
+          },
+          {
+            "from": "message",
+            "port": "next",
+            "to": "end"
+          },
+          {
+            "from": "end",
+            "port": "next",
+            "to": "bill"
+          }
+        ]
+      },
+      "codes": [
+        "cycle"
+      ]
+    },
+    {
+      "name": "duplicate-id",
+      "graph": {
+        "schema": "flowforge.ir/1",
+        "name": "Invoice intake",
+        "trigger": {
+          "kind": "manual",
+          "accept": [
+            "upload_pdf",
+            "drive_pdf"
+          ]
+        },
+        "policy": {
+          "approval": "before_effects",
+          "business_key": [
+            "bill.supplier_code",
+            "bill.invoice_id"
+          ],
+          "on_missing": "request_correction",
+          "currency": "USD",
+          "allowed_targets": [
+            "ledger",
+            "finance"
+          ]
+        },
+        "nodes": [
+          {
+            "id": "source",
+            "op": "input.document@3",
+            "args": {}
+          },
+          {
+            "id": "bill",
+            "op": "invoice.extract@4",
+            "args": {
+              "file": {
+                "ref": "source.file"
+              },
+              "schema": "usd_invoice/1"
+            }
+          },
+          {
+            "id": "row",
+            "op": "sheets.append@3",
+            "args": {
+              "target": {
+                "literal": "ledger"
+              },
+              "fields": [
+                {
+                  "ref": "bill.supplier_code"
+                },
+                {
+                  "ref": "bill.invoice_id"
+                },
+                {
+                  "ref": "bill.issue_date"
+                },
+                {
+                  "ref": "bill.currency"
+                },
+                {
+                  "ref": "bill.amount_minor"
+                }
+              ],
+              "row": {
+                "supplier_code": {
+                  "ref": "bill.supplier_code"
+                },
+                "invoice_id": {
+                  "ref": "bill.invoice_id"
+                },
+                "issue_date": {
+                  "ref": "bill.issue_date"
+                },
+                "currency": {
+                  "ref": "bill.currency"
+                },
+                "amount_minor": {
+                  "ref": "bill.amount_minor"
+                }
+              }
+            }
+          },
+          {
+            "id": "large",
+            "op": "condition.if@3",
+            "args": {
+              "predicate": {
+                "gte": [
+                  {
+                    "ref": "bill.amount_minor"
+                  },
+                  {
+                    "literal": 100000
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "message",
+            "op": "slack.post@3",
+            "args": {
+              "target": {
+                "literal": "finance"
+              },
+              "text": {
+                "concat": [
+                  {
+                    "literal": "Review invoice "
+                  },
+                  {
+                    "ref": "bill.invoice_id"
+                  },
+                  {
+                    "literal": " for USD "
+                  },
+                  {
+                    "money_2dp": {
+                      "ref": "bill.amount_minor"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "end",
+            "op": "finish@2",
+            "args": {}
+          },
+          {
+            "id": "bill",
+            "op": "finish@2",
+            "args": {}
+          }
+        ],
+        "edges": [
+          {
+            "from": "source",
+            "port": "next",
+            "to": "bill"
+          },
+          {
+            "from": "bill",
+            "port": "next",
+            "to": "row"
+          },
+          {
+            "from": "row",
+            "port": "next",
+            "to": "large"
+          },
+          {
+            "from": "large",
+            "port": "true",
+            "to": "message"
+          },
+          {
+            "from": "large",
+            "port": "false",
+            "to": "end"
+          },
+          {
+            "from": "message",
+            "port": "next",
+            "to": "end"
+          }
+        ]
+      },
+      "codes": [
+        "duplicate_id"
+      ]
+    },
+    {
+      "name": "branch-incomplete",
+      "graph": {
+        "schema": "flowforge.ir/1",
+        "name": "Invoice intake",
+        "trigger": {
+          "kind": "manual",
+          "accept": [
+            "upload_pdf",
+            "drive_pdf"
+          ]
+        },
+        "policy": {
+          "approval": "before_effects",
+          "business_key": [
+            "bill.supplier_code",
+            "bill.invoice_id"
+          ],
+          "on_missing": "request_correction",
+          "currency": "USD",
+          "allowed_targets": [
+            "ledger",
+            "finance"
+          ]
+        },
+        "nodes": [
+          {
+            "id": "source",
+            "op": "input.document@3",
+            "args": {}
+          },
+          {
+            "id": "bill",
+            "op": "invoice.extract@4",
+            "args": {
+              "file": {
+                "ref": "source.file"
+              },
+              "schema": "usd_invoice/1"
+            }
+          },
+          {
+            "id": "row",
+            "op": "sheets.append@3",
+            "args": {
+              "target": {
+                "literal": "ledger"
+              },
+              "fields": [
+                {
+                  "ref": "bill.supplier_code"
+                },
+                {
+                  "ref": "bill.invoice_id"
+                },
+                {
+                  "ref": "bill.issue_date"
+                },
+                {
+                  "ref": "bill.currency"
+                },
+                {
+                  "ref": "bill.amount_minor"
+                }
+              ],
+              "row": {
+                "supplier_code": {
+                  "ref": "bill.supplier_code"
+                },
+                "invoice_id": {
+                  "ref": "bill.invoice_id"
+                },
+                "issue_date": {
+                  "ref": "bill.issue_date"
+                },
+                "currency": {
+                  "ref": "bill.currency"
+                },
+                "amount_minor": {
+                  "ref": "bill.amount_minor"
+                }
+              }
+            }
+          },
+          {
+            "id": "large",
+            "op": "condition.if@3",
+            "args": {
+              "predicate": {
+                "gte": [
+                  {
+                    "ref": "bill.amount_minor"
+                  },
+                  {
+                    "literal": 100000
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "message",
+            "op": "slack.post@3",
+            "args": {
+              "target": {
+                "literal": "finance"
+              },
+              "text": {
+                "concat": [
+                  {
+                    "literal": "Review invoice "
+                  },
+                  {
+                    "ref": "bill.invoice_id"
+                  },
+                  {
+                    "literal": " for USD "
+                  },
+                  {
+                    "money_2dp": {
+                      "ref": "bill.amount_minor"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "end",
+            "op": "finish@2",
+            "args": {}
+          }
+        ],
+        "edges": [
+          {
+            "from": "source",
+            "port": "next",
+            "to": "bill"
+          },
+          {
+            "from": "bill",
+            "port": "next",
+            "to": "row"
+          },
+          {
+            "from": "row",
+            "port": "next",
+            "to": "large"
+          },
+          {
+            "from": "large",
+            "port": "true",
+            "to": "message"
+          },
+          {
+            "from": "message",
+            "port": "next",
+            "to": "end"
+          }
+        ]
+      },
+      "codes": [
+        "branch_incomplete"
+      ]
+    },
+    {
+      "name": "unknown-key",
+      "graph": {
+        "schema": "flowforge.ir/1",
+        "name": "Invoice intake",
+        "trigger": {
+          "kind": "manual",
+          "accept": [
+            "upload_pdf",
+            "drive_pdf"
+          ]
+        },
+        "policy": {
+          "approval": "before_effects",
+          "business_key": [
+            "bill.supplier_code",
+            "bill.invoice_id"
+          ],
+          "on_missing": "request_correction",
+          "currency": "USD",
+          "allowed_targets": [
+            "ledger",
+            "finance"
+          ]
+        },
+        "nodes": [
+          {
+            "id": "source",
+            "op": "input.document@3",
+            "args": {}
+          },
+          {
+            "id": "bill",
+            "op": "invoice.extract@4",
+            "args": {
+              "file": {
+                "ref": "source.file"
+              },
+              "schema": "usd_invoice/1"
+            }
+          },
+          {
+            "id": "row",
+            "op": "sheets.append@3",
+            "args": {
+              "target": {
+                "literal": "ledger"
+              },
+              "fields": [
+                {
+                  "ref": "bill.supplier_code"
+                },
+                {
+                  "ref": "bill.invoice_id"
+                },
+                {
+                  "ref": "bill.issue_date"
+                },
+                {
+                  "ref": "bill.currency"
+                },
+                {
+                  "ref": "bill.amount_minor"
+                }
+              ],
+              "row": {
+                "supplier_code": {
+                  "ref": "bill.supplier_code"
+                },
+                "invoice_id": {
+                  "ref": "bill.invoice_id"
+                },
+                "issue_date": {
+                  "ref": "bill.issue_date"
+                },
+                "currency": {
+                  "ref": "bill.currency"
+                },
+                "amount_minor": {
+                  "ref": "bill.amount_minor"
+                }
+              }
+            }
+          },
+          {
+            "id": "large",
+            "op": "condition.if@3",
+            "args": {
+              "predicate": {
+                "gte": [
+                  {
+                    "ref": "bill.amount_minor"
+                  },
+                  {
+                    "literal": 100000
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "message",
+            "op": "slack.post@3",
+            "args": {
+              "target": {
+                "literal": "finance"
+              },
+              "text": {
+                "concat": [
+                  {
+                    "literal": "Review invoice "
+                  },
+                  {
+                    "ref": "bill.invoice_id"
+                  },
+                  {
+                    "literal": " for USD "
+                  },
+                  {
+                    "money_2dp": {
+                      "ref": "bill.amount_minor"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "end",
+            "op": "finish@2",
+            "args": {}
+          }
+        ],
+        "edges": [
+          {
+            "from": "source",
+            "port": "next",
+            "to": "bill"
+          },
+          {
+            "from": "bill",
+            "port": "next",
+            "to": "row"
+          },
+          {
+            "from": "row",
+            "port": "next",
+            "to": "large"
+          },
+          {
+            "from": "large",
+            "port": "true",
+            "to": "message"
+          },
+          {
+            "from": "large",
+            "port": "false",
+            "to": "end"
+          },
+          {
+            "from": "message",
+            "port": "next",
+            "to": "end"
+          }
+        ],
+        "layout": {
+          "positions": {}
+        }
+      },
+      "codes": [
+        "unknown_key"
+      ]
+    },
+    {
+      "name": "unsupported-schema",
+      "graph": {
+        "schema": "flowforge.ir/0",
+        "name": "Invoice intake",
+        "trigger": {
+          "kind": "manual",
+          "accept": [
+            "upload_pdf",
+            "drive_pdf"
+          ]
+        },
+        "policy": {
+          "approval": "before_effects",
+          "business_key": [
+            "bill.supplier_code",
+            "bill.invoice_id"
+          ],
+          "on_missing": "request_correction",
+          "currency": "USD",
+          "allowed_targets": [
+            "ledger",
+            "finance"
+          ]
+        },
+        "nodes": [
+          {
+            "id": "source",
+            "op": "input.document@3",
+            "args": {}
+          },
+          {
+            "id": "bill",
+            "op": "invoice.extract@4",
+            "args": {
+              "file": {
+                "ref": "source.file"
+              },
+              "schema": "usd_invoice/1"
+            }
+          },
+          {
+            "id": "row",
+            "op": "sheets.append@3",
+            "args": {
+              "target": {
+                "literal": "ledger"
+              },
+              "fields": [
+                {
+                  "ref": "bill.supplier_code"
+                },
+                {
+                  "ref": "bill.invoice_id"
+                },
+                {
+                  "ref": "bill.issue_date"
+                },
+                {
+                  "ref": "bill.currency"
+                },
+                {
+                  "ref": "bill.amount_minor"
+                }
+              ],
+              "row": {
+                "supplier_code": {
+                  "ref": "bill.supplier_code"
+                },
+                "invoice_id": {
+                  "ref": "bill.invoice_id"
+                },
+                "issue_date": {
+                  "ref": "bill.issue_date"
+                },
+                "currency": {
+                  "ref": "bill.currency"
+                },
+                "amount_minor": {
+                  "ref": "bill.amount_minor"
+                }
+              }
+            }
+          },
+          {
+            "id": "large",
+            "op": "condition.if@3",
+            "args": {
+              "predicate": {
+                "gte": [
+                  {
+                    "ref": "bill.amount_minor"
+                  },
+                  {
+                    "literal": 100000
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "message",
+            "op": "slack.post@3",
+            "args": {
+              "target": {
+                "literal": "finance"
+              },
+              "text": {
+                "concat": [
+                  {
+                    "literal": "Review invoice "
+                  },
+                  {
+                    "ref": "bill.invoice_id"
+                  },
+                  {
+                    "literal": " for USD "
+                  },
+                  {
+                    "money_2dp": {
+                      "ref": "bill.amount_minor"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "end",
+            "op": "finish@2",
+            "args": {}
+          }
+        ],
+        "edges": [
+          {
+            "from": "source",
+            "port": "next",
+            "to": "bill"
+          },
+          {
+            "from": "bill",
+            "port": "next",
+            "to": "row"
+          },
+          {
+            "from": "row",
+            "port": "next",
+            "to": "large"
+          },
+          {
+            "from": "large",
+            "port": "true",
+            "to": "message"
+          },
+          {
+            "from": "large",
+            "port": "false",
+            "to": "end"
+          },
+          {
+            "from": "message",
+            "port": "next",
+            "to": "end"
+          }
+        ]
+      },
+      "codes": [
+        "unsupported_schema"
+      ]
+    }
+  ]
+}

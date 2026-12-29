@@ -1,0 +1,54 @@
+# Dependencies and install noise
+node_modules/
+npm-debug.log*
+.npm/
+*.tgz
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Build and type-check caches
+dist/
+*.tsbuildinfo
+.next/
+coverage/
+.cache/
+test-results/
+playwright-report/
+blob-report/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local service data: the Temporal dev database, service state and logs.
+# Private, isolated and never committed. Stopping a service must not delete it.
+data/
+
+# Python: the locked API environment, bytecode and test caches stay local.
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Temporary files, including the controller lock and atomic-write scratch files
+*.tmp
+.flowforge/controller.lock
+
+# Deterministic session clock state: local to this checkout, never committed.
+.flowforge/session.json
+
+# Evidence: sanitized reports are tracked. Raw captures, private media,
+# recordings, model weights and anything with customer data stay out of Git.
+evidence/**/raw/
+evidence/**/private/
+evidence/**/*.mp4
+evidence/**/*.webm
+evidence/**/*.wav
+
+# Never ignore the ledger or the controller
+!FLOWFORGE.md
+!.flowforge/batch.mjs

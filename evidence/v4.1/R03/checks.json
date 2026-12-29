@@ -1,0 +1,17 @@
+{
+  "item": "R03",
+  "checks": [
+    {
+      "name": "R03 focused — valid invoice and lead, argument rejection matrix, provenance matrix, exact lookup, clean install and legacy-draft upgrade",
+      "command": "services/api/.venv/Scripts/python.exe -m pytest tests/test_capability_arguments.py tests/test_proposals.py -q (cwd services/api)",
+      "exitCode": 0,
+      "evidence": "logs/r03-focused-pytest.log"
+    },
+    {
+      "name": "B14 replay — capability retrieval and safe proposals, migrations, isolation, contracts, typecheck, build and secret scan",
+      "command": "npm run check -- B14",
+      "exitCode": 0,
+      "evidence": "logs/b14-replay.log"
+    }
+  ]
+}

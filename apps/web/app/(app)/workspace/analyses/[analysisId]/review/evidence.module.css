@@ -1,0 +1,976 @@
+/* Evidence studio and clarification (D05, D06). All values from tokens.css. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  max-width: var(--layout-content);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  max-width: var(--layout-reading);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: var(--type-eyebrow-tracking);
+}
+
+.lead {
+  margin: 0;
+}
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-20);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-panel);
+  background: var(--surface-editor);
+}
+
+.retryLink {
+  color: var(--intent-primary);
+  font: 500 var(--type-label-size) / var(--type-label-line) Inter, system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  align-self: flex-start;
+  min-height: var(--size-touch);
+  display: inline-flex;
+  align-items: center;
+}
+
+.retryLink:hover {
+  color: var(--intent-primary-hover);
+}
+
+.retryLink:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-light);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-control);
+}
+
+/* Composition: player left, 360 px transcript right, ruler across both. */
+.studio {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-areas:
+    'player transcript'
+    'ruler ruler';
+  gap: var(--spacing-16);
+  column-gap: var(--spacing-24);
+  align-items: start;
+}
+
+.player {
+  grid-area: player;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  min-width: 0;
+}
+
+.stage {
+  position: relative;
+  border: 1px solid var(--border-media);
+  border-radius: var(--radius-panel);
+  background: var(--surface-media);
+  color: var(--text-on-media);
+  padding: var(--spacing-24);
+  display: grid;
+  gap: var(--spacing-16);
+}
+
+.invoiceCrop {
+  justify-self: center;
+  width: min(100%, 420px);
+  background: var(--surface-editor);
+  color: var(--text-primary);
+  border-radius: var(--radius-control);
+  padding: var(--spacing-20) var(--spacing-24);
+  display: grid;
+  gap: var(--spacing-8);
+  box-shadow: var(--elevation-panel);
+}
+
+.invoiceHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--spacing-12);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: var(--spacing-8);
+}
+
+.invoiceVendor {
+  font: 600 var(--type-heading-size) / var(--type-heading-line) Inter, system-ui, sans-serif;
+  letter-spacing: var(--type-heading-tracking);
+}
+
+.invoiceMeta {
+  font: 400 var(--type-mono-size) / var(--type-mono-line) 'IBM Plex Mono', ui-monospace, monospace;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.invoiceLine {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  font: 400 var(--type-body-size) / var(--type-body-line) Inter, system-ui, sans-serif;
+  color: var(--text-secondary);
+}
+
+.invoiceTotalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--spacing-12);
+  margin-top: var(--spacing-4);
+  padding-top: var(--spacing-8);
+  border-top: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.invoiceTotalLabel {
+  font: 500 var(--type-label-size) / var(--type-label-line) Inter, system-ui, sans-serif;
+}
+
+.invoiceTotal {
+  font: 600 var(--type-heading-size) / var(--type-heading-line) 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--intent-media-accent) 26%, transparent);
+  border-radius: 4px;
+  padding: 0 var(--spacing-4);
+  transition: background var(--motion-control) var(--ease-out);
+}
+
+.invoiceTotalSelected {
+  background: var(--intent-media-accent);
+  color: var(--surface-media);
+}
+
+.caption {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  font: 400 var(--type-body-size) / var(--type-body-line) Inter, system-ui, sans-serif;
+  color: var(--text-on-media);
+}
+
+.captionTime {
+  font: 400 var(--type-mono-size) / var(--type-mono-line) 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--intent-media-accent);
+  flex: none;
+}
+
+.captionMuted {
+  color: var(--text-on-media-muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8);
+  border-top: 1px solid var(--border-media);
+  padding-top: var(--spacing-12);
+}
+
+.controlButton {
+  min-height: var(--size-touch);
+  min-width: var(--size-touch);
+  padding: 0 var(--spacing-12);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-media);
+  background: var(--surface-media-raised);
+  color: var(--text-on-media);
+  font: 500 var(--type-label-size) / var(--type-label-line) Inter, system-ui, sans-serif;
+  cursor: pointer;
+  transition:
+    background var(--motion-control) var(--ease-out),
+    transform var(--motion-control) var(--ease-out);
+}
+
+.controlButton:hover {
+  background: color-mix(in srgb, var(--surface-media-raised) 70%, var(--border-media));
+}
+
+.controlButton:active {
+  transform: scale(0.985);
+}
+
+.controlButton:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-dark);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.controlButton:disabled {
+  color: var(--text-on-media-muted);
+  cursor: not-allowed;
+}
+
+.playButton {
+  background: var(--intent-media-accent);
+  color: var(--surface-media);
+  border-color: var(--intent-media-accent);
+  font-weight: 600;
+}
+
+.playButton:hover {
+  background: color-mix(in srgb, var(--intent-media-accent) 86%, white);
+}
+
+.speedLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  font: 500 var(--type-label-size) / var(--type-label-line) Inter, system-ui, sans-serif;
+  color: var(--text-on-media-muted);
+}
+
+.speedSelect {
+  min-height: var(--size-touch);
+  padding: 0 var(--spacing-8);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-media);
+  background: var(--surface-media-raised);
+  color: var(--text-on-media);
+  font: 400 var(--type-mono-size) / var(--type-mono-line) 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+.speedSelect:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-dark);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.playerTime {
+  margin-left: auto;
+  font: 400 var(--type-mono-size) / var(--type-mono-line) 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-on-media-muted);
+}
+
+/* Full-width ruler beneath both columns. */
+.ruler {
+  grid-area: ruler;
+  display: grid;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12) 0 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.rulerTrack {
+  position: relative;
+  height: 36px;
+  border-radius: var(--radius-control);
+  background: var(--surface-neutral);
+  overflow: visible;
+}
+
+.rulerObserved {
+  position: absolute;
+  top: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--border-strong);
+}
+
+.rulerGap {
+  position: absolute;
+  top: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--intent-question-subtle);
+  border: 1px solid var(--intent-question);
+}
+
+.rulerPlayed {
+  position: absolute;
+  top: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--intent-primary);
+  pointer-events: none;
+}
+
+.rulerMarker {
+  position: absolute;
+  top: 4px;
+  height: 28px;
+  width: 2px;
+  background: var(--border-control);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: background var(--motion-control) var(--ease-out);
+}
+
+.rulerMarker:hover,
+.rulerMarker:focus-visible {
+  background: var(--intent-primary);
+}
+
+.rulerMarker:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-light);
+  outline-offset: 2px;
+}
+
+.rulerMarkerActive {
+  background: var(--intent-primary);
+}
+
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--intent-primary);
+  pointer-events: none;
+  transition: left var(--motion-state) var(--ease-out);
+}
+
+.playheadKnob {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--intent-primary);
+}
+
+.rulerLabels {
+  display: flex;
+  justify-content: space-between;
+  font: 400 var(--type-mono-size) / var(--type-mono-line) 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+}
+
+/* Action transcript: fixed line height, virtualized rows, shared mono column. */
+.transcript {
+  grid-area: transcript;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  min-width: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-panel);
+  background: var(--surface-editor);
+  padding: var(--spacing-16);
+}
+
+.transcriptHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--spacing-8);
+  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: var(--spacing-8);
+}
+
+.transcriptMeta {
+  font: 400 var(--type-mono-size) / var(--type-mono-line) 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+}
+
+.transcriptViewport {
+  position: relative;
+  height: 384px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+.transcriptInner {
+  position: relative;
+  width: 100%;
+}
+
+.row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 64px;
+}
+
+.rowButton {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--spacing-8);
+  width: 100%;
+  height: 100%;
+  padding: var(--spacing-4) var(--spacing-8);
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--motion-control) var(--ease-out),
+    border-color var(--motion-control) var(--ease-out);
+}
+
+.rowButton:hover {
+  background: var(--surface-raised);
+}
+
+.rowButton:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-light);
+  outline-offset: -1px;
+}
+
+.rowSelected {
+  background: var(--intent-success-subtle);
+  border-left-color: var(--intent-primary);
+}
+
+.rowTime {
+  font: 400 var(--type-mono-size) / var(--type-mono-line) 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.rowBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rowText {
+  font: 400 var(--type-body-size) / var(--type-body-line) Inter, system-ui, sans-serif;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rowExpired .rowText {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+  text-decoration-color: var(--border-control);
+}
+
+.rowTags {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  font: 500 var(--type-caption-size) / var(--type-caption-line) Inter, system-ui, sans-serif;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  background: var(--surface-raised);
+  white-space: nowrap;
+}
+
+.chipReady {
+  color: var(--intent-primary);
+  background: var(--intent-success-subtle);
+  border-color: color-mix(in srgb, var(--intent-primary) 30%, transparent);
+}
+
+.chipPending {
+  color: var(--text-secondary);
+  background: var(--surface-neutral);
+}
+
+.chipQuestion {
+  color: var(--intent-question);
+  background: var(--intent-question-subtle);
+  border-color: color-mix(in srgb, var(--intent-question) 30%, transparent);
+}
+
+.chipError {
+  color: var(--intent-destructive);
+  background: var(--intent-destructive-subtle);
+  border-color: color-mix(in srgb, var(--intent-destructive) 30%, transparent);
+}
+
+.chipDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  flex: none;
+}
+
+.gapRow {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--spacing-8);
+  width: 100%;
+  height: 100%;
+  padding: var(--spacing-4) var(--spacing-8);
+  align-items: start;
+}
+
+.gapText {
+  font: 400 var(--type-body-size) / var(--type-body-line) Inter, system-ui, sans-serif;
+  color: var(--intent-question);
+}
+
+.transcriptEmpty {
+  padding: var(--spacing-12) var(--spacing-8);
+  color: var(--text-secondary);
+  font: 400 var(--type-body-size) / var(--type-body-line) Inter, system-ui, sans-serif;
+}
+
+/* Trace from the crop to the matching transcript line (selected and available). */
+.trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-exit) var(--ease-in);
+  z-index: 1;
+}
+
+.traceVisible {
+  opacity: 1;
+  transition: opacity var(--motion-exit) var(--ease-out);
+}
+
+.tracePath {
+  fill: none;
+  stroke: var(--intent-primary);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+/* D06 · resolve a rule. */
+.rulePanel {
+  display: grid;
+  gap: var(--spacing-16);
+  max-width: var(--layout-reading);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-panel);
+  background: var(--surface-editor);
+  padding: var(--spacing-24);
+}
+
+.ruleHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  outline: none;
+}
+
+.ruleHead:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-light);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-control);
+}
+
+.prompt {
+  margin: 0;
+}
+
+.quoteList {
+  display: grid;
+  gap: var(--spacing-8);
+  border-top: 1px solid var(--border-hairline);
+  padding-top: var(--spacing-12);
+}
+
+.quote {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--spacing-8);
+  align-items: baseline;
+  padding: var(--spacing-4) 0;
+}
+
+.quoteTime {
+  font: 400 var(--type-mono-size) / var(--type-mono-line) 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.quoteBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.quoteText {
+  font: 400 var(--type-body-size) / var(--type-body-line) Inter, system-ui, sans-serif;
+  color: var(--text-primary);
+}
+
+.quoteExpired .quoteText {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+
+.choiceGroup {
+  display: grid;
+  gap: var(--spacing-8);
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.choiceLegend {
+  font: 500 var(--type-label-size) / var(--type-label-line) Inter, system-ui, sans-serif;
+  color: var(--text-secondary);
+  padding: 0;
+  margin-bottom: var(--spacing-8);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  min-height: var(--size-touch);
+  padding: var(--spacing-8) var(--spacing-16);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-editor);
+  cursor: pointer;
+  font: 400 var(--type-body-size) / var(--type-body-line) Inter, system-ui, sans-serif;
+  color: var(--text-primary);
+  transition:
+    background var(--motion-control) var(--ease-out),
+    border-color var(--motion-control) var(--ease-out);
+}
+
+.choice:hover {
+  background: var(--surface-raised);
+  border-color: var(--border-control);
+}
+
+.choice:focus-within {
+  outline: var(--focus-ring-width) solid var(--focus-light);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.choiceSelected {
+  border-color: var(--intent-primary);
+  background: var(--intent-success-subtle);
+}
+
+.choiceInput {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--intent-primary);
+  flex: none;
+}
+
+.boundaryTable {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 var(--type-body-size) / var(--type-body-line) Inter, system-ui, sans-serif;
+}
+
+.boundaryTable caption {
+  text-align: left;
+  font: 500 var(--type-caption-size) / var(--type-caption-line) Inter, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: var(--type-eyebrow-tracking);
+  color: var(--text-tertiary);
+  padding-bottom: var(--spacing-4);
+}
+
+.boundaryTable th {
+  text-align: left;
+  font: 500 var(--type-caption-size) / var(--type-caption-line) Inter, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: var(--type-eyebrow-tracking);
+  color: var(--text-tertiary);
+  padding: var(--spacing-4) var(--spacing-8);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.boundaryTable td {
+  padding: var(--spacing-8);
+  border-bottom: 1px solid var(--border-hairline);
+  height: var(--size-row);
+}
+
+.amountCell {
+  font: 400 var(--type-mono-size) / var(--type-mono-line) 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.amountCellHead {
+  text-align: right;
+}
+
+.resultCell {
+  color: var(--text-secondary);
+}
+
+.resultYes {
+  color: var(--intent-primary);
+  font-weight: 600;
+}
+
+.resultNo {
+  color: var(--text-tertiary);
+}
+
+.rowChanged {
+  transition: background var(--motion-state) var(--ease-out);
+}
+
+.rowChangedHighlight {
+  background: var(--intent-success-subtle);
+}
+
+.confirmRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.commandMessage {
+  margin: 0;
+  font: 400 var(--type-body-size) / var(--type-body-line) Inter, system-ui, sans-serif;
+  color: var(--text-secondary);
+}
+
+.commandMessageOk {
+  color: var(--intent-primary);
+}
+
+.commandMessageError {
+  color: var(--intent-destructive);
+}
+
+.ruleChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-4) var(--spacing-12);
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--intent-primary) 30%, transparent);
+  background: var(--intent-success-subtle);
+  color: var(--intent-primary);
+  font: 500 var(--type-label-size) / var(--type-label-line) Inter, system-ui, sans-serif;
+}
+
+.ruleChipDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+
+.diffPanel {
+  display: grid;
+  gap: var(--spacing-12);
+  border-top: 1px solid var(--border-hairline);
+  padding-top: var(--spacing-16);
+  animation: diffEnter var(--motion-panel) var(--ease-out) both;
+}
+
+@keyframes diffEnter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-travel-panel));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.diffRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+}
+
+.diffLabel {
+  font: 500 var(--type-label-size) / var(--type-label-line) Inter, system-ui, sans-serif;
+  color: var(--text-secondary);
+}
+
+.diffValue {
+  font: 400 var(--type-mono-size) / var(--type-mono-line) 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.locked {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  font: 500 var(--type-caption-size) / var(--type-caption-line) Inter, system-ui, sans-serif;
+  color: var(--text-tertiary);
+}
+
+.diffBefore {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+
+.diffAfter {
+  color: var(--intent-primary);
+  font-weight: 600;
+}
+
+.feedbackLabel {
+  font: 500 var(--type-label-size) / var(--type-label-line) Inter, system-ui, sans-serif;
+  color: var(--text-secondary);
+}
+
+.feedbackInput {
+  width: 100%;
+  min-height: var(--size-touch);
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  font: 400 var(--type-body-size) / var(--type-body-line) Inter, system-ui, sans-serif;
+  color: var(--text-primary);
+  background: var(--surface-editor);
+}
+
+.feedbackInput:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-light);
+  outline-offset: -1px;
+}
+
+.blockers {
+  display: grid;
+  gap: var(--spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blockerItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  font: 400 var(--type-body-size) / var(--type-body-line) Inter, system-ui, sans-serif;
+  color: var(--intent-question);
+}
+
+.blockerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  flex: none;
+}
+
+/* Breakpoints: 1024 transcript 320 px; 768 single column; 390 sticky player. */
+@media (max-width: 1100px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+
+@media (max-width: 860px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'player'
+      'ruler'
+      'transcript';
+  }
+
+  .transcriptViewport {
+    height: 320px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    gap: var(--spacing-16);
+  }
+
+  .rulePanel {
+    padding: var(--spacing-16);
+  }
+
+  .player {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--surface-workspace);
+    padding-bottom: var(--spacing-8);
+  }
+
+  .stage {
+    padding: var(--spacing-12);
+    gap: var(--spacing-8);
+  }
+
+  .invoiceCrop {
+    padding: var(--spacing-12) var(--spacing-16);
+  }
+
+  .choice {
+    width: 100%;
+  }
+
+  .transcriptViewport {
+    height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diffPanel {
+    animation: none;
+  }
+
+  .playhead,
+  .controlButton,
+  .rowButton,
+  .choice,
+  .trace {
+    transition: none;
+  }
+
+  .controlButton:active {
+    transform: none;
+  }
+}
+
+[data-reduced-motion='true'] .diffPanel {
+  animation: none;
+}
+
+[data-reduced-motion='true'] .playhead,
+[data-reduced-motion='true'] .controlButton,
+[data-reduced-motion='true'] .rowButton,
+[data-reduced-motion='true'] .choice,
+[data-reduced-motion='true'] .trace {
+  transition: none;
+}
+
+

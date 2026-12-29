@@ -1,0 +1,47 @@
+{
+  "item": "R06",
+  "checks": [
+    {
+      "name": "R06 scheduling regression: admission, fenced leases, paged plan",
+      "command": "services/api/.venv/Scripts/python.exe -m pytest tests/test_analysis_scheduling.py -q",
+      "exitCode": 0,
+      "evidence": "scheduling-tests.log"
+    },
+    {
+      "name": "B12 replay: durable analysis job behaviour and F-081",
+      "command": "services/api/.venv/Scripts/python.exe -m pytest tests/test_analysis.py -q",
+      "exitCode": 0,
+      "evidence": "replay-analysis-tests.log"
+    },
+    {
+      "name": "B13 replay: observation timeline and OCR masking",
+      "command": "services/api/.venv/Scripts/python.exe -m pytest tests/test_observation.py -q --basetemp=<short>",
+      "exitCode": 0,
+      "evidence": "b13-observation.log"
+    },
+    {
+      "name": "API suite covering B10-B14 and the R06 scheduling tests",
+      "command": "npm run api:test",
+      "exitCode": 0,
+      "evidence": "api-suite.log"
+    },
+    {
+      "name": "B10-B14 replay: migrations apply twice with an identical catalog",
+      "command": "node scripts/db/migrations.mjs",
+      "exitCode": 0,
+      "evidence": "migrations.log"
+    },
+    {
+      "name": "B10-B14 replay: catalog tenant isolation",
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "evidence": "tenant-isolation.log"
+    },
+    {
+      "name": "B10-B14 replay: OpenAPI snapshot and client drift",
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "evidence": "contracts.log"
+    }
+  ]
+}

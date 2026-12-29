@@ -1,0 +1,12 @@
+﻿
+> flowforge@0.0.0 verify
+> node scripts/verify.mjs B15
+
+PASS B15 run=f6ae0dccadec8a13 checks=6 tests=2 skipped=0
+  - generated TypeScript IR validator parity: exit 0, 0 test(s), 284 ms
+  - IR validator generation is deterministic: exit 0, 0 test(s), 99 ms
+  - typed IR compiler, identities, strict JSON and the validate route (F-028, F-090, E42): exit 0, 0 test(s), 39080 ms
+  - migrations apply twice with IR revisions and immutable projections: exit 0, 2 test(s), 3407 ms
+  - catalog isolation for IR revisions and projections: exit 0, 0 test(s), 4200 ms
+  - OpenAPI snapshot and typed client match the validate route: exit 0, 0 test(s), 2371 ms
+Evidence: evidence/B15/verification.json

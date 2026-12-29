@@ -1,0 +1,10 @@
+﻿{
+  "currentUtc": "2026-12-23T16:57:44.174Z",
+  "currentDhaka": "2026-12-23 22:57:44 +06:00",
+  "originalCutoff": "2026-12-23 23:00:00 +06:00",
+  "remainingSeconds": 135,
+  "sessionId": "20261223T224212-ff3c55",
+  "canStartNewBatch": true,
+  "reason": "135s remain before 2026-12-23 23:00:00 +06:00",
+  "exitCode": 0
+}

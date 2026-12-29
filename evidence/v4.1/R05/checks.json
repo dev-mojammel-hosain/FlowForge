@@ -1,0 +1,35 @@
+{
+  "item": "R05",
+  "checks": [
+    {
+      "name": "retention regression (R05)",
+      "command": "services/api/.venv/Scripts/python.exe -m pytest tests/test_retention.py -q",
+      "exitCode": 0,
+      "evidence": "retention.log"
+    },
+    {
+      "name": "API suite covering B10-B14 readers and workers",
+      "command": "npm run api:test",
+      "exitCode": 0,
+      "evidence": "api-suite.log"
+    },
+    {
+      "name": "B10-B14 replay: migrations apply twice",
+      "command": "npm run db:migrate",
+      "exitCode": 0,
+      "evidence": "migrations.log"
+    },
+    {
+      "name": "B10-B14 replay: catalog tenant isolation",
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "evidence": "tenant-isolation.log"
+    },
+    {
+      "name": "B10-B14 replay: OpenAPI snapshot and client drift",
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "evidence": "contracts.log"
+    }
+  ]
+}

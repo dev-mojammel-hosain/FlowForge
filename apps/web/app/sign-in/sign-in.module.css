@@ -1,0 +1,260 @@
+/*
+ * D02 · A 400 px sign-in column beside a graphite editorial stage.
+ *
+ * The form owns the left rail and never moves for errors. The stage traces one
+ * invoice total to one transcript quote with a single hairline and one accent
+ * point — no gradient, no decoration beyond the trace itself.
+ */
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--surface-canvas);
+}
+
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: var(--spacing-48) var(--spacing-32);
+  background: var(--surface-editor);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.mark {
+  color: var(--text-tertiary);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+}
+
+.lead {
+  margin-bottom: var(--spacing-8);
+  max-width: 34ch;
+}
+
+.form {
+  display: grid;
+  gap: var(--spacing-16);
+  align-content: start;
+}
+
+.summary {
+  min-height: 44px;
+  padding: var(--spacing-8) var(--spacing-12);
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+}
+
+.summary[data-tone='none'] {
+  padding: 0;
+  min-height: 4px;
+}
+
+.summary[data-tone='error'] {
+  background: var(--intent-destructive-subtle);
+  border-color: color-mix(in srgb, var(--intent-destructive) 40%, var(--intent-destructive-subtle));
+  border-left: 2px solid var(--intent-destructive);
+  color: var(--intent-destructive);
+}
+
+.summary[data-tone='info'] {
+  background: var(--surface-neutral);
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.passwordRow {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.reveal {
+  justify-self: start;
+  min-height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--intent-primary);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  font-weight: var(--type-label-weight);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.offline {
+  color: var(--intent-question);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  min-height: 0;
+}
+
+.submit {
+  justify-self: start;
+  min-width: 148px;
+}
+
+.localLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  color: var(--text-tertiary);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+}
+
+.localDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--intent-primary);
+}
+
+.footer {
+  margin-top: auto;
+  color: var(--text-tertiary);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  max-width: 40ch;
+}
+
+/* §2 · The graphite stage: one invoice, one trace, one quote --------------- */
+
+.stage {
+  padding: var(--spacing-48) var(--spacing-40);
+  display: grid;
+  align-content: center;
+  background: var(--surface-media);
+  color: var(--text-on-media);
+}
+
+.stageInner {
+  display: grid;
+  gap: var(--spacing-16);
+  max-width: 560px;
+}
+
+.stageLabel {
+  color: var(--text-on-media-muted);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+}
+
+.invoice {
+  margin: 0;
+  padding: var(--spacing-24);
+  border: 1px solid var(--border-media);
+  border-radius: var(--radius-panel);
+  background: var(--surface-media-raised);
+  display: grid;
+  gap: var(--spacing-12);
+}
+
+.invoiceRows {
+  display: grid;
+  gap: var(--spacing-4);
+  margin: 0;
+}
+
+.invoiceRows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  color: var(--text-on-media-muted);
+}
+
+.invoiceRows > div > dd {
+  color: var(--text-on-media);
+}
+
+.totalRow {
+  padding-top: var(--spacing-8);
+  border-top: 1px solid var(--border-media);
+  color: var(--text-on-media) !important;
+}
+
+.trace {
+  position: relative;
+  height: var(--spacing-24);
+  display: flex;
+  align-items: center;
+}
+
+.traceLine {
+  flex: 1;
+  height: 1px;
+  background: var(--border-media);
+}
+
+.traceDot {
+  position: absolute;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--intent-media-accent);
+}
+
+.transcript {
+  margin: 0;
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.quote {
+  color: var(--text-on-media);
+  text-wrap: pretty;
+}
+
+.markWord {
+  background: color-mix(in srgb, var(--intent-media-accent) 22%, transparent);
+  color: var(--intent-media-accent);
+  border-bottom: 1px solid var(--intent-media-accent);
+  padding: 0 2px;
+}
+
+.rule {
+  color: var(--text-on-media-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* §3 · Compressed width: the form keeps the whole viewport ---------------- */
+
+@media (max-width: 1023px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .formColumn {
+    padding: var(--spacing-40) var(--spacing-24);
+    border-right: 0;
+  }
+
+  .stage {
+    padding: var(--spacing-32) var(--spacing-24);
+    align-content: start;
+  }
+}
+
+@media (max-width: 860px) {
+  .formColumn {
+    padding: var(--spacing-24) var(--spacing-16);
+    min-height: 100vh;
+  }
+
+  .stage {
+    display: none;
+  }
+
+  .footer {
+    margin-top: var(--spacing-24);
+  }
+}
+

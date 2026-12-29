@@ -1,0 +1,100 @@
+{
+  "batch": "B15",
+  "run": "f6ae0dccadec8a13",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-23T14:28:18.539Z",
+  "checks": [
+    {
+      "name": "generated TypeScript IR validator parity",
+      "assertions": [
+        "the generated TypeScript module reproduces the Python canonical bytes, decision identity and workflow identity for every shared vector, matches the Python structural code for each negative, and refuses floats and unsafe integers"
+      ],
+      "command": "node --test tests/ir-parity.test.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 284,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "IR validator generation is deterministic",
+      "assertions": [
+        "the generated TypeScript validator matches the template and shared vectors byte for byte"
+      ],
+      "command": "node scripts/contracts/generate-ir.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 99,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "typed IR compiler, identities, strict JSON and the validate route (F-028, F-090, E42)",
+      "assertions": [
+        "F-028 cycles, duplicate ids, incomplete branches, hidden references, unknown or legacy operations, missing arguments, wrong operand types, unconfirmed destinations and missing currency are blocking; F-090 canonical bytes and both identities are stable across key, node and edge reordering; E42 a renamed flow keeps its decision identity while a changed threshold, operator or recipient invalidates it; the validate route is builder-only, refuses stale revisions and scenario runs, stores an immutable projection once and refuses a conflicting re-approval"
+      ],
+      "command": "node scripts/api/run-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 39080,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "migrations apply twice with IR revisions and immutable projections",
+      "assertions": [
+        "all seventeen migrations apply to two throwaway databases with identical catalogs covering the IR capability revisions and flow projections"
+      ],
+      "command": "node scripts/db/migrations.mjs",
+      "exitCode": 0,
+      "testsRun": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 3407,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "catalog isolation for IR revisions and projections",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including flow projections"
+      ],
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 4200,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "OpenAPI snapshot and typed client match the validate route",
+      "assertions": [
+        "the OpenAPI snapshot and generated client include the validate route and match the app"
+      ],
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2371,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 6,
+    "testsRun": 2,
+    "skipped": 0,
+    "durationMs": 49441
+  }
+}

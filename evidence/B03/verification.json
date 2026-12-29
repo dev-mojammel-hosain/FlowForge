@@ -1,0 +1,72 @@
+{
+  "batch": "B03",
+  "run": "8cf1defc6daf3b36",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-17T12:16:28.595Z",
+  "checks": [
+    {
+      "name": "FastAPI boundary unit checks",
+      "assertions": [
+        "typed envelopes, request ids, origin rejection, cancellation, isolated schemas, unavailable database and config validation"
+      ],
+      "command": "node scripts/api/run-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 4248,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical from the app"
+      ],
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1870,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "contracts client timeout abort and error handling",
+      "assertions": [
+        "typed success and error envelopes, timeout, caller abort, non-JSON responses and public server config separation"
+      ],
+      "command": "node --test --test-reporter=tap tests/contracts-client.test.mjs",
+      "exitCode": 0,
+      "testsRun": 10,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 3527,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "live API boundary probe",
+      "assertions": [
+        "success, malformed JSON, denied origin, cancellation with redacted logs and an unavailable database over real loopback HTTP"
+      ],
+      "command": "node scripts/api/live-probe.mjs",
+      "exitCode": 0,
+      "testsRun": 8,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 6524,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 4,
+    "testsRun": 18,
+    "skipped": 0,
+    "durationMs": 16169
+  }
+}

@@ -1,0 +1,9 @@
+﻿
+> flowforge@0.0.0 check
+> node scripts/verify.mjs --check B10
+
+REPLAY OK B10 run=135a517aad7a66ab checks=4 tests=2 skipped=0
+  - bounded import behavior (F-067, F-074): exit 0, 0 test(s), 33205 ms
+  - tenant migrations apply twice with media tables: exit 0, 2 test(s), 2354 ms
+  - catalog isolation for media tables: exit 0, 0 test(s), 3525 ms
+  - openapi snapshot and generated client drift: exit 0, 0 test(s), 2197 ms

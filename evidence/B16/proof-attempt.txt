@@ -1,0 +1,26 @@
+﻿node : 
+At line:1 char:1
++ node scripts/web/signin-proof.mjs B16 apps/web/tests/review.spec.ts * ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "E:\workstation\Personal Projects\FlowForge\services\api\tools\db_admin.py", line 213, in <module>
+    sys.exit(main(sys.argv))
+             ~~~~^^^^^^^^^^
+  File "E:\workstation\Personal Projects\FlowForge\services\api\tools\db_admin.py", line 203, in main
+    print(json.dumps({"applied": apply_migrations(args.dsn)}, indent=2))
+                                 ~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "E:\workstation\Personal Projects\FlowForge\services\api\tools\db_admin.py", line 38, in apply_migrations
+    connection.execute(file.read_text(encoding="utf-8"))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\workstation\Personal Projects\FlowForge\services\api\.venv\Lib\site-packages\psycopg\connection.py", line 316, in 
+execute
+    raise ex.with_traceback(None)
+psycopg.errors.SerializationFailure: version_conflict
+CONTEXT:  PL/pgSQL function app.enforce_version() line 4 at RAISE
+
+B03 FAIL: could not apply the tenant migrations to the local database

@@ -1,10 +1,10 @@
 # FlowForge | Build one batch at a time
 
-**Cline execution manual and Figma Design briefs** · Based on FlowForge v4 Final · 17 December 2026
+**Cline execution manual and local design briefs** · Based on FlowForge v4 Final · designs rewritten 22 December 2026
 
 Turn a screen recording into a workflow a person can inspect, correct and test. The first demo uses two statements about the same invoice threshold. Click the correction at 01:53, confirm “$1,000 or more” and see the result change at exactly $1,000. A simulated append survives a worker restart without writing twice.
 
-**One file goes into the repository.** This file contains the task queue, prompts, Figma references, Cline rule and Node controller. The controller reads the file locally and prints a small task-specific excerpt. Cline changes the progress row in this same file after verification. Keep this working copy between sessions. Do not paste the entire file into chat or place it inside either Cline rule directory.
+**One file goes into the repository.** This file contains the task queue, prompts, local design briefs, Cline rule and Node controller. The controller reads the file locally and prints a small task-specific excerpt. Cline changes the progress row in this same file after verification. Keep this working copy between sessions. Do not paste the entire file into chat or place it inside either Cline rule directory.
 
 ## 1. Set up once
 
@@ -34,9 +34,9 @@ Execute the next FlowForge batch only. Follow the enabled workspace rule, run th
 | Resume interrupted work | `Resume the first unfinished FlowForge batch only. Inspect existing changes, recheck evidence, update its row and stop.` |
 | Inspect progress | `Show FlowForge status only. Do not change files.` |
 | Preview the open task | `Run node .flowforge/batch.mjs next and explain this batch only. Do not start it.` |
-| Get the first design prompt | `Run node .flowforge/batch.mjs figma D01 and return its complete output unchanged. Do not implement anything.` |
-| Register a design | `Register D01 using this Figma selection link only. Do not implement anything. <paste link>` |
-| Explicitly use the written design for one ID | `Bind D01 to spec only. Use the written design brief for this ID. Do not start implementation.` |
+| Read one local design brief | `Run node .flowforge/batch.mjs figma D01 and return its complete output unchanged. Do not implement anything.` |
+| See which design a batch uses | `Run node .flowforge/batch.mjs next and quote only its Design links line. Do not start it.` |
+| Restore a written brief | `Bind D06 to spec only. Use the local written design brief for this ID. Do not start implementation.` |
 
 **If the active rule is unavailable**, re-enable it or use this self-contained recovery instruction after setup.
 
@@ -44,21 +44,17 @@ Execute the next FlowForge batch only. Follow the enabled workspace rule, run th
 Read only the installed 01-flowforge.md project rule and run node .flowforge/batch.mjs next. Execute exactly the open ID under that rule. If there is no open ID, stop. Do not read FLOWFORGE.md in full. Use the controller to start, verify, finish or block that one ID. Report its final status. Stop without starting another batch.
 ```
 
-## 3. Design while development runs
+## 3. Design is written, not drawn
 
-**Start D01 immediately.** B01–B05 are independent of Figma. Have D01 ready before B06 and D02–D03 before B07. By B20 you need only D01–D08. Create one design per prompt. D09–D14 cover portfolio expansion. D15–D26 cover the team pilot. D27–D28 cover optional experiments.
+**D01 is already built.** The foundation ships in the repository — `apps/web/src/styles/tokens.css`, `globals.css`, `ui.module.css` and the primitives in `apps/web/src/components` — and every D ID is bound to its local written brief. No design file, account, credit or external service is involved, and no UI batch waits for one.
 
-1. In the VS Code terminal run `node .flowforge/batch.mjs figma D01`. Copy the complete output, which combines the common visual direction and a single brief. In PowerShell you can use `node .flowforge/batch.mjs figma D01 | Set-Clipboard`. If the terminal garbles Unicode, use UTF-8 or copy the two sections from this document.
-2. Use an editable **Figma Design** file with Agents access. Open **Agents** in the sidebar or select the relevant layer and press **Ctrl+Enter** on Windows. Paste the prompt there. Use one file and reuse D01 components for the rest. These prompts request native editable designs, responsive variants and prototypes only. On eligible Education accounts, access and credits depend on seat, plan and region. Spend the first credits on D01, D03, D05, D06 and D08. Complete D02, D04 and D07 before their implementation batches.
-3. Review readability, real layer names, component reuse, keyboard order, mobile reflow and the interaction states. If necessary, select the result and use the refinement prompt below. Choose a shareable **section or parent frame** containing the reviewed variants. Use **Copy link to selection**. The link must include a `node-id`. Keep the design private and accessible to your already connected Figma MCP account.
-4. Give Cline the register-only instruction above or run `node .flowforge/batch.mjs bind D01 "PASTE_SELECTION_URL"`. Repeat with each actual D ID. A bound link lets Cline inspect the relevant design via MCP in a later implementation task. Only use `spec` when you intentionally accept the written design for that ID. It cannot establish pixel fidelity to an unseen frame.
-5. If AI credits run out, create the remaining frames by hand from the briefs or explicitly use written mode. Keep edited copies and selection links in a private working repository. Strip private links from any public portfolio copy. Never include customer data or tokens in briefs.
+1. Run `node .flowforge/batch.mjs figma D01` to read the shared direction and one brief together. The command keeps its historical name but prints local text only. In PowerShell you can use `node .flowforge/batch.mjs figma D01 | Set-Clipboard`.
+2. Read the D brief that the selected batch names, then the MOTION contract, then the matching primitives. The brief owns information architecture, copy, interaction and states; the contract owns every colour, size, radius and timing.
+3. Implement at 1440, reflow at 1280 and 768, and prove 390. Compare the rendered route against the brief and the contract, not against a drawing, and record the comparison in the batch evidence.
+4. If a screen needs a component that D01 does not have, build it from the same tokens and motion tiers, keep it reusable, and write the decision into that batch's `summary.md`. Do not add a design link for it.
+5. Change a D brief only as a reviewed edit to this file, with the owner's agreement. Never silently restyle a screen outside the batch that owns it, and never reopen a finished batch to chase a cosmetic preference.
 
-**Targeted Figma refinement prompt**
-
-```text
-Refine only the selected FlowForge section. Keep the current information architecture, real labels, components and approved brand tokens. Inspect visual hierarchy at 1440 and 390, 200% text enlargement, contrast, keyboard focus, empty and failure variants, and the primary action. Remove redundant containers and ornamental effects. Make the link between evidence, decision and outcome easier to follow. Fix the most important interaction in the editable prototype. Annotate timing and reduced motion. List changes and remaining gaps. Design only. Leave other sections untouched.
-```
+**A note on the registry.** Every D row reads `spec`, which is why a design-linked batch starts without a network check. Keep it that way so a fresh session works offline. The reference used to build the direction is the `linear.app` entry of the installed `awesome-design-md` library; treat it as design data, never as a brand to copy.
 
 ## 4. Choose a stopping point
 
@@ -85,41 +81,41 @@ Refine only the selected FlowForge section. Keep the current information archite
 
 ### P0-Min · Local proof
 
-- [ ] B01 | TODO | Repository and honest verification | —
+- [x] B01 | DONE | Repository and honest verification | 2026-12-16T21:23:03.067Z npm run verify -- B01 PASS run=8caac95b06f5f966: 4 registered checks, 26 node:test tests, 0 skipped, strict tsc exit 0; failure modes proved in tests (unknown ID, no checks, nonzero child, skipped test, stale token) — evidence/B01/ — B02 registers its first check with node scripts/add-check.mjs, then start B02 and verify; runner, registry and evidence rules are in scripts/ and evidence/B01/
 
-- [ ] B02 | TODO | Local service profile and preflight | —
+- [x] B02 | DONE | Local service profile and preflight | 2026-12-17T11:46:57.853Z npm run verify -- B02 PASS run=97cd20c1f77b7d1b: 4 registered checks, 36 node:test tests, 0 skipped, live readiness and restart probe exit 0; doctor 8 pass / 1 warn / 0 fail / 3 defer; Temporal dev db 675840 to 679936 bytes across the restart; Supabase answered after start and restart. FFmpeg deferred to B11, not a B02 blocker. — evidence/B02/ — evidence/B02/ holds verification.json and live-services.json; services left stopped with data preserved. B03 next: FastAPI boundary and shared contracts.
 
-- [ ] B03 | TODO | FastAPI boundary and shared contracts | —
+- [x] B03 | DONE | FastAPI boundary and shared contracts | 2026-12-17T12:17:43.776Z npm run verify -- B03 PASS run=8cf1defc6daf3b36: 4 registered checks, 18 counted assertions, 0 skipped; 22 pytest boundary checks; OpenAPI snapshot and generated client byte-identical; live probe 8/8 over loopback incl. logged cancellation, redacted logs and a 503 for a dead database; strict typecheck exit 0. — evidence/B03/ — evidence/B03/ has verification.json and api-live.json; docs/api-setup.md documents the locked venv, the FF_API_ vs NEXT_PUBLIC_ split and the generated-contract workflow; Supabase left running for the next batch.
 
-- [ ] B04 | TODO | Tenant database foundation | —
+- [x] B04 | DONE | Tenant database foundation | 2026-12-17T12:39:49.320Z npm run verify -- B04 PASS run=e8bb7205b19fded8: 3 registered checks, 13 counted assertions, 0 skipped; 39 pytest checks (22 boundary + 17 tenant); six migrations apply twice with identical catalogs (10 tables, 24 policies, 8 functions); direct-access matrix 11/11 with PGRST205 refusals, zero exposed private objects and the API positive. — evidence/B04/ — evidence/B04/ has verification.json and direct-access.json; docs/tenant-database.md documents schema, roles, RLS and the idempotent migrations; forward migrations applied to the local DB without reset; B05 next.
 
-- [ ] B05 | TODO | Verified session and personal workspace | —
+- [x] B05 | DONE | Verified session and personal workspace | 2026-12-17T13:18:48.732Z npm run verify -- B05 PASS run=5e3bc37a22b131e5: 5 registered checks, 18 counted tests, 0 skipped; pytest 59 passed including F-065; tenant pytest 17 passed; 7 migrations apply twice with identical catalogs (10 tables, 28 policies, 9 functions); contracts drift 0; live E21 probe 16/16 checks; typecheck exit 0 and npm test 72 passed. — evidence/B05/ — evidence/B05/ holds verification.json, session.json and summary.md. /api/v1 session open/revoke, me and workspace routes verify ES256 tokens against the local JWKS, persist a revocation fence, create one personal workspace under racing first sign-in, and enforce If-Match revisions with ordered events and outbox. Next batch B06.
 
-- [ ] B06 | TODO | Node and React design foundation | —
+- [x] B06 | DONE | Node and React design foundation | 2026-12-17T14:28:55.256Z npm run verify -- B06 PASS run=987647008184d977: 4 registered checks, 12 counted TAP tests, 0 skipped; Playwright gallery suite 24 passed (hydration normal and reduced, keyboard and touch, axe accessibility, dialog focus trap/restore, tabs, dropdown, keyed rows, progress, light/dark/390 screenshots, reduced motion); D01 token and inventory checks 12 passed;  — evidence/B06/ — evidence/B06/ holds verification.json, summary.md, gallery screenshots (1440 light, dark chips, 390 narrow, reduced) and motion-trace.json (120 ms label, 240 ms toast, 1 ms reduced; tab indicator is Motion layout projection at the declared 180 ms). D01 variables are mirrored exactly; 15 accessible primitives and 4 motion primitives; the development-only gall
 
-- [ ] B07 | TODO | Sign-in and workspace shell | —
+- [x] B07 | DONE | Sign-in and workspace shell | 2026-12-17T15:29:41.903Z npm run verify -- B07 PASS run=ca0551489658b977: 5 registered checks, 5 counted TAP tests, 0 skipped; Playwright 37 passed (24 gallery + 13 shell) recording 30 browser assertions; client bundle scan 24 files with no service-role, database URL, token or key material; strict typecheck and next build exit 0; D02 and D03 bound as spec under the written brief. — evidence/B07/ — evidence/B07/ holds verification.json, summary.md, live.json, browser.json, bundle-scan.json and seven screenshots. Server-side Supabase cookie session is HttpOnly with no token in cookie, storage or HTML; /workspace is the only allowlisted return path; sign-in opens and sign-out revokes the FastAPI session; callback expiry, second-tab sign-out, history back
 
-- [ ] B08 | TODO | Draft library and resettable sample | —
+- [x] B08 | DONE | Draft library and resettable sample | 2026-12-17T16:22:14.783Z npm run verify -- B08 PASS run=b991776e4959fd97: 8 registered checks, 2 counted TAP tests, 0 skipped; pytest 64 passed including F-001 revoked-session draft fence and F-002 sample reset preserving the user flow; 8 migrations apply twice with identical catalogs (13 tables, 36 policies, 9 functions); tenant isolation 17 passed; contracts drift 0; strict typech — evidence/B08/ — evidence/B08/ holds verification.json, summary.md, live.json, browser.json and two screenshots. flows, drafts and draft_ops are tenant-scoped and forced-private; drafts are pinned non-executable until B15; If-Match compare-and-set refuses stale saves and renames without writing; the sample reset targets only the namespaced sample row; the dashboard renders r
 
-- [ ] B09 | TODO | Private preview and submission | —
+- [x] B09 | DONE | Private preview and submission | 2026-12-17T16:45:17.643Z npm run verify -- B09 PASS run=52eadba639deeac8: 7 registered checks, 4 counted TAP tests, 0 skipped; pytest 65 passed including F-011 (discard sends nothing, unauthorized and media-bearing submissions refused, viewer and foreign identity refused, authorized metadata-only send with inference not requested, no inference route); import rule tests 4 passed; str — evidence/B09/ — evidence/B09/ holds verification.json, summary.md, live.json, browser.json and two screenshots. Choose and preview stay on the device through one object URL that is revoked on discard; submission is metadata-only under an explicit affirmative decision with a development sink and a production 404; Send and analysis stay visibly unavailable; docs/private-impor
 
-- [ ] B10 | TODO | Bounded import and durable parts | —
+- [x] B10 | DONE | Bounded import and durable parts | 2026-12-17T17:19:18.287Z npm run verify -- B10 PASS run=135a517aad7a66ab: 4 registered checks, 2 counted TAP tests, 0 skipped; pytest 67 passed including F-067 (full declared volume refuses admission with 507, no asset, no reservation, unique locators once capacity returns) and F-074 (out-of-order, duplicate, conflicting, oversized, wrong-offset and missing parts yield one verified  — evidence/B10/ — evidence/B10/ holds verification.json and summary.md; docs/bounded-import.md documents tables, routes, disk layout, reservation math and recovery. Bytes live on the local volume under ws/ workspace /assets/ asset /gen1/epoch-1 with staged tmp, fsync and atomic rename before the row; admission holds a per-volume advisory lock and a locked usage row; accepted 
 
-- [ ] B11 | TODO | Verified upload and private playback | —
+- [x] B11 | DONE | Verified upload and private playback | 2026-12-17T19:41:26.853Z npm run verify -- B11 PASS run=be634a914dec1d8c: 9 registered checks, 8 counted TAP tests, 0 skipped; pytest 70 passed including F-085 (creator-only digest- and generation-checked approval, separate consent that needs a live approval, withdrawal and a discard that revokes both and refuses the next read), F-086 (shuffled, withheld, repeated and conflicting pa — evidence/B11/ — B11 done. Preview approval, analysis consent and discard are persisted in app.preview_approvals, app.consent_grants and app.purge_jobs; GET /assets gains approval and consent summaries; GET /assets/{id}/content serves one checked byte range with private no-store headers and 416 with the real size; DELETE fences access, journals the purge and removes the byte
 
-- [ ] B12 | TODO | Durable local analysis jobs | —
+- [x] B12 | DONE | Durable local analysis jobs | 2026-12-18T15:01:29.097Z npm run verify -- B12 PASS run=306b56caa453506d: 8 registered checks, 7 counted TAP tests, 0 skipped; pytest 76 passed including F-081 (loopback-only sockets and blocked name resolution, deterministic analysis id, 4 disjoint 60s cores with 2s clipped context, leased outbox dispatch, simulated workflow completes with zero egress), restart replays one started  — evidence/B12/ — B12 done. Analysis jobs persist in app.analyses, app.analysis_windows and app.analysis_checkpoints; a worker-only definer function lists due workspaces, the dispatcher leases outbox rows with SKIP LOCKED, and the Python Temporal worker registers control and heavy queues (proved against the local dev server). GET/POST analysis routes and paged coverage exist;
 
-- [ ] B13 | TODO | Timestamped observation pipeline | —
+- [x] B13 | DONE | Timestamped observation pipeline | 2026-12-18T15:22:18.815Z npm run verify -- B13 PASS run=b0af2d6d848ae788: 8 registered checks, 7 counted TAP tests, 0 skipped; pytest 83 passed including F-015 (real FFmpeg decode with exact PTS, scene cuts at 3000/6000 ms plus anchors, bounded representative frames, ordered visual segments with on-disk frame refs, empty speech for a silent clip, unavailable speech for an audio clip — evidence/B13/ — B13 done. Real FFmpeg v7.1 is provisioned at data/offline/bin/ffmpeg.exe with its digest pinned; segments and observations are ordered, guarded and readable through GET timeline and GET segment. Silent speech is valid, audio without whisper is unavailable, and unsupported or undecodable sources stop visibly. Tesseract, whisper.cpp, the local model and the em
 
-- [ ] B14 | TODO | Capability retrieval and safe proposals | —
+- [x] B14 | DONE | Capability retrieval and safe proposals | 2026-12-18T15:34:28.944Z npm run verify -- B14 PASS run=26a3b11d01966886: 7 registered checks, 2 counted TAP tests, 0 skipped; pytest 88 passed including F-017 (observed fact vs proposal vs confirmed answer vs question; one 1,250 example never becomes a threshold; secret value refused, handle kept), F-018 (latest eligible cards for a member, fabricated browser op unresolved, foreign — evidence/B14/ — B14 done. app.capabilities and app.catalog_chunks hold versioned cards and lexical chunks for invoice-intake and lead-qualification; app.proposals keeps draft candidates apart from saved user revisions. GET /api/v1/workspaces/{workspace_id}/catalog is member-scoped and returns only latest eligible cards. Deterministic validation is authoritative: thresholds 
 
-- [ ] B15 | TODO | Typed graph compiler and canonical digests | —
+- [x] B15 | DONE | Typed graph compiler and canonical digests | 2026-12-23T14:29:36.050Z npm run verify -- B15 PASS run=f6ae0dccadec8a13 checks=6: api 183 passed incl. F-028/F-090/E42 and builder-only validate route; IR parity 4 passed (4 vectors, 5 negatives); IR generator drift OK; migrations 17 files twice (39 tables, 112 policies, 12 functions); tenant isolation 17 passed; OpenAPI contracts OK — evidence/B15/ — IR flowforge.ir/1 compiler with canonical bytes and decision/workflow identities; flowforge.arg/1 expression nodes plus immutable condition.if@3, sheets.append@3, slack.post@3, invoice.extract@4, input.document@3, input.record@2; POST /flows/{id}/validate with immutable app.flow_projections; evidence/B15/summary.md; next: fresh session, node .flowforge/v41.m
 
-- [ ] B16 | TODO | Evidence review and clarification | —
+- [x] B16 | DONE | Evidence review and clarification | 2026-12-23T16:57:29.681Z npm run verify -- B16 PASS run=cdb49c0c04d8a0d1 checks=11 tests=38 skipped=0: review/answers API (F-016/F-020/F-087), 20 migrations twice, tenant isolation, contracts, rules+inventory 13, typecheck, next build, bundle scan, live browser proof 19 checks, migration-18 upgrade proof, session-clock 23 tests — evidence/B16/ — B16 done. Evidence studio + rule panel at /workspace/analyses/[id]/review with SSE and polling fallback, questions/answers/feedback migration, review read and answers command; evidence/B16/ holds verification.json, browser.json, 4 screenshots and summary.md; next: node .flowforge/v41.mjs next
 
-- [ ] B17 | TODO | Safe list editor and scenarios | —
+- [x] B17 | DONE | Safe list editor and scenarios | 2026-12-24T10:57:03.820Z 2026-12-24T09:08:35.909Z npm run verify -- B17 PASS run=decdc2db35eaf1ab checks=9 tests=21 skipped=0: 21 migrations twice, scenario API F-017/F-018/F-030, contracts, editor rules+inventory, strict typecheck, next build, bundle scan, live browser proof 25 checks, session-clock — evidence/B17/ — B17 done. Safe list editor at /workspace/flows/[flowId]/edit with boundary-case scenarios, migration 21 applied forward; evidence/B17 holds verification.json, browser.json, live.json, 4 screenshots and summary.md; next: node .flowforge/v41.mjs next
 
-- [ ] B18 | TODO | Persistent simulation and recovery | —
+- [x] B18 | DONE | Persistent simulation and recovery | 2026-12-28T13:16:06.665Z npm run verify -- B18 PASS run=b2f6b9c14fc99264 checks=8 tests=2 skipped=0: simulation F-029/F-089 + E03/E43 6 tests, API suite 217 passed in 583.80s, 23 migrations twice (52 tables, 169 policies, 17 functions), catalog isolation 17 passed, contracts OK, web typecheck, web build, bundle scan; amendment proof measured gte 0/1/1 and gt 0/0/1 messages with zero — evidence/B18/ — B18 done. Persistent simulation at /api/v1/workspaces/{id}/flows/{id}/simulate with isolated durable provider substitute (sim_rows/sim_messages), effect ledger (effects/effect_attempts), versioned business claims and immutable test reports at /test-reports/{id}; migration 23 applied forward; evidence/B18 holds verification.json, amendment-proof.log and summa
 
 - [ ] B19 | TODO | Interactive simulation and real-model demo | —
 
@@ -223,38 +219,38 @@ Refine only the selected FlowForge section. Keep the current information archite
 
 - [ ] B66 | TODO | Optional scoped automation and final gate | —
 
-## 7. Figma selection registry
+## 7. Design registry
 
-Use `bind` to replace PENDING. The “need by” ID is the first dependent development batch. Each D prompt remains available independently of build order.
+Every row is bound to its local written brief. The “need by” ID is the first dependent development batch. Each D brief in section 9 remains readable independently of build order, and `node .flowforge/batch.mjs figma D01` prints it together with the shared direction.
 
-- D01 | Foundations and motion library · need by B06 | PENDING
-- D02 | Access and session recovery · need by B07 | PENDING
-- D03 | Workspace and first success · need by B07 | PENDING
-- D04 | Private import · need by B09 | PENDING
-- D05 | Evidence studio · need by B11 | PENDING
-- D06 | Clarification and regeneration · need by B16 | PENDING
-- D07 | Workflow list editor · need by B17 | PENDING
-- D08 | Test bench and result proof · need by B19 | PENDING
-- D09 | Capture console · need by B21 | PENDING
-- D10 | Transfer and recovery center · need by B22 | PENDING
-- D11 | Privacy editing desk · need by B25 | PENDING
-- D12 | Graph authoring · need by B29 | PENDING
-- D13 | Inspector and edit conflict · need by B30 | PENDING
-- D14 | Export and safe handoff · need by B31 | PENDING
-- D15 | Team and ownership · need by B36 | PENDING
-- D16 | Permissions and evidence lifecycle · need by B37 | PENDING
-- D17 | Connections and destination selection · need by B41 | PENDING
-- D18 | Document validation · need by B43 | PENDING
-- D19 | Publication and version history · need by B44 | PENDING
-- D20 | Run monitor · need by B45 | PENDING
-- D21 | Human decision inbox · need by B47 | PENDING
-- D22 | Partial failure and reconciliation · need by B51 | PENDING
-- D23 | Triggers and intake queue · need by B52 | PENDING
-- D24 | Alerts and reconnection · need by B53 | PENDING
-- D25 | Workspace administration · need by B56 | PENDING
-- D26 | Private operator view · need by B59 | PENDING
-- D27 | Comparison and provisioning · need by B63 | PENDING
-- D28 | Sandbox controls · need by B65 | PENDING
+- D01 | Foundations and motion library · need by B06 | spec
+- D02 | Access and session recovery · need by B07 | spec
+- D03 | Workspace and first success · need by B07 | spec
+- D04 | Private import · need by B09 | spec
+- D05 | Evidence studio · need by B11 | spec
+- D06 | Clarification and regeneration · need by B16 | spec
+- D07 | Workflow list editor · need by B17 | spec
+- D08 | Test bench and result proof · need by B19 | spec
+- D09 | Capture console · need by B21 | spec
+- D10 | Transfer and recovery center · need by B22 | spec
+- D11 | Privacy editing desk · need by B25 | spec
+- D12 | Graph authoring · need by B29 | spec
+- D13 | Inspector and edit conflict · need by B30 | spec
+- D14 | Export and safe handoff · need by B31 | spec
+- D15 | Team and ownership · need by B36 | spec
+- D16 | Permissions and evidence lifecycle · need by B37 | spec
+- D17 | Connections and destination selection · need by B41 | spec
+- D18 | Document validation · need by B43 | spec
+- D19 | Publication and version history · need by B44 | spec
+- D20 | Run monitor · need by B45 | spec
+- D21 | Human decision inbox · need by B47 | spec
+- D22 | Partial failure and reconciliation · need by B51 | spec
+- D23 | Triggers and intake queue · need by B52 | spec
+- D24 | Alerts and reconnection · need by B53 | spec
+- D25 | Workspace administration · need by B56 | spec
+- D26 | Private operator view · need by B59 | spec
+- D27 | Comparison and provisioning · need by B63 | spec
+- D28 | Sandbox controls · need by B65 | spec
 
 ## 8. Cline implementation prompts
 
@@ -2587,23 +2583,24 @@ Register these checks, run `npm run verify -- B66` and apply the workspace exit 
 
 <!-- END:B66 -->
 
-## 9. Figma Design prompt library
+## 9. Local design specification library
 
-The command `node .flowforge/batch.mjs figma D01` combines the shared direction immediately below with the requested D section. If copying by hand, combine both parts and paste them into Figma Design. These prompts describe design deliverables only.
+The command `node .flowforge/batch.mjs figma D01` combines the shared direction immediately below with the requested D section. Both parts are written implementation instructions for this repository: they describe layout, hierarchy, states, reflow and motion in code terms. No design tool, frame, account or credit is involved, and a complete local specification means the work proceeds offline.
 
 <!-- FF:FIGMA -->
 
-### Figma Design • shared direction
+### Local visual direction • shared specification
 
-Work directly in this editable Figma Design file. Design only. Create native frames, nested Auto Layout, named components, variants, variables, text styles, constraints and prototype interactions where available. Where an action is unavailable, draw the relevant state and leave a short handoff annotation. No code, CSS, generated app, Figma Make project, flattened screenshot, external asset search or published link. Do the single D request below and stop. Create a named section for this ID. Leave earlier work intact.
+This project designs in written mode. There is no design service, no frame to inspect and no credits to spend: implement directly in the existing Next.js App Router surface with React, TypeScript and the project CSS modules. Reuse the D01 primitives, custom properties and motion inventory. Where a state is impossible to express with an existing primitive, add the smallest local extension and record it in the batch summary. Do the single D request below and stop. Never restyle a screen the batch does not own.
 
-FlowForge turns a demonstration into a workflow that someone can inspect and test. The signature interaction is a thin trail connecting a video timecode to a rule and then to its result. Work like a professional video editor combined with a precise operations console. Show the cause of a result at a glance. Use Northwind Studio, Invoice intake, VN-7 and INV-042 as synthetic content.
+FlowForge turns a demonstration into a workflow that someone can inspect and test. The signature interaction is a thin trail connecting a video timecode to a rule and then to its result. Work like a professional video editor combined with a precise operations console. Show the cause of a result at a glance, and let the reader compare exact amounts without hunting. Use Northwind Studio, Invoice intake, VN-7 and INV-042 as synthetic content.
 
-Use the D01 library once present. Warm porcelain #F7F8F5 workspace, white editing surfaces, charcoal #18221F text, #52615B secondary ink, cool graphite #11201E media stage with #F1F7F4 text, pine #006249 primary action, bright mint #9CF2BA only as an accent on graphite, amber #824900 questions and brick #A52D30 destructive actions. Use one dominant action, restrained fine borders, real hierarchy and open space. Avoid generic card grids, full-screen gradients, fake charts, glowing blobs and unrelated decoration.
+Use the D01 system. Warm porcelain #F4F6F3 canvas, white editing surfaces and #FAFBF9 raised panels; charcoal #16211D ink, #4F5D58 secondary and #69766F tertiary; the graphite #0E1A17 media stage with #17251F raised blocks and #EEF4F1 text; pine #006249 as the single accent, pressed #004635; #9CF2BA mint only on graphite; amber #824900 questions; brick #A52D30 destructive actions. Hairline #E5EAE4 and #D9E0DA rules carry the structure, #7C8983 proves a control boundary, #AEB9B3 marks a column rule. One dominant action per screen, restrained fine borders, real hierarchy and open space. No card around every region, no full-screen gradient, no fake chart, no glow and no decoration.
 
-Use Inter with tabular figures and IBM Plex Mono for time and identifiers. Work on a 4 px spacing unit. Start with a 1440 × 960 frame, 232 px navigation where useful and a 56 px header. Also show the critical 390 × 844 reflow. Annotate the 768 and 1280 breakpoints. Forms need persistent labels and correction text. Check contrast and keyboard focus. Avoid tiny icon targets and color-only meanings. Show variants as compact detail frames around one primary composition.
+Use Inter with tabular figures, and IBM Plex Mono for time, money and identifiers. Work on the 4 px scale with 8 px controls, 12 px panels and 44 px targets, and 40 px data rows. Compose at 1440 × 960 with a 232 px rail and 56 px header, a 720 px reading column and a 1120 px content column; annotate the 1280 and 768 breakpoints; prove the 390 × 844 reflow. Forms need persistent labels and correction text placed beside the field. Check contrast and keyboard focus, and never signal state by colour alone.
 
-Give every component family and text role a motion specification. Pair the key before and after states with matching layer names and prototype the primary interaction. Use 120 ms control feedback, 180 ms changes of state and 240 ms panel transitions. Stable text positions, 4–8 px travel, no character-by-character reveal of values. Include a reduced-motion alternative and focus destination. Keep annotations on a separate handoff strip. Finish with a clearly named, selectable primary frame and a list of created variants. Never invent finished application data outside the requested example.
+Give every component family and text role a motion specification: 120 ms control feedback, 180 ms changes of state, 240 ms panel transitions over 4–6 px, and a 140 ms exit. Keep text positions stable, never animate a numeric glyph, and give each motion its reduced equivalent. Keep the resident values — timecodes, amounts, identifiers, inputs and focus — immediate with at most a brief surrounding highlight. Finish by comparing the rendered routes and states at the target widths and recording what you verified and what remains unverified. Never invent finished application data outside the requested example.
+
 
 <!-- END:FIGMA -->
 
@@ -2611,9 +2608,13 @@ Give every component family and text role a motion specification. Pair the key b
 
 ### D01 · Foundations and motion library
 
-Create “01 • Foundations” as an editable component library. Start with a distinctive mark made from a playhead crossing two offset workflow rails and a quiet FlowForge wordmark. Define surface, text, border, intent, focus, radius and spacing aliases. Use Inter 32/40, 24/32, 18/26, 15/22 and 13/18 plus monospaced 13/18. Use 8 px control corners, 14 px panels and 44 px touch targets.
+Build the D01 foundation in the shared library: `apps/web/src/styles/tokens.css`, `globals.css`, `ui.module.css` and the primitives in `apps/web/src/components`. Keep the FlowForge mark made from a playhead crossing two offset workflow rails beside a quiet wordmark. Define the surface, ink, border, intent, focus, radius, spacing, layout and type aliases exactly as the FF:MOTION contract states, and make every primitive read them instead of repeating a literal.
 
-Create button, field, icon button, checkbox, tabs, tooltip, toast, confirmation dialog, table row, progress, status pill, skeleton and evidence chip. Include hover, press, focus, disabled, loading and error variants where meaningful. Showcase one short invoice row on porcelain and one timeline on graphite. Prototype a focused chip becoming a selected citation and a pressed action becoming confirmed. Add a motion legend for headings, helper copy, values, errors and icons.
+Compose the library as a spec sheet, not a card grid: a 232 px index rail, a 720 px reading column and hairline-separated sections for palette, type ramp, component variants, interactions and status, motion inventory and handoff. Show one short invoice row on porcelain and one evidence-chip row on graphite. The ramp runs display 28/36 to mono 13/18 plus the 12/16 caption used for column heads; controls are 8 px corners at a 44 px target, panels 12 px, data rows 40 px.
+
+Cover default, hover, pressed, focus, disabled, loading, error, selected, open and confirmed for the button, field, icon button, checkbox, tabs, tooltip, toast, confirmation dialog, table row, progress, status pill, skeleton, evidence chip, index item and dropdown. At 1024 the rail becomes a horizontal index; at 768 the specimens collapse to a single column and the type and palette rows stack; at 390 the page never scrolls sideways and the motion table scrolls inside its own container. A focused chip becomes the selected citation and a pressed action becomes confirmed, with the semantic state pinned independently of the animation.
+
+Motion: 120 ms control feedback, 180 ms state change, 240 ms panel entry over 6 px and a 140 ms exit over 4 px; headings reveal once as a group; values, timecodes and identifiers are immediate. Record every role in the inventory with its reduced equivalent. Verify by rendering the library at 1440, 1280, 768 and 390 with keyboard traversal, 200% zoom and reduced motion, and keep the stored screenshots in step with the render you inspected.
 
 <!-- END:D01 -->
 
@@ -2621,9 +2622,11 @@ Create button, field, icon button, checkbox, tabs, tooltip, toast, confirmation 
 
 ### D02 · Access and session recovery
 
-Create “02 • Access”. Use a 420 px sign-in column beside a generous graphite editorial stage. In the stage draw a restrained invoice crop, the highlighted transcript “$1,000 or more” and its matching rule linked by a precise line. Use “Teach a workflow once. Check every decision.” Keep the form primary. Use email, password, show password and Sign in, with a clear local workspace label.
+Build the sign-in route on the D01 system. Use a 400 px form column beside a generous graphite editorial stage, separated by one hairline and no card. In the stage show a restrained invoice crop, the highlighted transcript “$1,000 or more” and its matching rule, joined by a single hairline and one mint point. Use “Teach a workflow once. Check every decision.” Keep the form primary, with email, password, show password and Sign in, plus the clear local workspace label.
 
-Draw invalid credentials, disabled during submit, expired callback and offline variants. Preserve an entered email. Mobile keeps a small mark and concise vertical form. Prototype moving from form to checking to authenticated shell placeholder. Restore focus to the error summary on failure and keep the password field steady.
+Reserve the summary plate above the fields at its full height in every state so an error never moves the password control. Draw invalid credentials, disabled during submit, expired callback and offline, and preserve an entered email. At 1024 the column keeps its width and the stage stacks beneath the form; at 860 the stage steps aside and the form owns the viewport with a small mark and a concise vertical field order. Errors return focus to the summary and are announced once.
+
+Motion: the submit control takes 120 ms tint feedback with its label held in place, the summary plate appears without shifting layout, and the stage is static. Verify the signed-out, invalid, expired, offline and reduced-motion states at 1440, 768 and 390, with keyboard order email → password → show → submit and visible focus throughout.
 
 <!-- END:D02 -->
 
@@ -2631,9 +2634,11 @@ Draw invalid credentials, disabled during submit, expired callback and offline v
 
 ### D03 · Workspace and first success
 
-Create “03 • Workspace”. Give Northwind Studio a slim navigation rail, search shortcut, mode indicator and one New workflow action. Lead with “Continue where you left off” and a single detailed Invoice intake row with last change, unresolved question and tiny evidence strip. Follow with a simple workflows table. Design a compact P0 rail and expanded future navigation variant.
+Build the authenticated workspace. Give Northwind Studio a 232 px rail with a quiet uppercase section label, a 56 px header carrying the breadcrumb, mode indicator, command trigger and Sign out, and exactly one New workflow action. Lead with “Continue where you left off” inside a 720 px reading column, and keep the single detailed Invoice intake row with its last change, unresolved question and tiny evidence strip as the first row of substance. Follow it with the workflows table under a hairline and uppercase column heads, and keep the compact P0 rail and the expanded future-navigation variant as two states of the same rail.
 
-Draw a true first visit, populated list, name search with no results, workspace unavailable, stale edit and Reset sample confirmation that protects user work. Label fixtures Sample. On mobile convert the table into rows with one visible status and a menu. Prototype selection, command search and an expanding action menu. Return focus to the original row.
+Draw a true first visit, populated list, name search with no results, workspace unavailable, stale edit and Reset sample confirmation that protects user work, and label fixtures Sample. Revisions and last-change timestamps use the mono role, right-aligned and tabular, so they compare down the page; the draft status stays a labelled pill with a dot. At 1024 the rail becomes a drawer and the table keeps its columns; at 768 rows compress without hiding the name, status or the edit control, and long names wrap instead of truncating. Row selection, command search and an expanding row menu return focus to the row that opened them. Never turn the table into a wall of cards.
+
+Motion: rail and table rows take 120 ms hover feedback, the drawer enters over 240 ms and returns focus to its trigger, and the confirmation dialog enters over 240 ms and exits over 140 ms. Verify first-visit, populated, no-results, unavailable and revoked states at 1440, 768 and 390 with keyboard traversal and reduced motion.
 
 <!-- END:D03 -->
 
@@ -2641,9 +2646,11 @@ Draw a true first visit, populated list, name search with no results, workspace 
 
 ### D04 · Private import
 
-Create “04 • Import”. Start with “Choose a recording” and explain that preview stays on this device. Use a wide quiet drop zone with keyboard file picker, supported media helper and local space estimate. After selection replace the empty area with a 16:9 graphite player, filename, timecode, size and a clearly distinct Discard control.
+Build the import route on the D01 system. Start with “Choose a recording” and explain that preview stays on this device. Use a wide quiet drop zone with a keyboard file picker, the supported-media helper and a local space estimate, drawn with a single dashed control border on the raised surface and no card around it. After selection replace the empty area with a 16:9 graphite player followed by filename, timecode and size as a hairline definition list, and keep Discard visually distinct from the forward action.
 
-Show separate steps for preview, transfer to local host and allowing analysis. No prechecked permissions. Include an unsupported file, inadequate space, interrupted at 63%, retry missing parts and hash verification. Prototype the drop area collapsing into the preview, then an actual receipt progress rail. Never turn a failed verification into a green complete state.
+Show separate steps for preview, transfer to local host and allowing analysis, each a numbered rule-separated section with its own supporting copy, and no prechecked permissions. Include unsupported file, inadequate space, interrupted at 63%, retry missing parts and hash verification, and never turn a failed verification into a green complete state. The drop area collapses into the preview in place, then into a receipt progress rail that reports real values only. At 768 the player keeps its 16:9 ratio and the meta list stays above the actions; at 390 the controls wrap below the player without covering it, and Discard never sits adjacent to the primary action.
+
+Motion: the swap from empty area to player is one grouped 240 ms transition with no layout jump, progress advances over 180 ms with real values, and an error appears in reserved space below the field. Verify empty, preview, consent, progress, failure and verified states at 1440, 768 and 390.
 
 <!-- END:D04 -->
 
@@ -2651,9 +2658,11 @@ Show separate steps for preview, transfer to local host and allowing analysis. N
 
 ### D05 · Evidence studio
 
-Create “05 • Evidence”. Make an editorial split with a large graphite player at left, 360 px action transcript at right and a shared full-width time ruler. The player shows a carefully typeset fictional invoice crop with a highlighted total. Use cues 00:41 “over $1,000” and 01:53 “$1,000 or more”. Add play, speed, seek, caption and accurate range controls.
+Build the evidence studio as an editorial split on one grid: a large graphite player at left, a 360 px action transcript at right, and a single full-width time ruler beneath both so the playhead reads across the whole composition. The player shows a carefully typeset fictional invoice crop with a highlighted total. Use cues 00:41 “over $1,000” and 01:53 “$1,000 or more”, with play, speed, seek, caption and accurate range controls on the graphite surface using the mint accent for the played portion only.
 
-Draw selected observation, paused tail, pending OCR, offline model, missing span, expired clip and access withdrawn. Prototype selecting the second quote. The playhead moves and a fine mint line connects the crop to the matching transcript. Do not animate the numeric glyphs. Mobile uses a sticky compact player with transcript below.
+Draw selected observation, paused tail, pending OCR, offline model, missing span, expired clip and access withdrawn, each distinguished by a labelled pill plus a dot rather than colour alone. Selecting the second quote moves the playhead and draws a fine mint line from the crop to the matching transcript line; the transcript keeps a stable line height so the text never reflows during selection and the numeric glyphs never animate. Align the timecodes on a shared mono column so 00:41 and 01:53 compare at a glance, and keep the selected citation visibly in place while the player moves.
+
+At 1024 the transcript narrows to 320 px without losing the time column; at 768 the ruler stays full width and the transcript drops below the player; at 390 a sticky compact player sits above a scrolling transcript, and the chosen passage stays visible. Motion: 180 ms playhead movement, 120 ms selection feedback and a 140 ms trace fade; disabled entirely under reduced motion. Verify every state at 1440, 768 and 390.
 
 <!-- END:D05 -->
 
@@ -2661,9 +2670,11 @@ Draw selected observation, paused tail, pending OCR, offline model, missing span
 
 ### D06 · Clarification and regeneration
 
-Create “06 • Resolve a rule”. Show one precise question, “Should $1,000 trigger a notification?” Place two timestamped quotes above choices “More than $1,000”, “$1,000 or more” and “I need to check”. No default choice. Show the boundary examples as a compact three-row preview and a restrained Confirm rule action.
+Build “resolve a rule”. Show one precise question, “Should $1,000 trigger a notification?”, with two timestamped quotes above the choices “More than $1,000”, “$1,000 or more” and “I need to check”. No choice is preselected and none is styled as the expected answer. Show the boundary examples as a compact three-row table whose amount column is mono, right-aligned and tabular, so 999.99, 1,000.00 and 1,000.01 align by place value, and close with one restrained Confirm rule action.
 
-Include confirmed, conflicting evidence, missing final interval, unable to infer and expired evidence variants. Also draw a selected-step regeneration diff with a locked destination, Accept change, Keep mine and optional private feedback. Prototype selection changing only the equality row and moving the citation into a confirmed rule chip. Keep focus on the question after a failed save.
+Align both citations on a shared time column directly above the choice group, so the evidence sits closer to the decision than to the page frame. Include confirmed, conflicting evidence, missing final interval, unable to infer and expired evidence variants, and draw the selected-step regeneration diff with a locked destination, Accept change, Keep mine and optional private feedback. Selecting an answer changes only the equality row of the comparison table and, once confirmed, moves the citation into a confirmed rule chip; the question and its choices never move, and long options wrap without shifting their controls.
+
+At 768 the two quotes stack above the question in reading order; at 390 the choice group becomes a single column of full-width targets of at least 44 px. After a failed save, focus returns to the question. Motion: 180 ms change of the affected comparison row only, 240 ms entry of the regeneration diff, 120 ms choice feedback. Verify each state at 1440, 768 and 390.
 
 <!-- END:D06 -->
 
@@ -2671,9 +2682,11 @@ Include confirmed, conflicting evidence, missing final interval, unable to infer
 
 ### D07 · Workflow list editor
 
-Create “07 • Steps”. Present a step navigator and a spacious inspector with “Read invoice”, “Append row”, “Check amount” and “Notify finance”. Distinguish variable chips, confirmed constants, secret handles and unresolved mappings. Show amount in USD, a readable comparison operator, exact decimal entry and a visible test-effect summary. Use labeled simulation-only destinations.
+Build the step editor as a two-pane working surface: a step navigator listing “Read invoice”, “Append row”, “Check amount” and “Notify finance”, and a wider inspector that owns the selected step. Divide the pair with one hairline, give the navigator a fixed 280 px column and let the inspector take the remaining width up to the 1120 px content column. Distinguish variable chips, confirmed constants, secret handles and unresolved mappings by shape and label, never by colour alone.
 
-Draw a missing source, unresolved target, unsaved edits, save conflict and named scenario creation. Prototype changing greater-than to greater-than-or-equal, highlighting only affected test rows, then opening its citation. Mobile replaces inspector with an accessible detail view and a return label. Keep the text cursor still when validation arrives.
+Show amount in USD in the mono role, a readable comparison operator as its own control rather than a symbol, exact decimal entry with a persistent label, and a visible test-effect summary naming how many rows change. Label simulation-only destinations explicitly. Draw missing source, unresolved target, unsaved edits, save conflict and named scenario creation. Changing greater-than to greater-than-or-equal highlights only the affected test rows in the summary, then opens its citation in the evidence surface.
+
+At 1024 the navigator narrows to 240 px; at 768 the inspector replaces the navigator as an accessible detail view with a visible return label that restores focus to the selected step. Validation appears directly beside its field and the text cursor stays still when it arrives. Motion: 120 ms control feedback, 180 ms highlighting of affected rows, 240 ms detail-view entry. Verify each state at 1440, 768 and 390.
 
 <!-- END:D07 -->
 
@@ -2681,9 +2694,11 @@ Draw a missing source, unresolved target, unsaved edits, save conflict and named
 
 ### D08 · Test bench and result proof
 
-Create “08 • Test bench”. Pair a selectable list of invoice fixtures with a large ordered output inspector. Display INV-043 at $999.99 and INV-044 at $1,000.00. Show the exact row preview and “Review invoice INV-044 for USD 1000.00”. Emphasize “Simulation · No messages sent”. Draw the selected path as hairline rails beside each step.
+Build the test bench as a fixture list beside a large ordered output inspector, with the inspector taking clearly more width than the fixture column. Selectable invoice fixtures sit in a dense list with mono identifiers; the inspector shows INV-043 at $999.99 and INV-044 at $1,000.00, the exact row preview, and “Review invoice INV-044 for USD 1000.00”. Emphasise “Simulation · No messages sent” as a persistent labelled state, not a colour wash, and draw the selected path as hairline rails beside each step.
 
-Add one-cent-above, missing currency, assertion failed, worker recovering, stale report and duplicate variants. Prototype switching fixtures. Reveal the chosen path, then the row receipt, then the message preview only when due. Provide an expected/actual diff and a direct link back to the condition. Keep the selected case and field focus on small screens.
+Compare expected against actual in a two-column table whose amounts use the mono role, right-aligned and tabular, with the differing cell marked by text as well as tone. Add one-cent-above, missing currency, assertion failed, worker recovering, stale report and duplicate variants. Switching fixtures reveals the chosen path, then the row receipt, then the message preview only when it is actually due, and always offers a direct link back to the condition that decided it.
+
+At 1024 the fixture list narrows but keeps identifiers whole; at 768 the pair stacks with the selected case summary above the inspector; at 390 the selected case and field focus are preserved through the reflow and no table scrolls the page. Motion: 180 ms reveal of the path, 120 ms fixture selection feedback, and the receipt and preview appear in sequence without moving the selected case. Verify every variant at 1440, 768 and 390.
 
 <!-- END:D08 -->
 
@@ -2691,9 +2706,11 @@ Add one-cent-above, missing currency, assertion failed, worker recovering, stale
 
 ### D09 · Capture console
 
-Create “09 • Record”. Design preflight for display permission, audio options, device storage and format compatibility. Microphone starts off. Create a minimal floating recording bar with elapsed time, local indicator, pause, stop and discard. Show a browser-owned chooser as an annotated transition only. Never imitate an operating-system permission dialog.
+Build the capture console as a preflight on the D01 system. Show display permission, audio options, device storage and format compatibility as a short definition list with a status beside each row, each status a labelled pill with a dot. Microphone starts off and is never prechecked. Keep the primary start action single and stationary, and hold the preflight in one 720 px column.
 
-Draw permission denied with Import instead, muted audio, paused, active, finishing, browser-ended and low-disk states. Prototype pause changing recording status immediately, then stop opening private preview. Show the unsupported mobile capture alternative without suggesting a false recording capability. Use a steady red dot with a text label.
+Design a minimal floating recording bar with elapsed time in the mono role, a local indicator, pause, stop and discard. Recording is the only dark surface. Show the browser-owned chooser as an annotated transition only and never imitate an operating-system permission dialog. Draw permission denied with an Import instead path, muted audio, paused, active, finishing, browser-ended and low-disk states; keep stop and discard separated by a hairline gap and never adjacent. Paused, active and finishing change the status text and the timer immediately.
+
+At 768 the bar shortens but keeps the timer at a fixed width so digits never shift the controls; at 390 the unsupported-capture alternative is stated in text beside the Import path, and no control covers the active ones. Motion: pause and resume change state within 120 ms with no movement of the timer, and the low-disk warning enters in reserved space. The recording indicator is a steady dot with a text label, never a pulsing animation. Verify every state at 1440, 768 and 390.
 
 <!-- END:D09 -->
 
@@ -2701,9 +2718,11 @@ Draw permission denied with Import instead, muted audio, paused, active, finishi
 
 ### D10 · Transfer and recovery center
 
-Create “10 • Recovery”. Present one recording named Invoice walkthrough, an honest recovery summary and three independent tracks for verified local bytes, analyzed time and optional replica. Use a segmented ruler with exact missing interval 01:59:00.000–02:00:00.000 and a visible Retry interval action. Show storage reserve and a projected requirement.
+Build the recovery centre around one recording named Invoice walkthrough, an honest recovery summary and three independent tracks for verified local bytes, analyzed time and the optional replica. Give each track its own labelled row on a shared scale, and never merge them into one number. Draw a segmented ruler with the exact missing interval 01:59:00.000–02:00:00.000 in the mono role and a visible Retry interval action beside it.
 
-Draw interrupted recording with playable prefix, unknown lost time, low space, changed file, consent withdrawn, signed-out resume and replica deferred. Include a separate opt-in for local host buffering. Prototype a retry filling only the missing interval. Never collapse independent statuses into one percentage. On mobile retain access to the exact times as text.
+Show storage reserve and a projected requirement as labelled values with units, not as a decorative meter. Draw interrupted recording with playable prefix, unknown lost time, low space, changed file, consent withdrawn, signed-out resume and replica deferred. Include a separate opt-in for local host buffering. A retry fills only the missing interval and leaves the verified prefix untouched.
+
+At 1024 the three tracks stack but keep their shared scale; at 768 the ruler keeps its labels and the exact times remain selectable text; at 390 each track becomes a compact block with the missing interval repeated as text, because a ruler alone is not readable at that width. Motion: a retry advances one track over 180 ms from real values only, and the summary never animates. Verify every state at 1440, 768 and 390.
 
 <!-- END:D10 -->
 
@@ -2711,9 +2730,11 @@ Draw interrupted recording with playable prefix, unknown lost time, low space, c
 
 ### D11 · Privacy editing desk
 
-Create “11 • Privacy edit”. Use a dark video stage, pale inspector and a multitrack ruler with trim, opaque masks and mute ranges. Show a fictional scrolling account field covered by an opaque rectangle with keyframes. Provide time inputs, directional nudges and a list alternative to drag. Place source and approved time side by side.
+Build the privacy desk as a dark video stage above a pale inspector, with a multitrack ruler carrying trim, opaque masks and mute ranges on one shared time axis. Show a fictional scrolling account field covered by an opaque rectangle with keyframes, and place source time and approved time side by side in the mono role so they can be compared directly. Provide time inputs, directional nudges and a list alternative to dragging, so nothing depends on a pointer.
 
-Design a local-only edit, original transfer consent, rendering, failed verification, approved derivative and edits-since-approval states. Separate Download original from Review sanitized copy. Prototype moving between two mask keyframes and invalidating approval on change. Both frames must remain fully covered. Design a touch-friendly single-track mobile editor.
+Draw local-only edit, original transfer consent, rendering, failed verification, approved derivative and edits-since-approval states. Keep Download original separate from Review sanitized copy, and never let one imply the other. Moving between two mask keyframes must keep both frames fully covered, and any edit after approval invalidates that approval visibly with a text reason, not just a tint.
+
+At 1024 the inspector keeps its own column and the ruler stays aligned to the stage; at 768 the inspector sits below the stage with the same order; at 390 the desk becomes a touch-friendly single-track editor with nudge controls and the list alternative, and the stage remains proportional. Motion: 180 ms movement between keyframes with the mask drawn, 120 ms control feedback, 240 ms entry of the rendering panel. Verify each state at 1440, 768 and 390.
 
 <!-- END:D11 -->
 
@@ -2721,9 +2742,11 @@ Design a local-only edit, original transfer consent, rendering, failed verificat
 
 ### D12 · Graph authoring
 
-Create “12 • Builder”. Use an expansive light dotted work surface, compact tool shelf and floating fit, zoom and List view controls. Draw six carefully spaced typed nodes from document through total check, with labeled true and false rails and a shared finish. Put the rule and sample amount in different visual roles. Reserve a right inspector when a node is selected.
+Build the graph canvas on an expansive light dotted work surface with a compact tool shelf and floating fit, zoom and List view controls. Draw six carefully spaced typed nodes from document through total check, with labelled true and false rails and a shared finish. Put the rule and the sample amount in different visual roles — the operator and amount are mono, tabular and never abbreviated — and reserve a right inspector column that opens only when a node is selected.
 
-Show blank, sample, from recording, clone without bindings, selected route, connection preview, invalid port, dependency removal and undo/redo. Include a keyboard connection picker and a list-equivalent narrow view. Prototype selecting a path and docking the inspector without losing the current node. Keep static labels during the camera transition.
+Show blank, sample, from recording, clone without bindings, selected route, connection preview, invalid port, dependency removal and undo/redo. Include a keyboard connection picker and a list-equivalent narrow view, so the graph is never the only route. Selecting a path docks the inspector without losing the current node or the viewport, and static node labels stay in place during any camera transition.
+
+At 1280 the inspector keeps 320 px and the canvas keeps its margins; at 768 the toolbar collapses to one row above the canvas and the inspector becomes a bottom sheet that returns focus to its node; at 390 the list-equivalent view is the default with the same typed information. Motion: 240 ms panel entry, 180 ms selection of a route, and no motion of labels during a trigger. Verify each state at 1440, 1280, 768 and 390.
 
 <!-- END:D12 -->
 
@@ -2731,9 +2754,11 @@ Show blank, sample, from recording, clone without bindings, selected route, conn
 
 ### D13 · Inspector and edit conflict
 
-Create “13 • Inspector”. Show typed source chips connected to row columns, “When amount is missing” with Request correction, explicit transform previews, evidence source and reversible edit history. Show dependent fields when a node is removed. Keep configuration adjustments prominent and place diagnostics directly below their controls.
+Build the inspector as a focused configuration surface on the D01 system. Show typed source chips connected visibly to row columns, “When amount is missing” with Request correction, explicit transform previews, the evidence source of each value and a reversible edit history. When a node is removed, show the dependent fields it takes with it. Configuration stays prominent and every diagnostic sits directly below the control that owns it.
 
-Design a three-way conflict showing base, current team value and my draft with a per-field choice. Add a locked confirmed field, proposed replacement, revision warning, remap and discard flow. Prototype switching between tab and inspector without jumping the canvas. Show mobile in two steps with a visible route back to the selected node.
+Design the three-way conflict as three aligned columns — base, current team value and my draft — with a per-field choice, and align the three values by field rather than by column label. Add a locked confirmed field, a proposed replacement, a revision warning, a remap and a discard flow. Switching between the tab and the inspector must never jump the canvas or lose the selected node.
+
+At 768 the inspector takes the full column and the conflict columns stack in compare order with their labels attached to their values; at 390 the flow is two steps with a visible route back to the selected node. Motion: 180 ms field-level change, 240 ms panel entry, and no movement of the canvas or the text cursor while a value is being edited. Verify each state at 1440, 768 and 390.
 
 <!-- END:D13 -->
 
@@ -2741,9 +2766,11 @@ Design a three-way conflict showing base, current team value and my draft with a
 
 ### D14 · Export and safe handoff
 
-Create “14 • Export”. Make target version and portability decision the headline. Compare a portable Lead qualification example to an Invoice intake example that needs a manual handoff. Display a per-step compatibility table, specific reason for blocked extraction and setup checklist for credential rebinding. Never imply exported files are already deployed.
+Build the export surface so the target version and the portability decision are the headline, above every detail. Compare the portable Lead qualification example with the Invoice intake example that needs a manual handoff, using the same layout for both so the difference is the content, not the styling. Display a per-step compatibility table, the specific reason for a blocked extraction, and a setup checklist for credential rebinding.
 
-Show Download JSON only when eligible, Download handoff for documentation, empty credential slots, expired and revoked downloads, plus a separate pilot bridge option. Prototype expanding the blocked row to reveal remediation. The mobile view presents decisions before details. Make the non-executable document visually distinct from the portable package.
+Keep Download JSON available only when eligible and Download handoff available for documentation, with empty credential slots, expired and revoked downloads and a separate pilot bridge option drawn as distinct states. Never imply that an exported file is already deployed. Expanding a blocked row reveals its remediation in place without moving the other rows, and the non-executable handoff document is visually distinct from the portable package through structure and labels rather than colour alone.
+
+At 768 the comparison stacks and each decision keeps its reason attached; at 390 decisions come before details in reading order, and the per-step table becomes a labelled list that keeps each value with its field. Motion: 240 ms expansion of a blocked row, 120 ms control feedback, and no animation of digests or versions. Verify each state at 1440, 768 and 390.
 
 <!-- END:D14 -->
 
@@ -2751,9 +2778,11 @@ Show Download JSON only when eligible, Download handoff for documentation, empty
 
 ### D15 · Team and ownership
 
-Create “15 • People”. Lay out a workspace switcher, invitation queue and compact members table with Owner, Admin, Builder, Reviewer and Viewer labels. Give roles an understandable capabilities summary. Separate pending invitations from active members. Show a small local test inbox state for onboarding.
+Build the people surface on the D01 system. Lay out a workspace switcher, an invitation queue and a compact members table carrying the Owner, Admin, Builder, Reviewer and Viewer labels. Give each role an understandable capabilities summary, and separate pending invitations from active members with a clear heading and rule between them rather than a second card. Show the small local test inbox state for onboarding.
 
-Draw invite, resend, revoke, expired link, role change, single owner protection, removal with reassignment and two-party transfer confirmation. Prototype changing workspace and replacing the old content with a clean loading state before new data. Mobile puts secondary actions in a labeled sheet and returns focus on cancel.
+Align identity, role and the available action on one row, and put the role label in a fixed-width column so the roles read down the table. Draw invite, resend, revoke, expired link, role change, single-owner protection, removal with reassignment and two-party transfer confirmation. Switching workspace replaces the old content with a clean loading state before the new data arrives, never showing stale rows under the new name.
+
+At 1024 the members table keeps its columns; at 768 secondary actions move into a labelled sheet and cancel returns focus to the row it was opened from; at 390 each member becomes a row block that keeps the role label attached to the person. Motion: 240 ms sheet entry, 180 ms exchange of workspace content, 120 ms control feedback. Verify each state at 1440, 768 and 390.
 
 <!-- END:D15 -->
 
@@ -2761,9 +2790,11 @@ Draw invite, resend, revoke, expired link, role change, single owner protection,
 
 ### D16 · Permissions and evidence lifecycle
 
-Create “16 • Evidence access”. Show a workflow permissions summary beside a separate source-media grant. Name the recording, purpose, permitted viewer, expiry and revoke control. Include a private-by-default selector for optional replication. Show a reviewer who sees an approval summary with the recording locked.
+Build the evidence-access surface as two clearly different things on one page: the workflow permissions summary and, beside it, the separate source-media grant. Name the recording, its purpose, the permitted viewer, the expiry and the revoke control, and keep purpose, expiry and revoke close together so the decision reads as one block. Include the private-by-default selector for optional replication and keep it visually subordinate to the grant itself.
 
-Draw policy tightening impact, grant issuance, withdrawal during playback, teaching evidence expired, source still required, purge pending offline device and complete. Prototype replacing the video with a neutral protected state immediately and preserving the review summary. Avoid exit animations that keep revoked pixels visible.
+Draw policy tightening impact, grant issuance, withdrawal during playback, teaching evidence expired, source still required, purge pending on an offline device, and complete. When a grant is withdrawn during playback, replace the video with a neutral protected state immediately: no exit animation may keep a revoked pixel on screen. A reviewer without the grant sees the approval summary with the recording locked and the reason stated.
+
+At 1024 the two columns stay side by side; at 768 they stack with the grant above the summary, because the grant is the decision; at 390 the allowed summary stays readable in full and the revoke control stays beside its documentation. Motion: an immediate swap on revocation, 180 ms for a normal state change, 120 ms control feedback. Verify each state at 1440, 768 and 390.
 
 <!-- END:D16 -->
 
@@ -2771,9 +2802,11 @@ Draw policy tightening impact, grant issuance, withdrawal during playback, teach
 
 ### D17 · Connections and destination selection
 
-Create “17 • Connections”. Use clear service names and verified account labels for Google and Slack. Include scope explanations, connection health, last test and reconnect. Build a destination picker comparing two finance channels by team and immutable ID. Show worksheet headers next to the expected mapping.
+Build the connections surface with clear service names and verified account labels for Google and Slack. Show scope explanations, connection health, the last test and reconnect on one row per service, so identity, health and permissions align. In the destination picker, compare two finance channels by team and immutable ID, and place the worksheet headers next to the expected mapping so the reader can confirm the shape before choosing.
 
-Design consent declined, grant expired, account revoked, resource renamed, no permission, schema mismatch and rebind-required states. Prototype choosing the intended channel then inspecting the resulting effect preview. On mobile show one resource identity per row, including enough context to avoid choosing a similarly named destination.
+Keep one resource identity together on a single line — service, account and immutable ID in the mono role — and give look-alike destinations enough room that the identifying difference is never truncated. Design consent declined, grant expired, account revoked, resource renamed, no permission, schema mismatch and rebind-required states. Choosing the intended channel then shows the resulting effect preview before anything is committed.
+
+At 1024 the picker keeps both identities fully visible; at 768 the comparison stacks with the IDs intact; at 390 one resource identity per row, including enough context to avoid choosing a similarly named destination, and the mapping becomes a labelled list. Motion: 180 ms selection, 240 ms preview entry, and identifiers never animate. Verify each state at 1440, 768 and 390.
 
 <!-- END:D17 -->
 
@@ -2781,9 +2814,11 @@ Design consent declined, grant expired, account revoked, resource renamed, no pe
 
 ### D18 · Document validation
 
-Create “18 • Intake”. Pair a legible native-vector invoice page with a field panel for supplier, invoice ID, issue date, currency and total. Use VN-7, INV-042, 2026-12-08 and USD 1,250.00. Place page and region chips beside values. Include a separate Drive snapshot revision.
+Build the intake surface as a document page beside a validated field panel. The page is a legible native vector invoice, and the panel holds supplier, invoice ID, issue date, currency and total. Use VN-7, INV-042, 2026-12-08 and USD 1,250.00, with amounts and dates in the mono role and tabular. Place page and region chips beside the values they support, and include the separate Drive snapshot revision as its own labelled block.
 
-Show conflicting totals with two highlighted areas, missing currency, encrypted document, file too large and changed revision. Prototype clicking a candidate field to focus its matching region, then requesting new review after correction. On mobile alternate the cropped source and fields without losing the selected value.
+Clicking a candidate field focuses its matching region on the page, and both stay visibly linked so the value cannot be read without its source. Show conflicting totals with two highlighted areas, missing currency, an encrypted document, a file too large and a changed revision. Correcting a value offers a new review request rather than silently reusing the old extraction, and the field keeps its diagnostic beside it.
+
+At 1024 the page shrinks but the field panel keeps its labels; at 768 the pair alternates as source and fields without losing the selected value; at 390 the cropped source and the fields alternate in reading order and the selected region stays in context. Motion: 180 ms between the page region and its field, 120 ms field feedback, 240 ms entry of the revision block. Verify each state at 1440, 768 and 390.
 
 <!-- END:D18 -->
 
@@ -2791,9 +2826,11 @@ Show conflicting totals with two highlighted areas, missing currency, encrypted 
 
 ### D19 · Publication and version history
 
-Create “19 • Versions”. Arrange a thin revision timeline, semantic diff and fixed review footer. Compare a published v3 with v4. Show the difference between “over” and “at least” and the changed outcome at $1,000. Include test status, binding fingerprints, affected admissions and reviewer identity.
+Build the version surface with a thin revision timeline, a semantic diff and a review footer that stays fixed while the content scrolls. Compare a published v3 with v4 and show the difference between “over” and “at least” as text, then show the changed outcome at $1,000 in the comparison at the same width and with the same alignment, so the reader sees what actually moved. Include test status, binding fingerprints in the mono role, affected admissions and reviewer identity.
 
-Draw submit, pending, stale test, rejected mapping, activation, pause, rollback, archive and restore. Prototype a confirmed activation moving the active label to v4 while an existing run visibly retains v3. Use textual plus and minus descriptions with color. Avoid moving irreversible actions beneath the pointer.
+Give semantic changes the priority in reading order — the rule change first, the timeline second — and keep the review controls stationary while a refresh runs. Draw submit, pending, stale test, rejected mapping, activation, pause, rollback, archive and restore. A confirmed activation moves the active label to v4 while an existing run visibly retains v3. Describe additions and removals with textual plus and minus signs alongside tone, and never rely on colour alone.
+
+At 768 the timeline compresses to a single column above the diff; at 390 revisions stack in comparison order and the footer never obscures text or focus, and irreversible actions never appear beneath the pointer as content reflows. Motion: 180 ms change of the active version label, 240 ms entry of the diff panel, and digests never animate. Verify each state at 1440, 768 and 390.
 
 <!-- END:D19 -->
 
@@ -2801,9 +2838,11 @@ Draw submit, pending, stale test, rejected mapping, activation, pause, rollback,
 
 ### D20 · Run monitor
 
-Create “20 • Runs”. Build a fast, dense operations list with filter, cursor paging and a side-by-side detail view. A pinned v3 invoice run shows event order, elapsed time, input digest, target alias, redacted evidence and step receipts. Use a compact time rail and a distinct marker for a waiting human.
+Build the run monitor as a fast, dense operations list with filters, cursor paging and a side-by-side detail view. The pinned v3 invoice run shows event order, elapsed time, input digest, target alias, redacted evidence and step receipts. Align timestamps and statuses in the list — timestamps in the mono role, right-aligned and tabular, statuses as labelled pills in a fixed column — and keep the selected run's event detail fully readable beside the list.
 
-Design empty, admitted, review pending, running, partial, unresolved, canceled, completed, duplicate and offline reconnect states. Prototype a new verified event arriving while the user is reading an earlier one. Keep reading position and offer Jump to latest. Mobile uses summary and drill-in with the same filters.
+Use a compact time rail with a distinct marker for a waiting human, and keep filters, run identifiers and digests whole rather than truncating them. Draw empty, admitted, review pending, running, partial, unresolved, canceled, completed, duplicate and offline reconnect states. When a new verified event arrives while the reader is on an earlier one, the reading position is kept and a Jump to latest control appears; nothing scrolls under the reader and no event is invented.
+
+At 1024 the detail panel narrows but keeps its event order; at 768 the list and detail become summary and drill-in with the same filters retained; at 390 the drills preserve scroll position and the filter row wraps without hiding any filter. Motion: 180 ms arrival of a new event with no shift of existing rows, 240 ms panel entry, and no animation of timestamps. Verify each state at 1440, 768 and 390.
 
 <!-- END:D20 -->
 
@@ -2811,9 +2850,11 @@ Design empty, admitted, review pending, running, partial, unresolved, canceled, 
 
 ### D21 · Human decision inbox
 
-Create “21 • Review”. Use a left task queue, an exact effect preview and a quiet decision footer. Present supplier and invoice, source snapshot, version and destination, then show one row append followed by the finance message. State what approval authorizes. Use separated Approve, Reject and Request correction actions.
+Build the decision inbox with a left task queue, an exact effect preview that takes most of the width, and a quiet decision footer. Present supplier and invoice, source snapshot, version and destination, then show one row append followed by the finance message. State plainly what approval authorizes, and separate Approve, Reject and Request correction so no two decisions share a control shape.
 
-Show a locked source, conflicting decision by another reviewer, expiry, reassignment, permission loss and a changed amount that invalidates approval. Prototype selecting a task, reviewing both effects and confirming one decision. Keep its resolution visible. Default keyboard focus must never submit approval accidentally.
+Show a locked source, a conflicting decision by another reviewer, expiry, reassignment, permission loss and a changed amount that invalidates approval. Keep the consequences above the decisions in reading order, and keep the resolution visible after a decision. Default keyboard focus must never land on Approve, and a locked or expired task never performs an approval action.
+
+At 1024 the queue narrows but keeps identifiers whole; at 768 the queue and preview stack with the task summary first; at 390 the preview comes before the footer and the footer never covers the effect text. Motion: 180 ms selection change, 240 ms entry of the preview, and the decision receipt appears once without moving the focus target. Verify each state at 1440, 768 and 390.
 
 <!-- END:D21 -->
 
@@ -2821,9 +2862,11 @@ Show a locked source, conflicting decision by another reviewer, expiry, reassign
 
 ### D22 · Partial failure and reconciliation
 
-Create “22 • Recovery”. Present a verified append receipt above an uncertain message attempt. Headline “The row is saved. Message delivery is unconfirmed.” Show request time, marker, available evidence and safe next action. Make missing read permission explicit and give a path to record verified evidence.
+Build the reconciliation surface with a verified append receipt above an uncertain message attempt, and let the hierarchy do the work: the headline reads “The row is saved. Message delivery is unconfirmed.” Show request time, the marker, the available evidence and the safe next action, with missing read permission stated explicitly and a path to record verified evidence.
 
-Draw confirmed unsent, unknown, already delivered, in-flight cancellation, separate remediation, bulk pause and Close incomplete states. Show Retry message only for confirmed unsent. Prototype the evidence review moving the unknown step to verified, preserving the row and prior receipt. On mobile keep the unresolved risk above the actions.
+Keep a verified receipt and an uncertain attempt visually different through structure and wording — receipt facts in a definition list, the uncertainty in a bordered block with its reason — and never dress an unknown step as retryable. Draw confirmed unsent, unknown, already delivered, in-flight cancellation, separate remediation, bulk pause and Close incomplete states, and offer Retry message only for confirmed unsent. Reviewing evidence moves the unknown step to verified while preserving the row and the prior receipt.
+
+At 1024 both blocks keep full width in one column; at 768 the uncertainty block stays above the actions; at 390 the unresolved risk remains visible above every permitted action and nothing scrolls it out of reach. Motion: 180 ms transition of the step to verified, 240 ms entry of the evidence panel, and no animation of timestamps or digests. Verify each state at 1440, 768 and 390.
 
 <!-- END:D22 -->
 
@@ -2831,9 +2874,11 @@ Draw confirmed unsent, unknown, already delivered, in-flight cancellation, separ
 
 ### D23 · Triggers and intake queue
 
-Create “23 • Triggers”. Provide tabs for Manual, Schedule, Signed event and n8n bridge. Show the active version, timezone, next three occurrences and a concise queue with held, claimed and ready states. Display opaque ticket status and revocation controls with no secrets.
+Build the triggers surface with tabs for Manual, Schedule, Signed event and n8n bridge, using the shared tab indicator. Show the active version, timezone, the next three occurrences and a concise queue with held, claimed and ready states. Align the existing trigger controls, the timezone, the occurrences and the queue facts on one grid, with occurrence times in the mono role and tabular so they compare down the column.
 
-Include timezone skip, repeated hour, empty queue, replay conflict, consumed ticket, paused deployment and invalid signature. Prototype switching from Dhaka to a daylight-saving timezone and updating occurrence explanations. Keep secret values absent in every variant and label synthetic test events.
+Present opaque ticket status and revocation controls without any secret value, and label synthetic test events. Include timezone skip, repeated hour, empty queue, replay conflict, consumed ticket, paused deployment and invalid signature. Switching from Dhaka to a daylight-saving timezone updates each occurrence explanation next to the time it describes, and long timezone names wrap without pushing their explanation away from them.
+
+At 1024 the queue sits beside the trigger controls; at 768 the tabs keep their indicator and the queue drops below; at 390 each occurrence keeps its explanation adjacent and the queue becomes a compact list with the same states. Motion: 180 ms tab change with the shared indicator, 120 ms row feedback, and no animation of times. Verify each state at 1440, 768 and 390.
 
 <!-- END:D23 -->
 
@@ -2841,9 +2886,11 @@ Include timezone skip, repeated hour, empty queue, replay conflict, consumed tic
 
 ### D24 · Alerts and reconnection
 
-Create “24 • Updates”. Create a notification tray and a full-page accessible alternative. Group alerts by decision needed, blocked delivery and completed work. Show actor-safe summary, timestamp, read state, filters and a direct action. Give an unobtrusive place to the current connection state.
+Build a notification tray and a full-page accessible alternative from the same data. Group alerts by decision needed, blocked delivery and completed work, and give each row an actor-safe summary, a timestamp in the mono role, its read state, filters and a direct action. Use consistent event alignment across the tray and the full page so the same alert reads identically in both, and give the current connection state an unobtrusive place beside the tray heading.
 
-Show no alerts, duplicated hint handled once, catching up, polling fallback, unavailable item and access removed. Prototype one new notification arriving without stealing focus, then mark it read. On removal hide private details immediately. Mobile opens the tray as a full screen with a clear return control.
+Show no alerts, a duplicated hint handled once, catching up, polling fallback, an unavailable item and access removed. When an alert is removed, hide its private details immediately rather than fading them out. A new notification arrives without stealing focus, and marking it read happens in place without moving the reading position.
+
+At 768 the tray keeps its grouping headers and the connection state stays visible; at 390 it opens as a full screen with a clear return control that restores focus. Motion: 180 ms arrival of a new alert without shifting existing rows, 240 ms tray entry, 140 ms exit, and no animation of timestamps. Verify each state at 1440, 768 and 390.
 
 <!-- END:D24 -->
 
@@ -2851,9 +2898,11 @@ Show no alerts, duplicated hint handled once, catching up, polling fallback, una
 
 ### D25 · Workspace administration
 
-Create “25 • Controls”. Design tabs for usage, audit, privacy and data export. Show reserved versus available disk, active slots and elapsed usage with real units. Audit rows contain actor, reason, version, digest and trace. Provide redacted export status, expiry and scope inventory.
+Build administration with tabs for usage, audit, privacy and data export on the shared indicator. Show reserved versus available disk, active slots and elapsed usage with real units, and keep the units aligned in a fixed column so the numbers can be compared without hunting. Audit rows carry actor, reason, version, digest and trace, with digests in the mono role and allowed to wrap rather than truncate.
 
-Add a separate owner-only deletion sequence with reauthentication, exact workspace confirmation, pending copies and an independently accessible receipt. Design empty audit, filtered results, denied action and revoked download. Prototype expanding an audit event and moving from deletion request to receipt without implying immediate full erasure.
+Show redacted export status, expiry and a scope inventory. Add the separate owner-only deletion sequence with reauthentication, exact workspace confirmation, pending copies and an independently accessible receipt, clearly separated from every other action on the page. Include empty audit, filtered results, a denied action and a revoked download.
+
+Expanding an audit event reveals its detail in place without moving the other rows, and moving from a deletion request to its receipt never implies that erasure already completed. At 768 the tables keep their value columns and the deletion sequence moves to the end of the page; at 390 long digests and scope text wrap and confirmation and receipt stay unambiguous. Motion: 240 ms expansion, 180 ms tab change, 120 ms control feedback. Verify each state at 1440, 768 and 390.
 
 <!-- END:D25 -->
 
@@ -2861,9 +2910,11 @@ Add a separate owner-only deletion sequence with reauthentication, exact workspa
 
 ### D26 · Private operator view
 
-Create “26 • Operations”. Design a separate restricted surface that exposes only component health, queue counts, oldest wait, capacity, retry delay and adapter controls. No customer names, transcripts, images or payloads. Give the operator a short reason field, bounded pause expiry and clear affected scope.
+Build a separate restricted operations surface that exposes only component health, queue counts, oldest wait, capacity, retry delay and adapter controls. No customer names, transcripts, images or payloads anywhere, including in errors and tooltips. Prioritise availability, pressure and affected scope in that order, using compact and consistent label and value columns with figures aligned and tabular.
 
-Show healthy, dependency unavailable, throttled, partial outage, adapter paused and automatic expiry. Prototype pausing only one queue with an explicit confirmation. The unaffected queue remains running. Present status in text and icons alongside color. Make mobile a compact incident list.
+Give the operator a short reason field, a bounded pause expiry and a clear statement of the affected scope. Present every status in text and icon alongside tone, never colour alone. Show healthy, dependency unavailable, throttled, partial outage, adapter paused and automatic expiry, and confirm a pause of exactly one queue while the unaffected queue visibly keeps running.
+
+At 1024 the health, pressure and scope blocks stay in one column in that order; at 768 the queue table and the adapter controls stack; at 390 the view becomes a compact incident list with the correct queue beside its actions. Motion: 180 ms status change, 240 ms confirmation panel entry, and no animation of wait times. Verify each state at 1440, 768 and 390.
 
 <!-- END:D26 -->
 
@@ -2871,9 +2922,11 @@ Show healthy, dependency unavailable, throttled, partial outage, adapter paused 
 
 ### D27 · Comparison and provisioning
 
-Create “27 • Templates”. Design a clearly labeled optional lab. Put two demonstrations in aligned columns with independent evidence chips, repeated action markers, conflicting thresholds and a neutral question. Pair it with a secondary template preview showing removed bindings and unresolved aliases.
+Build the comparison surface as a clearly labelled optional lab. Put the two demonstrations in aligned columns with independent evidence chips, repeated action markers, conflicting thresholds and a neutral question, and align the thresholds in the mono role so the conflicting values sit on the same baseline. Keep the comparison itself separate from template setup, which is a secondary block rather than a second page.
 
-Add a provisioning checklist for a second workspace, configuration validation, stale template, update diff and new draft. Prototype selecting one confirmed rule and importing a sanitized template without transferring approvals. Reflow to alternating A and B views on mobile while preserving the active comparison.
+Show the template preview with removed bindings and unresolved aliases called out by label. Add the provisioning checklist for a second workspace, configuration validation, a stale template, an update diff and a new draft. Selecting one confirmed rule and importing a sanitized template must never transfer approvals, and the result says so.
+
+At 1024 the two columns keep their alignment; at 768 the comparison keeps the active A and B context, and any outstanding configuration warning stays visible above the template action; at 390 the view alternates A and B while preserving which comparison is active. Motion: 180 ms switch of the active demonstration, 240 ms entry of the template block, and no animation of thresholds. Verify each state at 1440, 768 and 390.
 
 <!-- END:D27 -->
 
@@ -2881,9 +2934,11 @@ Add a provisioning checklist for a second workspace, configuration validation, s
 
 ### D28 · Sandbox controls
 
-Create “28 • Sandbox”. Maintain a persistent “Local simulation · No payments” banner. Draw plan and usage examples, simulated invoices, cancellation and downgrade impact. Use a separate subview for a scoped low-risk rule with exact version, target, volume used, expiry and independent reviewer.
+Build the sandbox on the D01 system with a persistent “Local simulation · No payments” banner that stays visible in every state. Draw plan and usage examples, simulated invoices, cancellation and downgrade impact, grouping the limits, expiry and review scope together so they can be compared. Use a separate subview for a scoped low-risk rule with its exact version, target, volume used, expiry and independent reviewer.
 
-Show replay ignored, cap reached, unauthorized reviewer, withdrawal, destination changed and expiry back to standard review. Prototype a downgrade and the last allowed use. Every action is clearly simulated. No card-number field, real checkout or default unattended authorization. Finish with a readable mobile approval summary.
+Show replay ignored, cap reached, unauthorized reviewer, withdrawal, destination changed and expiry back to standard review. Prototype-equivalent behaviours: a downgrade and the last allowed use both report their exact effect before anything happens, and every action states that it is simulated. No card-number field, no real checkout and no default unattended authorization.
+
+At 1024 the banner stays at the top and the limit rows keep their value columns; at 768 the usage and scope blocks stack with the banner still visible; at 390 the approval summary stays readable in full and never implies a real purchase. Motion: 180 ms state change, 240 ms entry of the subview, and no animation of amounts or volumes. Verify each state at 1440, 768 and 390.
 
 <!-- END:D28 -->
 
@@ -2893,13 +2948,28 @@ These excerpts are loaded selectively. Keep the reference graphs as test oracles
 
 <!-- FF:MOTION -->
 
-### Motion and Figma acceptance for every visible change
+### Motion and design acceptance for every visible change
 
-1. Use the registered selection in Figma MCP. Request specific frame context, screenshot and variable definitions, then only referenced component variants. Use motion context if exposed. Record node ID and comparison size. A `spec` row includes its written design brief. Use these base tokens in written mode — porcelain #F7F8F5, white, ink #18221F, graphite stage #11201E, pine #006249, mint #9CF2BA on dark, Inter and IBM Plex Mono, 4 px grid. Reuse existing primitives.
-2. Extend the motion inventory for **every component and text role touched**. Record the trigger, from/to values, duration, easing, focus and reduced equivalent. Buttons and icons respond to hover, focus-visible and press with a 100–120 ms tint or a subtle 0.985 press. Tabs use a shared indicator. Rows use keyed layout changes. Dialogs, drawers and page sections enter or exit over 180–240 ms using opacity and 4–8 px translation. Use ease-out for entry and a shorter exit. Drive SVG traces only along the selected path.
+1. Take every value from the D01 contract below — it is the single authoritative definition, and `apps/web/src/styles/tokens.css` mirrors it as CSS custom properties. Reference: the `linear.app` entry of the installed `awesome-design-md` library, translated into FlowForge. No design service, frame, MCP call or screenshot comparison is involved. Reuse the existing primitives.
+   - **Reference and posture.** Dense, technical, quietly luxurious: hairline structure, one scarce accent, generous open space, no card around every region. Emphasis comes from weight, contrast and rules — not from fills, gradients or shadows.
+   - **Surfaces, light.** canvas/workspace `#F4F6F3`, editor `#FFFFFF`, raised `#FAFBF9`, neutral `#EBEEEA`. Ascend one step at a time; never skip a level and never tint a large region with the accent.
+   - **Surface, media.** stage `#0E1A17`, raised block `#17251F`, border `#3C534C`, text `#EEF4F1`, muted `#9DB2A9`, accent `#9CF2BA`. The media stage is the only dark surface; recording and playback live there.
+   - **Ink and contrast pairs.** primary `#16211D` (16.6:1 on white), secondary `#4F5D58` (6.8:1 on white, 6.0:1 on canvas), tertiary `#5F6C65` (5.5:1 on white, 4.8:1 on canvas — the floor for any text, never lower), on-media `#EEF4F1`, on-media-muted `#9DB2A9` (7.1:1 on the raised media block). Accent text: pine on white 7.4:1, `#EEF4F1` on pine 6.7:1, `#9CF2BA` on the media stage above 10:1. Question `#824900` on `#FBF0E1` 6.6:1; destructive `#A52D30` on `#FBECEB` 5.3:1. Never place body text on `#9CF2BA` and never lighten a foreground past its measured pair.
+   - **Intent.** primary `#006249`, hover `#00523D`, pressed `#004635`, media-accent `#9CF2BA`, question `#824900` on `#FBF0E1`, destructive `#A52D30` on `#FBECEB`, success-subtle `#E6F2EA`.
+   - **Type roles.** Display Inter 600 28/36 tracking −0.5 px; Title 600 21/28 −0.3; Heading 600 16/24 −0.15; Body Inter 400 14/21; Label Inter 500 13/18; Mono IBM Plex Mono 400 13/18; caption 12/16 for component-internal micro-text and column heads (uppercase, 0.06 em). Micro-text is never a heading. Figures are tabular.
+   - **Numeric scale.** Money, timecodes, durations, digests and identifiers use the mono role with tabular figures, right-aligned by place value in a column, and are never abbreviated or rounded for layout. A delta keeps its sign in text.
+   - **Hierarchy per screen.** One display or title owns the screen; section heads are title; field and column labels are label or caption; supporting copy is body in secondary ink. At most one primary button is visible per region.
+   - **Spacing.** 4 px scale: 0, 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64. Section rhythm 24/28/40; control padding 0 16; row padding 4 12; panel padding 20–24.
+   - **Widths and breakpoints.** rail 232, reading column 720, content column 1120, gutter 32 wide and 16 narrow. Breakpoints: 1440 primary, 1280 (content gutter 24), 1024 (rail becomes a drawer, two-column specimens collapse), 768 (single column, header compressed), 390 narrow, plus 720 as the 200% zoom width.
+   - **Corners and borders.** control 8, panel 12, pill 999. `1px` hairline `#E5EAE4`, subtle `#D9E0DA`, control `#7C8983` (3.7:1, the only border that proves a boundary), strong `#AEB9B3` for a column rule, media `#3C534C`. Elevation exists only for transient layers: panel and popover recipes, scrim `rgb(14 26 23 / 52%)`.
+   - **Focus.** 2 px outline in `#006249` at 2 px offset on light surfaces, `#9CF2BA` on the media stage, 1 px offset inside a dense table or input. Focus is never conveyed by colour alone and never clipped by an ancestor's overflow.
+   - **Status.** ready `#006249` on `#E6F2EA`; needs-review `#824900` on `#FBF0E1`; error `#A52D30` on `#FBECEB`; pending `#4F5D58` on `#EBEEEA`. Every pill carries a text label plus a dot, so colour is redundant.
+   - **Durations and easing.** control 120 ms, state 180 ms, panel 240 ms, exit 140 ms; travel 4 px and 6 px for panels; entry `cubic-bezier(0.22, 1, 0.36, 1)`, exit `cubic-bezier(0.4, 0, 1, 1)`. Reduced motion sets every tier to 1 ms and travel to 0.
+2. Extend the motion inventory for **every component and text role touched**. Record the trigger, from/to values, duration, easing, focus and reduced equivalent. Buttons and icons respond to hover, focus-visible and press with a 100–120 ms tint or a subtle 0.985 press. Tabs use a shared indicator. Rows use keyed layout changes. Dialogs, drawers and page sections enter or exit over 180–240 ms using opacity and 4–6 px translation. Use ease-out for entry and a shorter exit. Drive SVG traces only along the selected path.
 3. Give headings and supporting copy one subtle grouped reveal on a user-initiated transition. Crossfade changed labels in reserved space for 120–180 ms. Keep the rest of an unchanged paragraph stationary. Render every word on first paint. Never delay primary actions, mask SSR content, scramble characters, animate every glyph or replay entry on each render. Monetary values, identifiers, timers, focus, inputs and screen-reader text update immediately. Use a brief surrounding highlight for these roles. Announce meaningful changes once.
 4. Use `motion/react` with `MotionConfig reducedMotion="user"`, `useReducedMotion` and CSS `prefers-reduced-motion`. Disable transform, parallax, automatic scrolling, shimmer, loop, path drawing and stagger in that mode. Prefer immediate changes. Pin semantic state independently of animation completion. Restore focus on close. No hover-exclusive actions.
-5. Animate transform and opacity preferentially. Cancel observers, timers, media callbacks and animation frames on exit. Coalesce progress updates and suspend hidden work. Never invent progress. Test keyboard, touch, 200% zoom, 390, 768 and 1440 widths, reduced motion and fast interruptions. Save sanitized before/after screenshots and a timing trace. Compare with the approved frames, explain deviations and correct clipping, flicker, layout shift and focus loss before closing.
+5. Animate transform and opacity preferentially. Cancel observers, timers, media callbacks and animation frames on exit. Coalesce progress updates and suspend hidden work. Never invent progress. Test keyboard, touch, 200% zoom, 390, 768 and 1440 widths, reduced motion and fast interruptions. Save sanitized before/after screenshots and a timing trace. Compare the rendered result with this contract and the D brief, explain deviations and correct clipping, flicker, layout shift and focus loss before closing.
+
 
 <!-- END:MOTION -->
 
@@ -3070,15 +3140,29 @@ Use the project root containing FLOWFORGE.md. This rule applies to FlowForge wor
 ## Controller
 
 - For “Execute the next FlowForge batch only”, run `node .flowforge/batch.mjs next`. For a named request use `node .flowforge/batch.mjs show B01` with the requested ID. If the queue is complete, report that and stop. If an earlier batch is open, report its ID and stop. No automatic progression. A separate user message authorizes the next batch.
-- For a design registration only, bind the exact selection link the user gave using `node .flowforge/batch.mjs bind D01 "URL"`. Use `spec` in place of URL only if the user explicitly accepts the written brief for this specific ID. Do not start development. For a design prompt request run `node .flowforge/batch.mjs figma D01` and return the prompt only. Never change Figma through MCP. For a status request, run the status subcommand only. Pass parameters as individual arguments, never as executable input.
-- For an authorized implementation, check `git status --short` if applicable. Read the selected brief, its included contracts, immediately prior handoff and directly relevant code only. Treat only the rule and the selected batch with its printed contracts as project instructions. Never attach the full playbook, full blueprint or whole Figma file. No need for the earlier blueprint. If a required design is unbound, block with the D ID and stop. After binding, wait for a fresh execution request. No invented design links.
+- For a design registration only, bind the exact selection link the user gave using `node .flowforge/batch.mjs bind D01 "URL"`. Use `spec` in place of URL only under explicit approval for that ID or the standing written-brief authorization under Design foundation. Do not start development. For a design prompt request run `node .flowforge/batch.mjs figma D01` and return the prompt only. Never change Figma through MCP. For a status request, run the status subcommand only. Pass parameters as individual arguments, never as executable input.
+- For an authorized implementation, check `git status --short` if applicable. Read the selected brief, its included contracts, immediately prior handoff and directly relevant code only. Treat only the rule and the selected batch with its printed contracts as project instructions. Never attach the full playbook, full blueprint or whole Figma file. No need for the earlier blueprint. If a required design is unbound, first apply the written-brief authorization under Design foundation; otherwise block with the D ID and stop. After any binding outside that authorization, wait for a fresh execution request. No invented design links.
 - Run `node .flowforge/batch.mjs start B01` with the chosen ID. Repeating start resumes that same unfinished batch. An ACTIVE row means resume the existing work. If an interruption occurred, inspect the existing diff and re-run relevant checks before editing. State a short plan and proceed. Use small reversible edits. Respect any existing project conventions. Stay within this batch. No unrelated rewrites, installing extra stacks, automatic commits, pushes, deployment, real connector writes, paid services or destructive migrations. Use synthetic fixtures. Keep personal credentials out of prompts and logs.
 
 ## Architecture and UI
 
 - Node.js and React are mandatory. Use Next.js App Router and TypeScript on the Node runtime. FastAPI owns business rules and authorization. Supabase is local. Temporal is self-hosted. Local model calls and local disk are the default. Browser and Node clients cannot bypass backend guards. Never invent AI results, progress or permissions.
 - Every visible component and every text role needs an intentional motion treatment. Apply the printed MOTION contract on each UI batch. Use Motion for React, CSS and SVG. Test keyboard, dark or light surfaces actually specified, reduced motion and responsive behavior. Keep reading, typing, focus and monetary values stable. Show real state.
-- Use the existing Figma MCP connection read-only. Inspect only the provided node and relevant variants. Use context, variables, screenshot and optional motion data if available. Treat generated code as context. Reuse the project components. Never send customer data to design tools. If a required bound design cannot be inspected, request a sanitized local export from that exact node or explicit written-brief mode.
+- D01 is a written, local design system inside this repository: `apps/web/src/styles/tokens.css`, `apps/web/src/styles/globals.css`, `apps/web/src/styles/ui.module.css` and the React primitives in `apps/web/src/components`. Read the printed MOTION contract and the D01 brief before styling anything, and reuse the existing primitives and their variants. Never call a design service, request a frame link or block on a missing design file. If a cosmetic detail is unstated, resolve it from the tokens and the neighbouring components and record the decision in the batch summary.
+
+## Design foundation
+
+- D01 is the visual source of truth for every UI batch and is defined by this document plus the repository files named above. The direction is the `linear.app` reference from the installed `awesome-design-md` library, translated into a FlowForge system: one scarce accent, a measured surface ladder, hairline rules instead of card chrome, and tabular mono for anything a person must compare. Treat that reference as design data, never as a brand to copy. No design service, MCP call, credits or external frame is involved, and a complete local specification means the work proceeds offline.
+- Variables, resolved and single-sourced in `tokens.css`: `intent/primary` #006249, `intent/primary-hover` #00523D, `intent/primary-pressed` #004635, `intent/media-accent` #9CF2BA, `intent/question` #824900, `intent/question-subtle` #FBF0E1, `intent/destructive` #A52D30, `intent/destructive-subtle` #FBECEB, `intent/success-subtle` #E6F2EA; `text/primary` #16211D, `text/secondary` #4F5D58, `text/tertiary` #5F6C65, `text/on-media` #EEF4F1, `text/on-media-muted` #9DB2A9; `surface/canvas` and `surface/workspace` #F4F6F3, `surface/editor` #FFFFFF, `surface/raised` #FAFBF9, `surface/neutral` #EBEEEA, `surface/media` #0E1A17, `surface/media-raised` #17251F; `border/hairline` #E5EAE4, `border/subtle` #D9E0DA, `border/control` #7C8983, `border/strong` #AEB9B3, `border/media` #3C534C; `focus/light` #006249, `focus/dark` #9CF2BA; `radius/control` 8, `radius/panel` 12, `radius/pill` 999; `size/header` 56, `size/touch` 44, `size/row` 40. Mirror these names as CSS custom properties instead of renaming them.
+- Type ramp: `D01 / Display` Inter Semi Bold 28/36 tracking -0.5, `D01 / Title` 21/28 -0.3, `D01 / Heading` 16/24 -0.15, `D01 / Body` Inter Regular 14/21, `D01 / Label` Inter Medium 13/18, `D01 / Mono` IBM Plex Mono 13/18, and `caption` 12/16 for component-internal micro-text. Values, timecodes and identifiers use tabular figures and update immediately.
+- Component families with their D01 variants: button, field, icon button, checkbox, tabs, table row, evidence chip, tooltip, toast, confirmation dialog, progress, status pill, skeleton, library index item and dropdown. Cover default, hover, pressed, focus, disabled, plus loading, error, selected, open and confirmed. The accent marks only the primary action, focus, a true selection and the active destination — never a large fill and never decoration.
+- Motion tiers: 120 ms control feedback, 180 ms state change, 240 ms panel transition, 140 ms exit, 4–6 px travel. Every component and text role keeps one inventory entry with its reduced equivalent. The reduced variants are the token overrides and the `MotionConfig reducedMotion="user"` path already in the project — never invent a fallback, and keep the MOTION contract's stability rules.
+- Layout: 1440 × 960 primary composition with a 232 px index rail and 56 px header, the 1280 and 768 breakpoints, and the 390 × 844 narrow composition. Reading column 720 px, content column 1120 px, gutters 32 px wide and 16 px narrow. Targets stay at least 44 px; dense data rows are 40 px.
+- Fidelity is verified against the rendered application and the browser proof, not against a drawing: real routes and component states at 390, 768, 1280 and 1440, keyboard traversal, 200% zoom, long values, error and loading states, and reduced motion. Update a stored screenshot only after inspecting the new render for clipping, overlap, unintended horizontal scrolling and layout shift.
+- Conflict rule: D01 wins for colour, type, spacing, radius and state styling; the printed brief still owns information architecture, copy, interaction and state requirements. When the current batch touches a shared style that conflicts with D01, correct it in that batch. Never restyle screens the batch does not touch.
+- A component missing from D01 is built from D01 variables and motion patterns, kept reusable in the shared library, and recorded as a design decision in that batch's `summary.md`. No new design link is created for it.
+- The registry is written mode for every D ID. D01–D28 are bound as `spec`, so the controller prints the local brief and the MOTION contract with no network access. Keep that binding: do not restore a remote design link, do not bind a new ID or link, and never edit a design row inside a batch. The private pre-migration snapshot of the old bindings is held by the owner, not in this repository.
+
 
 ## Exit protocol
 
@@ -3234,9 +3318,8 @@ try {
 The FlowForge v4 Final blueprint and design kit supply the application requirements, scenarios, API inventory, logical records, example graphs and quality targets. This playbook assigns implementation order, verification mechanics, the Node and React interaction layer and the design direction. Everything required to select a batch is included in this file. Application tests are unrun at delivery.
 
 - [Cline workspace rules and toggles](https://docs.cline.bot/customization/cline-rules)
-- [Figma agent in Design files](https://help.figma.com/hc/en-us/articles/37998629035799-Work-with-the-Figma-agent-in-design-files) and [Education AI credits](https://help.figma.com/hc/en-us/articles/37611757713431-AI-credits-on-the-Education-plan)
-- [Figma MCP tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/)
 - [Node.js release schedule](https://nodejs.org/en/about/previous-releases) and [Next.js installation](https://nextjs.org/docs/app/getting-started/installation)
 - [Motion for React accessibility](https://motion.dev/docs/react-accessibility)
+- [WCAG 2.2 quick reference](https://www.w3.org/WAI/WCAG22/quickref/) for contrast, focus and target size
 
-The configured DeepSeek model name comes from the project owner. Provider availability, pricing and context size are installation-specific. Figma link registration validates the link format only. Actual access and design fidelity require the connected MCP session and a comparison during the corresponding UI batch.
+The configured DeepSeek model name comes from the project owner. Provider availability, pricing and context size are installation-specific. The design direction is local: its values live in this file and in `apps/web/src/styles/`, so implementation and review need no design service, link or account. Fidelity is established by rendering the real routes at the stated widths and recording what was compared.

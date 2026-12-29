@@ -1,0 +1,28 @@
+﻿
+Name                         
+----                         
+ASUS                         
+BraveSoftware                
+Common Files                 
+datronicsoft                 
+Docker                       
+dotnet                       
+Intel                        
+Internet Explorer            
+Microsoft GameInput          
+Microsoft Update Health Tools
+ModifiableWindowsApps        
+nodejs                       
+NVIDIA Corporation           
+ONLYOFFICE                   
+UrbanVPN                     
+Windows Defender             
+Windows Mail                 
+Windows Media Player         
+Windows NT                   
+Windows Photo Viewer         
+WindowsPowerShell            
+WSL                          
+XboxService                  
+
+

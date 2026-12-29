@@ -1,0 +1,87 @@
+﻿- [ ] B17 | TODO | Safe list editor and scenarios | ÔÇö
+Previous handoff: 2026-12-23T16:57:29.681Z npm run verify -- B16 PASS run=cdb49c0c04d8a0d1 checks=11 tests=38 skipped=0: review/answers API (F-016/F-020/F-087), 20 migrations twice, tenant isolation, contracts, rules+inventory 13, typecheck, next build, bundle scan, live browser proof 19 checks, migration-18 upgrade proof, session-clock 23 tests ÔÇö evidence/B16/ ÔÇö B16 done. Evidence studio + rule panel at /workspace/analyses/[id]/review with SSE and polling fallback, questions/answers/feedback migration, review read and answers command; evidence/B16/ holds verification.json, browser.json, 4 screenshots and summary.md; next: node .flowforge/v41.mjs next
+
+### B17 ┬À Safe list editor and scenarios
+
+Design links: D07
+
+Read cards: WEB IR EXAMPLE
+
+**Execute only B17** ┬À P0-Min ┬À Local proof
+
+1. Build a keyboard-first workflow list editor on the compiled draft. Include operation, variable provenance, binding selector with simulation targets only, integer money, comparison control, evidence drawer and inline diagnostics. Save by revision and expose draft conflict recovery.
+2. Implement saved scenario create, edit, delete and listing with expected effects. Add typed input fields and boundary-case generator. Keep execution disabled until the persistent simulator exists. No canvas yet.
+
+**Data to evolve in this scope**
+
+- `versions`, `scenarios`, `test_reports` ÔÇö Immutable envelope and canonical hash, version number unique per flow, fixture references, expectations, verifier and scenario outcomes
+
+Reuse existing relations. Add only the fields needed by this batch and guard every new access path.
+
+**HTTP contract and authority**
+
+- `GET /api/v1/workspaces/{workspace_id}/flows/{id}/scenarios` ÔÇö Fixture, expected path, effects and status ÔåÆ scenario revision ┬À Builder
+- `POST /api/v1/workspaces/{workspace_id}/flows/{id}/scenarios` ÔÇö Fixture, expected path, effects and status ÔåÆ scenario revision ┬À Builder
+- `PATCH /api/v1/workspaces/{workspace_id}/scenarios/{id}` ÔÇö Fixture, expected path, effects and status ÔåÆ scenario revision ┬À Builder
+- `DELETE /api/v1/workspaces/{workspace_id}/scenarios/{id}` ÔÇö Fixture, expected path, effects and status ÔåÆ scenario revision ┬À Builder
+
+**Proof before completion**
+
+Create an independent invoice case and edit a comparator without losing the target. Verify no monetary float conversion, no literal sample invoice leakage, invalid-save guidance, preserved focus on reorder-free edits and a visible revision conflict.
+
+Register these checks, run `npm run verify -- B17` and apply the workspace exit protocol for B17 only. Leave a factual handoff. Stop.
+
+### Interactive surface
+
+Use Next.js App Router on the **Node.js** runtime with **React** and strict TypeScript. Render stable page structure and authorized initial data on the server. Use small client islands for playback, forms, drag, live updates and animation. Keep auth callbacks and signed-in route guards on Node, domain commands in FastAPI, long work in Temporal and local inference in workers. No second backend that can bypass policy.
+
+Use a single authenticated React state projection. Abort stale requests and reject older revisions. P0 status comes through same-origin Node SSE from authorized FastAPI snapshots with no-store, disconnect cleanup and an API polling fallback. P1 can switch to private Supabase invalidation plus authoritative FastAPI cursor reads. Never run both for the same view. Preserve focus, scroll, unsaved edits and selection through status changes. Show distinct loading, empty, offline, denied, stale, partial, success and recoverable failure states as applicable.
+
+### Executable language
+
+Use `flowforge.ir/1`, typed inputs, allowlisted versioned operations, logical aliases, an explicit terminal, named branch ports and directed acyclic edges. Allow references only where the producer dominates the consumer. Require total branch paths, matching currency, explicit missing-input behavior and resolved target types. Use a closed grammar for literals, references, concat, money_2dp and allowlisted typed predicates such as gt and gte. No arbitrary expression execution. Cap executable graphs at 30 nodes, 50 edges, 10 terminal paths and five effects per path. Offer splitting with reviewed handoffs beyond these limits.
+
+Reject duplicate keys, floats and unsafe integers outside ┬▒(2ÔüÁ┬│ÔêÆ1). Normalize input text deliberately. Sort nodes by ID and edges by from, port, to. Preserve semantic argument, field and effect order. Exclude canvas coordinates. Hash UTF-8 RFC 8785 canonical JSON with SHA-256 and a versioned type tag. A decision binds version, inputs, policy, recipients and ordered effects. Recompute before use. Any material change requires fresh review.
+
+### Reference invoice
+
+Northwind Studio records INV-042 from VN-7, date 2026-12-08 and USD 1,250.00. Narration at 00:41 says ÔÇ£over $1,000ÔÇØ. A correction at 01:53 says ÔÇ£$1,000 or moreÔÇØ. Both claims remain visible. Require a human answer. The following is an independent expected fixture for a confirmed inclusive threshold. Never inject it into a fresh model answer.
+
+For the same supplier and date, INV-043 at 99,999 cents produces one simulated row. INV-044 at exactly 100,000 produces one verified row followed by ÔÇ£Review invoice INV-044 for USD 1000.00ÔÇØ. A distinct 100,001 case gives both. Choosing strict greater-than changes only equality. Missing currency stops before dispatch. An exact business duplicate returns the earlier identity. Different details under the same key require review.
+
+```json
+{"schema":"flowforge.ir/1","name":"Invoice intake","trigger":{"kind":"manual","accept":["upload_pdf","drive_pdf"]},"policy":{"approval":"before_effects","business_key":["bill.supplier_code","bill.invoice_id"],"on_missing":"request_correction","currency":"USD"},"nodes":[{"id":"source","op":"input.document@1","args":{}},{"id":"bill","op":"invoice.extract@1","args":{"file":{"ref":"source.file"},"schema":"usd_invoice/1"}},{"id":"row","op":"sheets.append@1","args":{"target":"ledger","fields":[{"ref":"bill.supplier_code"},{"ref":"bill.invoice_id"},{"ref":"bill.issue_date"},{"ref":"bill.currency"},{"ref":"bill.amount_minor"},{"ref":"system.effect_key"}]}},{"id":"large","op":"condition.if@1","args":{"predicate":{"gte":[{"ref":"bill.amount_minor"},{"literal":100000}]}}},{"id":"message","op":"slack.post@1","args":{"target":"finance","text":{"concat":[{"literal":"Review invoice "},{"ref":"bill.invoice_id"},{"literal":" for USD "},{"money_2dp":{"ref":"bill.amount_minor"}}]}}},{"id":"end","op":"finish@1","args":{}}],"edges":[{"from":"source","port":"next","to":"bill"},{"from":"bill","port":"next","to":"row"},{"from":"row","port":"next","to":"large"},{"from":"large","port":"true","to":"message"},{"from":"large","port":"false","to":"end"},{"from":"message","port":"next","to":"end"}]}
+```
+
+- D07 | Workflow list editor ┬À need by B17 | spec
+### D07 ┬À Workflow list editor
+
+Build the step editor as a two-pane working surface: a step navigator listing ÔÇ£Read invoiceÔÇØ, ÔÇ£Append rowÔÇØ, ÔÇ£Check amountÔÇØ and ÔÇ£Notify financeÔÇØ, and a wider inspector that owns the selected step. Divide the pair with one hairline, give the navigator a fixed 280 px column and let the inspector take the remaining width up to the 1120 px content column. Distinguish variable chips, confirmed constants, secret handles and unresolved mappings by shape and label, never by colour alone.
+
+Show amount in USD in the mono role, a readable comparison operator as its own control rather than a symbol, exact decimal entry with a persistent label, and a visible test-effect summary naming how many rows change. Label simulation-only destinations explicitly. Draw missing source, unresolved target, unsaved edits, save conflict and named scenario creation. Changing greater-than to greater-than-or-equal highlights only the affected test rows in the summary, then opens its citation in the evidence surface.
+
+At 1024 the navigator narrows to 240 px; at 768 the inspector replaces the navigator as an accessible detail view with a visible return label that restores focus to the selected step. Validation appears directly beside its field and the text cursor stays still when it arrives. Motion: 120 ms control feedback, 180 ms highlighting of affected rows, 240 ms detail-view entry. Verify each state at 1440, 768 and 390.
+
+### Motion and design acceptance for every visible change
+
+1. Take every value from the D01 contract below ÔÇö it is the single authoritative definition, and `apps/web/src/styles/tokens.css` mirrors it as CSS custom properties. Reference: the `linear.app` entry of the installed `awesome-design-md` library, translated into FlowForge. No design service, frame, MCP call or screenshot comparison is involved. Reuse the existing primitives.
+   - **Reference and posture.** Dense, technical, quietly luxurious: hairline structure, one scarce accent, generous open space, no card around every region. Emphasis comes from weight, contrast and rules ÔÇö not from fills, gradients or shadows.
+   - **Surfaces, light.** canvas/workspace `#F4F6F3`, editor `#FFFFFF`, raised `#FAFBF9`, neutral `#EBEEEA`. Ascend one step at a time; never skip a level and never tint a large region with the accent.
+   - **Surface, media.** stage `#0E1A17`, raised block `#17251F`, border `#3C534C`, text `#EEF4F1`, muted `#9DB2A9`, accent `#9CF2BA`. The media stage is the only dark surface; recording and playback live there.
+   - **Ink and contrast pairs.** primary `#16211D` (16.6:1 on white), secondary `#4F5D58` (6.8:1 on white, 6.0:1 on canvas), tertiary `#5F6C65` (5.5:1 on white, 4.8:1 on canvas ÔÇö the floor for any text, never lower), on-media `#EEF4F1`, on-media-muted `#9DB2A9` (7.1:1 on the raised media block). Accent text: pine on white 7.4:1, `#EEF4F1` on pine 6.7:1, `#9CF2BA` on the media stage above 10:1. Question `#824900` on `#FBF0E1` 6.6:1; destructive `#A52D30` on `#FBECEB` 5.3:1. Never place body text on `#9CF2BA` and never lighten a foreground past its measured pair.
+   - **Intent.** primary `#006249`, hover `#00523D`, pressed `#004635`, media-accent `#9CF2BA`, question `#824900` on `#FBF0E1`, destructive `#A52D30` on `#FBECEB`, success-subtle `#E6F2EA`.
+   - **Type roles.** Display Inter 600 28/36 tracking ÔêÆ0.5 px; Title 600 21/28 ÔêÆ0.3; Heading 600 16/24 ÔêÆ0.15; Body Inter 400 14/21; Label Inter 500 13/18; Mono IBM Plex Mono 400 13/18; caption 12/16 for component-internal micro-text and column heads (uppercase, 0.06 em). Micro-text is never a heading. Figures are tabular.
+   - **Numeric scale.** Money, timecodes, durations, digests and identifiers use the mono role with tabular figures, right-aligned by place value in a column, and are never abbreviated or rounded for layout. A delta keeps its sign in text.
+   - **Hierarchy per screen.** One display or title owns the screen; section heads are title; field and column labels are label or caption; supporting copy is body in secondary ink. At most one primary button is visible per region.
+   - **Spacing.** 4 px scale: 0, 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64. Section rhythm 24/28/40; control padding 0 16; row padding 4 12; panel padding 20ÔÇô24.
+   - **Widths and breakpoints.** rail 232, reading column 720, content column 1120, gutter 32 wide and 16 narrow. Breakpoints: 1440 primary, 1280 (content gutter 24), 1024 (rail becomes a drawer, two-column specimens collapse), 768 (single column, header compressed), 390 narrow, plus 720 as the 200% zoom width.
+   - **Corners and borders.** control 8, panel 12, pill 999. `1px` hairline `#E5EAE4`, subtle `#D9E0DA`, control `#7C8983` (3.7:1, the only border that proves a boundary), strong `#AEB9B3` for a column rule, media `#3C534C`. Elevation exists only for transient layers: panel and popover recipes, scrim `rgb(14 26 23 / 52%)`.
+   - **Focus.** 2 px outline in `#006249` at 2 px offset on light surfaces, `#9CF2BA` on the media stage, 1 px offset inside a dense table or input. Focus is never conveyed by colour alone and never clipped by an ancestor's overflow.
+   - **Status.** ready `#006249` on `#E6F2EA`; needs-review `#824900` on `#FBF0E1`; error `#A52D30` on `#FBECEB`; pending `#4F5D58` on `#EBEEEA`. Every pill carries a text label plus a dot, so colour is redundant.
+   - **Durations and easing.** control 120 ms, state 180 ms, panel 240 ms, exit 140 ms; travel 4 px and 6 px for panels; entry `cubic-bezier(0.22, 1, 0.36, 1)`, exit `cubic-bezier(0.4, 0, 1, 1)`. Reduced motion sets every tier to 1 ms and travel to 0.
+2. Extend the motion inventory for **every component and text role touched**. Record the trigger, from/to values, duration, easing, focus and reduced equivalent. Buttons and icons respond to hover, focus-visible and press with a 100ÔÇô120 ms tint or a subtle 0.985 press. Tabs use a shared indicator. Rows use keyed layout changes. Dialogs, drawers and page sections enter or exit over 180ÔÇô240 ms using opacity and 4ÔÇô6 px translation. Use ease-out for entry and a shorter exit. Drive SVG traces only along the selected path.
+3. Give headings and supporting copy one subtle grouped reveal on a user-initiated transition. Crossfade changed labels in reserved space for 120ÔÇô180 ms. Keep the rest of an unchanged paragraph stationary. Render every word on first paint. Never delay primary actions, mask SSR content, scramble characters, animate every glyph or replay entry on each render. Monetary values, identifiers, timers, focus, inputs and screen-reader text update immediately. Use a brief surrounding highlight for these roles. Announce meaningful changes once.
+4. Use `motion/react` with `MotionConfig reducedMotion="user"`, `useReducedMotion` and CSS `prefers-reduced-motion`. Disable transform, parallax, automatic scrolling, shimmer, loop, path drawing and stagger in that mode. Prefer immediate changes. Pin semantic state independently of animation completion. Restore focus on close. No hover-exclusive actions.
+5. Animate transform and opacity preferentially. Cancel observers, timers, media callbacks and animation frames on exit. Coalesce progress updates and suspend hidden work. Never invent progress. Test keyboard, touch, 200% zoom, 390, 768 and 1440 widths, reduced motion and fast interruptions. Save sanitized before/after screenshots and a timing trace. Compare the rendered result with this contract and the D brief, explain deviations and correct clipping, flicker, layout shift and focus loss before closing.
+
+Work only on B17. Apply the workspace rule and stop after updating this row.

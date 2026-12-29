@@ -1,0 +1,84 @@
+{
+  "batch": "B01",
+  "run": "8caac95b06f5f966",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-16T21:22:55.674Z",
+  "checks": [
+    {
+      "name": "repository layout and required files",
+      "assertions": [
+        "required workspace directories exist",
+        "ledger and controller stay tracked files",
+        "ignores cover caches, secrets and raw evidence but keep the ledger",
+        "README documents the verify, check and B02 extension commands"
+      ],
+      "command": "node --test --test-reporter=tap tests/repo-layout.test.mjs",
+      "exitCode": 0,
+      "testsRun": 8,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 196,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "workspace package consistency",
+      "assertions": [
+        "root manifest is private, pins Node 24 and npm 11 and lists every workspace",
+        "each workspace manifest is private with a matching scoped name",
+        "lockfile records every workspace and an exact TypeScript pin",
+        "shared TypeScript config stays strict"
+      ],
+      "command": "node --test --test-reporter=tap tests/package-consistency.test.mjs",
+      "exitCode": 0,
+      "testsRun": 6,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 173,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "verification runner protocol",
+      "assertions": [
+        "unknown batch ID fails",
+        "no registered checks fail",
+        "a nonzero child command fails without publishing evidence",
+        "a skipped required test fails without publishing evidence",
+        "a changed run token fails before publication",
+        "a check without required assertions fails",
+        "a valid ACTIVE batch publishes a run-bound report and leaves the ledger untouched"
+      ],
+      "command": "node --test --test-reporter=tap tests/verify-runner.test.mjs",
+      "exitCode": 0,
+      "testsRun": 12,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 933,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "strict TypeScript project check",
+      "assertions": [
+        "every workspace source type-checks under the strict base config"
+      ],
+      "command": "node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 575,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 4,
+    "testsRun": 26,
+    "skipped": 0,
+    "durationMs": 1877
+  }
+}

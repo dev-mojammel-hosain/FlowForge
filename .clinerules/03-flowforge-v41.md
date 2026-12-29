@@ -1,0 +1,9 @@
+# FlowForge v4.1 supplement
+
+This rule applies to the existing FlowForge workspace. Read the live local state. Preserve 01 and the authorized daily workflow. The user-approved v4.1 dispatch check precedes any new B start. Never start work on a question, status, design registration or audit request. For status use `node .flowforge/v41.mjs status`.
+
+On a development request, make sure no other task is writing the project. Run `node .flowforge/v41.mjs next`. If unavailable, malformed or conflicting, stop and report the reason. Never silently revert to B-only dispatch. The output contains the applicable common rules and either one repair prompt or one B amendment. Read the selected sections only. Never attach the entire blueprint, playbook or design file. An existing ACTIVE B takes precedence for a resume, never for a second simultaneous task. If a new prerequisite affects its safety, record a blocked handoff before accepting a separate repair request.
+
+For an R item work only on that repair. Never pass R IDs to the B controller, its verification runner or the Notion batch database. For a B item load `node .flowforge/batch.mjs next` and follow the printed brief, its contracts, 01, the agreed design mode, and its v4.1 amendment together. Keep B scope fingerprints intact. Recheck selection immediately before start. A specifically requested ID must match the selector.
+
+Use one item per invocation unless the user explicitly authorizes a new continuous run. For such a run recheck local eligibility and the full dated Asia/Dhaka cutoff before **every** new item, including R items. An item already started can finish and sync after the cutoff. Stop on blockers, ambiguity or missing prerequisites. Do not inherit any previous session's cutoff or permissions. No destructive resets, history rewrites, unrelated changes, unapproved downloads, paid services, public effects or fabricated proof.

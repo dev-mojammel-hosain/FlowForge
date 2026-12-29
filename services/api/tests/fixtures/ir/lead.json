@@ -1,0 +1,39 @@
+{
+  "schema": "flowforge.ir/1",
+  "name": "Lead qualification",
+  "trigger": { "kind": "manual", "accept": ["record"] },
+  "policy": {
+    "approval": "before_effects",
+    "business_key": ["lead.lead_id"],
+    "on_missing": "request_correction",
+    "allowed_targets": ["sales"]
+  },
+  "nodes": [
+    { "id": "lead", "op": "input.record@2", "args": { "schema": "lead/1" } },
+    {
+      "id": "qualified",
+      "op": "condition.if@3",
+      "args": { "predicate": { "gte": [{ "ref": "lead.score" }, { "literal": 80 }] } }
+    },
+    {
+      "id": "notify",
+      "op": "slack.post@3",
+      "args": {
+        "target": { "literal": "sales" },
+        "text": {
+          "concat": [
+            { "literal": "Qualified lead " },
+            { "ref": "lead.lead_id" }
+          ]
+        }
+      }
+    },
+    { "id": "end", "op": "finish@2", "args": {} }
+  ],
+  "edges": [
+    { "from": "lead", "port": "next", "to": "qualified" },
+    { "from": "qualified", "port": "true", "to": "notify" },
+    { "from": "qualified", "port": "false", "to": "end" },
+    { "from": "notify", "port": "next", "to": "end" }
+  ]
+}

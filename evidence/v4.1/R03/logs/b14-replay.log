@@ -1,0 +1,12 @@
+﻿
+> flowforge@0.0.0 check
+> node scripts/verify.mjs --check B14
+
+REPLAY OK B14 run=26a3b11d01966886 checks=7 tests=2 skipped=0
+  - capability retrieval and safe proposals (F-017, F-018, F-019, F-021, E16): exit 0, 0 test(s), 36759 ms
+  - tenant migrations apply twice with capability and proposal tables: exit 0, 2 test(s), 2689 ms
+  - catalog isolation for capability and proposal tables: exit 0, 0 test(s), 3734 ms
+  - openapi snapshot and generated client drift: exit 0, 0 test(s), 2496 ms
+  - catalog surface strict typecheck: exit 0, 0 test(s), 1771 ms
+  - web production build: exit 0, 0 test(s), 5150 ms
+  - client bundle secret scan: exit 0, 0 test(s), 1655 ms

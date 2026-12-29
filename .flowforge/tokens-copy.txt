@@ -1,0 +1,159 @@
+﻿/*
+ * FlowForge ┬À local visual direction ("Ledger").
+ *
+ * Translates the linear.app reference from the installed awesome-design-md
+ * library into a FlowForge system: one scarce accent, a measured surface
+ * ladder, hairline rules instead of card chrome, and tabular mono for anything
+ * a person has to compare. Every value below has exactly one definition here
+ * and is restated in the FF:MOTION contract in FLOWFORGE.md.
+ *
+ * A CSS custom property cannot contain `/`, so each group separator becomes a
+ * dash (`intent/primary` ÔåÆ `--intent-primary`).
+ */
+:root {
+  /* Intent ┬À pine is the only accent; mint exists only on the media stage */
+  --intent-primary: #006249;
+  --intent-primary-hover: #00523d;
+  --intent-primary-pressed: #004635;
+  --intent-media-accent: #9cf2ba;
+  --intent-question: #824900;
+  --intent-question-subtle: #fbf0e1;
+  --intent-destructive: #a52d30;
+  --intent-destructive-subtle: #fbeceb;
+  --intent-success-subtle: #e6f2ea;
+
+  /* Ink */
+  --text-primary: #16211d;
+  --text-secondary: #4f5d58;
+  --text-tertiary: #5f6c65;
+  --text-on-media: #eef4f1;
+  --text-on-media-muted: #9db2a9;
+
+  /* Surface ladder: canvas ÔåÆ editor ÔåÆ raised. One step per elevation, no skips. */
+  --surface-canvas: #f4f6f3;
+  --surface-workspace: #f4f6f3;
+  --surface-editor: #ffffff;
+  --surface-raised: #fafbf9;
+  --surface-neutral: #ebeeea;
+  --surface-media: #0e1a17;
+  --surface-media-raised: #17251f;
+
+  /* Borders: a hairline separates, a control border proves a boundary */
+  --border-hairline: #e5eae4;
+  --border-subtle: #d9e0da;
+  --border-control: #7c8983;
+  --border-strong: #aeb9b3;
+  --border-media: #3c534c;
+
+  /* Focus */
+  --focus-light: #006249;
+  --focus-dark: #9cf2ba;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Radius and size */
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --radius-pill: 999px;
+  --size-header: 56px;
+  --size-touch: 44px;
+  --size-row: 40px;
+
+  /* Layout: 232 px rail, one reading column, one wide column */
+  --layout-rail: 232px;
+  --layout-reading: 720px;
+  --layout-content: 1120px;
+  --layout-gutter: 32px;
+  --layout-gutter-compact: 16px;
+
+  /* Spacing: the drawn 4 px steps */
+  --spacing-0: 0px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
+
+  /* Type ramp ┬À Inter 600 for display/title/heading, 400 body, 500 label */
+  --type-display-size: 28px;
+  --type-display-line: 36px;
+  --type-display-weight: 600;
+  --type-display-tracking: -0.5px;
+  --type-title-size: 21px;
+  --type-title-line: 28px;
+  --type-title-weight: 600;
+  --type-title-tracking: -0.3px;
+  --type-heading-size: 16px;
+  --type-heading-line: 24px;
+  --type-heading-weight: 600;
+  --type-heading-tracking: -0.15px;
+  --type-body-size: 14px;
+  --type-body-line: 21px;
+  --type-body-weight: 400;
+  --type-body-tracking: 0px;
+  --type-label-size: 13px;
+  --type-label-line: 18px;
+  --type-label-weight: 500;
+  --type-label-tracking: 0px;
+  --type-mono-size: 13px;
+  --type-mono-line: 18px;
+  --type-mono-weight: 400;
+  --type-mono-tracking: 0px;
+  /* Caption: component-internal micro-text (table head, pill, tag). Not a heading role. */
+  --type-caption-size: 12px;
+  --type-caption-line: 16px;
+  /* Eyebrow is the label role made structural: uppercase, tracked, tertiary ink */
+  --type-eyebrow-tracking: 0.06em;
+
+  /* Elevation: two recipes only. Transient layers may use them; static regions do not. */
+  --elevation-panel: 0 1px 2px rgb(14 26 23 / 6%), 0 12px 28px rgb(14 26 23 / 12%);
+  --elevation-popover: 0 2px 4px rgb(14 26 23 / 8%), 0 16px 40px rgb(14 26 23 / 16%);
+  --scrim: rgb(14 26 23 / 52%);
+
+  /* Motion tiers */
+  --motion-control: 120ms;
+  --motion-state: 180ms;
+  --motion-panel: 240ms;
+  --motion-exit: 140ms;
+  --motion-travel: 4px;
+  --motion-travel-panel: 6px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Brief highlight for values that must update immediately */
+  --motion-highlight: color-mix(in srgb, var(--intent-media-accent) 38%, transparent);
+}
+
+/*
+ * The drawn reduced-motion variants: instant state, no transform, no shimmer,
+ * no loop, no path drawing or stagger. The gallery also exposes a live switch
+ * that sets the same attribute so the behaviour can be inspected on one screen.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-control: 1ms;
+    --motion-state: 1ms;
+    --motion-panel: 1ms;
+    --motion-exit: 1ms;
+    --motion-travel: 0px;
+    --motion-travel-panel: 0px;
+  }
+}
+
+[data-reduced-motion='true'] {
+  --motion-control: 1ms;
+  --motion-state: 1ms;
+  --motion-panel: 1ms;
+  --motion-exit: 1ms;
+  --motion-travel: 0px;
+  --motion-travel-panel: 0px;
+}
+
+

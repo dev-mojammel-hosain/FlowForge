@@ -1,0 +1,28 @@
+﻿Ôû▓ Next.js 16.5.3 (Turbopack)
+Ô£ô Running next.config.ts took 38ms
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 517ms
+  Running TypeScript ...
+  Finished TypeScript in 2.3s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/3) ...
+Ô£ô Generating static pages using 7 workers (3/3) in 241ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ãÆ /
+Ôö£ Ôùï /_not-found
+Ôö£ ãÆ /api/media/[...path]
+Ôö£ ãÆ /api/workspace/status
+Ôö£ ãÆ /api/workspaces/[workspaceId]/analyses/[analysisId]/events
+Ôö£ ãÆ /auth/callback
+Ôö£ Ôùï /gallery
+Ôö£ ãÆ /sign-in
+Ôö£ ãÆ /workspace
+Ôöö ãÆ /workspace/import
+
+
+Ôùï  (Static)   prerendered as static content
+ãÆ  (Dynamic)  server-rendered on demand
+

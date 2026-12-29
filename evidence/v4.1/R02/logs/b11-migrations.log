@@ -1,0 +1,3 @@
+﻿ok 1 - migrations apply twice with an identical catalog (15 files)
+ok 2 - catalog fingerprint covers 37 tables, 107 policies and 12 functions
+databases: ff_b04_e522ac64b5, ff_b04_9160f1b9aa (created and dropped)

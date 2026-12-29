@@ -1,0 +1,32 @@
+FlowForge maintenance · deterministic session clock + evidence integrity
+generatedUtc=2026-12-23T12:12:49.954Z
+generatedDhaka=23/12/2026, 18:12:49
+
+check: node suite
+  command: npm test
+  exit=0 elapsedMs=4280 | tests 154, pass 154, fail 0
+
+check: kit installation integrity
+  command: node FlowForge-v41/install.mjs --check
+  exit=0 elapsedMs=641
+  > Preflight passed. No files were written.
+
+check: R01 evidence integrity
+  command: node scripts/local/evidence-integrity.mjs R01
+  exit=0 elapsedMs=95
+  > ok   node suite totals: 132 passed, 0 failed of 132
+  > ok   provider origin suite: 77 passed
+  > ok   B02 replay: run=97cd20c1f77b7d1b checks=4 tests=44 skipped=0
+  > ok   B14 replay: run=26a3b11d01966886 checks=7 tests=2 skipped=0
+  > ok   auth chain: all five markers present
+  > ok   disposable fresh volume: roles=true, volume removed=true
+  > ok   checks.json manifest: 7 entries, file+exit validation passed
+  > ok   bindings-live.json: status=pass, violations=0, exposed=0
+  > integrity: PASS   8/8   evidence\v4.1\R01\integrity-review.json
+
+check: session clock status
+  command: node .flowforge/session-clock.mjs status
+  exit=0 elapsedMs=96
+
+ledger: 14/66 complete. - [ ] B15 | TODO | Typed graph compiler and canonical digests | —
+verdict: PASS (exit codes 0, 0, 0, 0)

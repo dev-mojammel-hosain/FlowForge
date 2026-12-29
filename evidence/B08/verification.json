@@ -1,0 +1,128 @@
+{
+  "batch": "B08",
+  "run": "b991776e4959fd97",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-17T16:20:20.230Z",
+  "checks": [
+    {
+      "name": "flows, drafts and sample behavior (F-001, F-002)",
+      "assertions": [
+        "F-001 a revoked session cannot read a draft with an unexpired token; F-002 reset restores the sample twice and keeps the user flow; a stale draft save writes nothing and answers 412 with the current revision; a viewer cannot write and a foreign workspace stays neutral 404"
+      ],
+      "command": "node scripts/api/run-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 8423,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "tenant migrations apply twice with the new tables",
+      "assertions": [
+        "all eight migrations apply to two throwaway databases with identical catalogs including flows, drafts and draft ops"
+      ],
+      "command": "node scripts/db/migrations.mjs",
+      "exitCode": 0,
+      "testsRun": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1470,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "catalog isolation for flows and drafts",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including the three new tables"
+      ],
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2964,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including the flow, draft and sample routes"
+      ],
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1953,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "dashboard strict typecheck",
+      "assertions": [
+        "the workspace list, search, reset dialog and rename form typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node node_modules/typescript/bin/tsc -p apps/web/tsconfig.json --noEmit",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1630,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "web production build with the draft dashboard",
+      "assertions": [
+        "next build compiles the workspace list, search and command routes on the Node runtime without errors"
+      ],
+      "command": "node scripts/web/build.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 4336,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node scripts/web/secret-scan.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1296,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "draft dashboard browser proof",
+      "assertions": [
+        "Playwright proves the labelled non-executable sample, a real created draft, name search with a real no-match state, a stale rename refused without writing, two resets keeping the user flow, plus the full B07 shell regression suite"
+      ],
+      "command": "node scripts/web/signin-proof.mjs B08",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 66024,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 8,
+    "testsRun": 2,
+    "skipped": 0,
+    "durationMs": 88096
+  }
+}

@@ -1,0 +1,479 @@
+/*
+ * D01 gallery, restyled as a design spec sheet: hairline rules, one reading
+ * column, and a rail that stays quiet. No card grid, no ornament — the
+ * specimens and the numbers are the content.
+ */
+
+.shell {
+  min-height: 100vh;
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  height: var(--size-header);
+  padding: 0 var(--spacing-24);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-editor);
+}
+
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  font-size: var(--type-heading-size);
+  line-height: var(--type-heading-line);
+  font-weight: var(--type-heading-weight);
+  letter-spacing: var(--type-heading-tracking);
+}
+
+.lockupMark {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--intent-primary);
+  color: var(--text-on-media);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.context {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  color: var(--text-tertiary);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+}
+
+.contextRule {
+  width: 1px;
+  height: 12px;
+  background: var(--border-subtle);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: var(--layout-rail) minmax(0, 1fr);
+  align-items: start;
+}
+
+.index {
+  position: sticky;
+  top: var(--size-header);
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-28);
+  height: calc(100vh - var(--size-header));
+  padding: var(--spacing-24) var(--spacing-16);
+  border-right: 1px solid var(--border-subtle);
+  background: var(--surface-canvas);
+}
+
+.indexHeading {
+  display: grid;
+  gap: var(--spacing-4);
+  padding: 0 var(--spacing-12);
+}
+
+.indexEyebrow {
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.indexTitle {
+  font-size: var(--type-heading-size);
+  line-height: var(--type-heading-line);
+  font-weight: var(--type-heading-weight);
+  letter-spacing: var(--type-heading-tracking);
+}
+
+.indexList {
+  display: grid;
+  gap: 2px;
+}
+
+.indexNote {
+  display: grid;
+  gap: var(--spacing-8);
+  margin-top: auto;
+  padding: var(--spacing-16) var(--spacing-12) 0;
+  border-top: 1px solid var(--border-hairline);
+  color: var(--text-tertiary);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+}
+
+.content {
+  display: grid;
+  gap: var(--spacing-40);
+  width: 100%;
+  max-width: var(--layout-content);
+  padding: var(--spacing-40) var(--spacing-40) var(--spacing-64);
+}
+
+.intro {
+  display: grid;
+  gap: var(--spacing-8);
+  max-width: var(--layout-reading);
+}
+
+.intro h1 {
+  margin-top: var(--spacing-4);
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  flex-wrap: wrap;
+  margin-top: var(--spacing-8);
+}
+
+.section {
+  display: grid;
+  gap: var(--spacing-16);
+  padding-top: var(--spacing-24);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  flex-wrap: wrap;
+}
+
+.sectionTitle {
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-line);
+  font-weight: var(--type-title-weight);
+  letter-spacing: var(--type-title-tracking);
+}
+
+.sectionHint {
+  color: var(--text-tertiary);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  max-width: 46ch;
+}
+
+/* §2 · Specimens: a rule-separated spec sheet, not cards ------------------ */
+
+.specimenGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--spacing-40);
+  grid-auto-flow: row dense;
+}
+
+.specimen {
+  display: grid;
+  gap: var(--spacing-12);
+  align-content: start;
+  padding: var(--spacing-16) 0 var(--spacing-24);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.specimenWide {
+  grid-column: 1 / -1;
+}
+
+.specimenLabel {
+  color: var(--text-tertiary);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+}
+
+.specimenRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-wrap: wrap;
+}
+
+/* §3 · Swatches: a one-per-token table ------------------------------------ */
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(212px, 1fr));
+  gap: 0 var(--spacing-24);
+}
+
+.swatch {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: var(--spacing-8);
+  row-gap: 1px;
+  padding: var(--spacing-8) 0;
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+}
+
+.swatchChip {
+  grid-row: 1 / span 2;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+}
+
+.swatchName {
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.swatchValue {
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+
+/* §4 · Type ramp: one row per role --------------------------------------- */
+
+.typeRow {
+  display: grid;
+}
+
+.typeCell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  align-items: baseline;
+  gap: var(--spacing-24);
+  padding: var(--spacing-12) 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.typeCell > :last-child {
+  justify-self: end;
+  color: var(--text-tertiary);
+  text-align: right;
+}
+
+.typeCell > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* §5 · Surfaces, tables and notes ---------------------------------------- */
+
+.darkSurface {
+  display: grid;
+  gap: var(--spacing-16);
+  padding: var(--spacing-24);
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--border-media);
+  background: var(--surface-media);
+  color: var(--text-on-media);
+}
+
+.darkSurfaceHeading {
+  color: var(--text-on-media);
+}
+
+.darkSurfaceCopy {
+  color: var(--text-on-media-muted);
+  max-width: 52ch;
+}
+
+.inventoryTable {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+}
+
+.inventoryTable th:nth-child(1) {
+  width: 116px;
+}
+
+.inventoryTable th:nth-child(2) {
+  width: 164px;
+}
+
+.inventoryTable th:nth-child(3) {
+  width: 214px;
+}
+
+.inventoryTable th:nth-child(4) {
+  width: 76px;
+}
+
+.inventoryTable th:nth-child(5) {
+  width: 232px;
+}
+
+.inventoryTable th,
+.inventoryTable td {
+  padding: var(--spacing-8) var(--spacing-8) var(--spacing-8) 0;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: top;
+  text-align: left;
+}
+
+.inventoryTable th {
+  color: var(--text-tertiary);
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-label-weight);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  border-bottom-color: var(--border-strong);
+  white-space: nowrap;
+}
+
+.inventoryTable td:nth-child(2),
+.inventoryTable td:nth-child(3) {
+  color: var(--text-secondary);
+}
+
+.inventoryTable td:first-child {
+  white-space: nowrap;
+}
+
+.tableScroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.requirementList {
+  display: grid;
+  gap: 0;
+  color: var(--text-secondary);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+}
+
+.requirementList li {
+  padding: var(--spacing-8) 0 var(--spacing-8) var(--spacing-16);
+  border-top: 1px solid var(--border-hairline);
+  position: relative;
+}
+
+.requirementList li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--border-control);
+}
+
+.loadedPanel {
+  display: grid;
+  gap: 2px;
+  padding: var(--spacing-12);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+}
+
+.footerNote {
+  color: var(--text-secondary);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  max-width: var(--layout-reading);
+}
+
+/* §6 · Responsive reflow -------------------------------------------------- */
+
+@media (max-width: 1279px) {
+  .content {
+    padding: var(--spacing-32) var(--spacing-24) var(--spacing-48);
+    gap: var(--spacing-32);
+  }
+}
+
+@media (max-width: 1023px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .index {
+    position: static;
+    height: auto;
+    gap: var(--spacing-16);
+    padding: var(--spacing-16) var(--spacing-24);
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .indexList {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .indexNote,
+  .specimenGrid {
+    gap: var(--spacing-16);
+  }
+
+  .specimenGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .indexNote {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .header {
+    padding: 0 var(--spacing-16);
+  }
+
+  .context {
+    display: none;
+  }
+
+  .content {
+    padding: var(--spacing-24) var(--spacing-16) var(--spacing-40);
+    gap: var(--spacing-28);
+  }
+
+  .typeCell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-4);
+  }
+
+  .typeCell > :last-child {
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: var(--spacing-20) var(--spacing-12) var(--spacing-32);
+  }
+
+  .swatches {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .darkSurface {
+    padding: var(--spacing-16);
+  }
+}
+

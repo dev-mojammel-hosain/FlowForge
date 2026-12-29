@@ -1,0 +1,1 @@
+﻿wrote packages\contracts\openapi\openapi.json and packages\contracts\src\generated\openapi.ts

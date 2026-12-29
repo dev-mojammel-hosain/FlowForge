@@ -1,0 +1,13 @@
+﻿
+        assert (await api.post("/api/v1/session/open", headers=owner)).status_code == 200
+        assert (await api.post("/api/v1/session/open", headers=viewer)).status_code == 200
+        assert preview.status_code == 200, preview.text
+>       assert body["expected"]["status"] == "evaluated"
+E       AssertionError: assert 'blocked' == 'evaluated'
+E         
+E         - evaluated
+E         + blocked
+tests\test_scenarios.py:79: AssertionError
+FAILED tests/test_scenarios.py::test_scenario_expectations_boundaries_and_operator_change
+
+

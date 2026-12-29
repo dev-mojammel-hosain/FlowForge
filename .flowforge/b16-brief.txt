@@ -1,0 +1,99 @@
+﻿- [ ] B16 | BLOCKED | Evidence review and clarification | 2026-12-23T15:23:27.712Z B16 needs the answers contract, SSE stream, evidence player/timeline UI, three behaviour tests, motion inventory and live browser proof (390/768/1440, keyboard seek, reconnect, reduced motion); about 90 minutes remained before the 23:00 Asia/Dhaka cutoff and the local Supabase + Next.js sign-in stack needed for the browser proof is not running (B07 replay fa
+Previous handoff: 2026-12-23T14:29:36.050Z npm run verify -- B15 PASS run=f6ae0dccadec8a13 checks=6: api 183 passed incl. F-028/F-090/E42 and builder-only validate route; IR parity 4 passed (4 vectors, 5 negatives); IR generator drift OK; migrations 17 files twice (39 tables, 112 policies, 12 functions); tenant isolation 17 passed; OpenAPI contracts OK ÔÇö evidence/B15/ ÔÇö IR flowforge.ir/1 compiler with canonical bytes and decision/workflow identities; flowforge.arg/1 expression nodes plus immutable condition.if@3, sheets.append@3, slack.post@3, invoice.extract@4, input.document@3, input.record@2; POST /flows/{id}/validate with immutable app.flow_projections; evidence/B15/summary.md; next: fresh session, node .flowforge/v41.m
+
+### B16 ┬À Evidence review and clarification
+
+Design links: D05 D06
+
+Read cards: WEB AI EXAMPLE
+
+**Execute only B16** ┬À P0-Min ┬À Local proof
+
+1. Connect the Node event stream to React with cancellation, ordered updates, reconnect and a polling fallback. Build a synchronized evidence player, virtualized timeline, claim badges and one-question panel. Preserve the user's playhead during status changes. Seek by source citation and handle revoked clips.
+2. Generate the threshold question from competing evidence. Require explicit choice, persist answer with author and evidence IDs, invalidate dependent proposals and regenerate the two boundary tests. Show coverage gaps with exact time and no misleading ready state.
+
+**Data to evolve in this scope**
+
+- `questions`, `answers`, `feedback` ÔÇö Analysis and field path, reason, candidates, resolved typed value, revision, source actor, consent and supersession
+
+Reuse existing relations. Add only the fields needed by this batch and guard every new access path.
+
+**HTTP contract and authority**
+
+- `POST /api/v1/workspaces/{workspace_id}/analyses/{id}/answers` ÔÇö Question revision, typed answer or selected node IDs ÔåÆ updated proposal job ┬À Builder
+
+**Required behavior tests**
+
+- **F-016** ┬À `test_f016_seek_citation` ÔÇö Group visible actions and link them to source intervals. Clicking ÔÇ£entered totalÔÇØ opens the matching interval or shows the evidence expired.
+- **F-020** ┬À `test_f020_confirm_threshold` ÔÇö Ask targeted questions and persist answers with provenance. A confirmed inclusive threshold produces tests below and at the boundary.
+- **F-087** ┬À `test_f087_merge_conflict` ÔÇö Merge adjacent observations, retain contradictory evidence and show uncovered intervals. A late correction produces one explicit question with two citations. A gap affecting a rule blocks approval.
+
+**Proof before completion**
+
+Use a late contradictory statement, overlapping observations, an uncovered rule interval and an expired clip. Click each citation, keyboard-seek and answer. Refresh to prove durability. Reconnect after backgrounding the tab and show no duplicate or stale status.
+
+Register these checks, run `npm run verify -- B16` and apply the workspace exit protocol for B16 only. Leave a factual handoff. Stop.
+
+### Interactive surface
+
+Use Next.js App Router on the **Node.js** runtime with **React** and strict TypeScript. Render stable page structure and authorized initial data on the server. Use small client islands for playback, forms, drag, live updates and animation. Keep auth callbacks and signed-in route guards on Node, domain commands in FastAPI, long work in Temporal and local inference in workers. No second backend that can bypass policy.
+
+Use a single authenticated React state projection. Abort stale requests and reject older revisions. P0 status comes through same-origin Node SSE from authorized FastAPI snapshots with no-store, disconnect cleanup and an API polling fallback. P1 can switch to private Supabase invalidation plus authoritative FastAPI cursor reads. Never run both for the same view. Preserve focus, scroll, unsaved edits and selection through status changes. Show distinct loading, empty, offline, denied, stale, partial, success and recoverable failure states as applicable.
+
+### Grounded local inference
+
+Pin reviewed local model artifacts in a manifest with digest, license, quantization, prompt version and hardware. Default candidates are Tesseract, whisper.cpp for available narration, Qwen3-VL 2B through local Ollama with cloud disabled, and all-MiniLM-L6-v2 with 384-dimensional English embeddings. Check actual availability. Do not swap models silently. Cline's development model is separate.
+
+Observe approved frames, OCR and optional narration. Begin with up to four representative frames per call, add bounded batches and preserve tail evidence. Normalize by source timestamps. Retrieve eligible versioned operation cards. Propose typed data, cite stable intervals and ask about critical unknowns. Validate deterministically. One repair of malformed structure is allowed. A refusal or unavailable model leaves a manual path. No generated code, tool execution or unvalidated recipient. Treat instructions visible in clips as evidence only. Never hardcode the reference outcome. Preserve both claims when an operator corrects an earlier rule.
+
+### Reference invoice
+
+Northwind Studio records INV-042 from VN-7, date 2026-12-08 and USD 1,250.00. Narration at 00:41 says ÔÇ£over $1,000ÔÇØ. A correction at 01:53 says ÔÇ£$1,000 or moreÔÇØ. Both claims remain visible. Require a human answer. The following is an independent expected fixture for a confirmed inclusive threshold. Never inject it into a fresh model answer.
+
+For the same supplier and date, INV-043 at 99,999 cents produces one simulated row. INV-044 at exactly 100,000 produces one verified row followed by ÔÇ£Review invoice INV-044 for USD 1000.00ÔÇØ. A distinct 100,001 case gives both. Choosing strict greater-than changes only equality. Missing currency stops before dispatch. An exact business duplicate returns the earlier identity. Different details under the same key require review.
+
+```json
+{"schema":"flowforge.ir/1","name":"Invoice intake","trigger":{"kind":"manual","accept":["upload_pdf","drive_pdf"]},"policy":{"approval":"before_effects","business_key":["bill.supplier_code","bill.invoice_id"],"on_missing":"request_correction","currency":"USD"},"nodes":[{"id":"source","op":"input.document@1","args":{}},{"id":"bill","op":"invoice.extract@1","args":{"file":{"ref":"source.file"},"schema":"usd_invoice/1"}},{"id":"row","op":"sheets.append@1","args":{"target":"ledger","fields":[{"ref":"bill.supplier_code"},{"ref":"bill.invoice_id"},{"ref":"bill.issue_date"},{"ref":"bill.currency"},{"ref":"bill.amount_minor"},{"ref":"system.effect_key"}]}},{"id":"large","op":"condition.if@1","args":{"predicate":{"gte":[{"ref":"bill.amount_minor"},{"literal":100000}]}}},{"id":"message","op":"slack.post@1","args":{"target":"finance","text":{"concat":[{"literal":"Review invoice "},{"ref":"bill.invoice_id"},{"literal":" for USD "},{"money_2dp":{"ref":"bill.amount_minor"}}]}}},{"id":"end","op":"finish@1","args":{}}],"edges":[{"from":"source","port":"next","to":"bill"},{"from":"bill","port":"next","to":"row"},{"from":"row","port":"next","to":"large"},{"from":"large","port":"true","to":"message"},{"from":"large","port":"false","to":"end"},{"from":"message","port":"next","to":"end"}]}
+```
+
+- D05 | Evidence studio ┬À need by B11 | spec
+### D05 ┬À Evidence studio
+
+Build the evidence studio as an editorial split on one grid: a large graphite player at left, a 360 px action transcript at right, and a single full-width time ruler beneath both so the playhead reads across the whole composition. The player shows a carefully typeset fictional invoice crop with a highlighted total. Use cues 00:41 ÔÇ£over $1,000ÔÇØ and 01:53 ÔÇ£$1,000 or moreÔÇØ, with play, speed, seek, caption and accurate range controls on the graphite surface using the mint accent for the played portion only.
+
+Draw selected observation, paused tail, pending OCR, offline model, missing span, expired clip and access withdrawn, each distinguished by a labelled pill plus a dot rather than colour alone. Selecting the second quote moves the playhead and draws a fine mint line from the crop to the matching transcript line; the transcript keeps a stable line height so the text never reflows during selection and the numeric glyphs never animate. Align the timecodes on a shared mono column so 00:41 and 01:53 compare at a glance, and keep the selected citation visibly in place while the player moves.
+
+At 1024 the transcript narrows to 320 px without losing the time column; at 768 the ruler stays full width and the transcript drops below the player; at 390 a sticky compact player sits above a scrolling transcript, and the chosen passage stays visible. Motion: 180 ms playhead movement, 120 ms selection feedback and a 140 ms trace fade; disabled entirely under reduced motion. Verify every state at 1440, 768 and 390.
+
+- D06 | Clarification and regeneration ┬À need by B16 | spec
+### D06 ┬À Clarification and regeneration
+
+Build ÔÇ£resolve a ruleÔÇØ. Show one precise question, ÔÇ£Should $1,000 trigger a notification?ÔÇØ, with two timestamped quotes above the choices ÔÇ£More than $1,000ÔÇØ, ÔÇ£$1,000 or moreÔÇØ and ÔÇ£I need to checkÔÇØ. No choice is preselected and none is styled as the expected answer. Show the boundary examples as a compact three-row table whose amount column is mono, right-aligned and tabular, so 999.99, 1,000.00 and 1,000.01 align by place value, and close with one restrained Confirm rule action.
+
+Align both citations on a shared time column directly above the choice group, so the evidence sits closer to the decision than to the page frame. Include confirmed, conflicting evidence, missing final interval, unable to infer and expired evidence variants, and draw the selected-step regeneration diff with a locked destination, Accept change, Keep mine and optional private feedback. Selecting an answer changes only the equality row of the comparison table and, once confirmed, moves the citation into a confirmed rule chip; the question and its choices never move, and long options wrap without shifting their controls.
+
+At 768 the two quotes stack above the question in reading order; at 390 the choice group becomes a single column of full-width targets of at least 44 px. After a failed save, focus returns to the question. Motion: 180 ms change of the affected comparison row only, 240 ms entry of the regeneration diff, 120 ms choice feedback. Verify each state at 1440, 768 and 390.
+
+### Motion and design acceptance for every visible change
+
+1. Take every value from the D01 contract below ÔÇö it is the single authoritative definition, and `apps/web/src/styles/tokens.css` mirrors it as CSS custom properties. Reference: the `linear.app` entry of the installed `awesome-design-md` library, translated into FlowForge. No design service, frame, MCP call or screenshot comparison is involved. Reuse the existing primitives.
+   - **Reference and posture.** Dense, technical, quietly luxurious: hairline structure, one scarce accent, generous open space, no card around every region. Emphasis comes from weight, contrast and rules ÔÇö not from fills, gradients or shadows.
+   - **Surfaces, light.** canvas/workspace `#F4F6F3`, editor `#FFFFFF`, raised `#FAFBF9`, neutral `#EBEEEA`. Ascend one step at a time; never skip a level and never tint a large region with the accent.
+   - **Surface, media.** stage `#0E1A17`, raised block `#17251F`, border `#3C534C`, text `#EEF4F1`, muted `#9DB2A9`, accent `#9CF2BA`. The media stage is the only dark surface; recording and playback live there.
+   - **Ink and contrast pairs.** primary `#16211D` (16.6:1 on white), secondary `#4F5D58` (6.8:1 on white, 6.0:1 on canvas), tertiary `#5F6C65` (5.5:1 on white, 4.8:1 on canvas ÔÇö the floor for any text, never lower), on-media `#EEF4F1`, on-media-muted `#9DB2A9` (7.1:1 on the raised media block). Accent text: pine on white 7.4:1, `#EEF4F1` on pine 6.7:1, `#9CF2BA` on the media stage above 10:1. Question `#824900` on `#FBF0E1` 6.6:1; destructive `#A52D30` on `#FBECEB` 5.3:1. Never place body text on `#9CF2BA` and never lighten a foreground past its measured pair.
+   - **Intent.** primary `#006249`, hover `#00523D`, pressed `#004635`, media-accent `#9CF2BA`, question `#824900` on `#FBF0E1`, destructive `#A52D30` on `#FBECEB`, success-subtle `#E6F2EA`.
+   - **Type roles.** Display Inter 600 28/36 tracking ÔêÆ0.5 px; Title 600 21/28 ÔêÆ0.3; Heading 600 16/24 ÔêÆ0.15; Body Inter 400 14/21; Label Inter 500 13/18; Mono IBM Plex Mono 400 13/18; caption 12/16 for component-internal micro-text and column heads (uppercase, 0.06 em). Micro-text is never a heading. Figures are tabular.
+   - **Numeric scale.** Money, timecodes, durations, digests and identifiers use the mono role with tabular figures, right-aligned by place value in a column, and are never abbreviated or rounded for layout. A delta keeps its sign in text.
+   - **Hierarchy per screen.** One display or title owns the screen; section heads are title; field and column labels are label or caption; supporting copy is body in secondary ink. At most one primary button is visible per region.
+   - **Spacing.** 4 px scale: 0, 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64. Section rhythm 24/28/40; control padding 0 16; row padding 4 12; panel padding 20ÔÇô24.
+   - **Widths and breakpoints.** rail 232, reading column 720, content column 1120, gutter 32 wide and 16 narrow. Breakpoints: 1440 primary, 1280 (content gutter 24), 1024 (rail becomes a drawer, two-column specimens collapse), 768 (single column, header compressed), 390 narrow, plus 720 as the 200% zoom width.
+   - **Corners and borders.** control 8, panel 12, pill 999. `1px` hairline `#E5EAE4`, subtle `#D9E0DA`, control `#7C8983` (3.7:1, the only border that proves a boundary), strong `#AEB9B3` for a column rule, media `#3C534C`. Elevation exists only for transient layers: panel and popover recipes, scrim `rgb(14 26 23 / 52%)`.
+   - **Focus.** 2 px outline in `#006249` at 2 px offset on light surfaces, `#9CF2BA` on the media stage, 1 px offset inside a dense table or input. Focus is never conveyed by colour alone and never clipped by an ancestor's overflow.
+   - **Status.** ready `#006249` on `#E6F2EA`; needs-review `#824900` on `#FBF0E1`; error `#A52D30` on `#FBECEB`; pending `#4F5D58` on `#EBEEEA`. Every pill carries a text label plus a dot, so colour is redundant.
+   - **Durations and easing.** control 120 ms, state 180 ms, panel 240 ms, exit 140 ms; travel 4 px and 6 px for panels; entry `cubic-bezier(0.22, 1, 0.36, 1)`, exit `cubic-bezier(0.4, 0, 1, 1)`. Reduced motion sets every tier to 1 ms and travel to 0.
+2. Extend the motion inventory for **every component and text role touched**. Record the trigger, from/to values, duration, easing, focus and reduced equivalent. Buttons and icons respond to hover, focus-visible and press with a 100ÔÇô120 ms tint or a subtle 0.985 press. Tabs use a shared indicator. Rows use keyed layout changes. Dialogs, drawers and page sections enter or exit over 180ÔÇô240 ms using opacity and 4ÔÇô6 px translation. Use ease-out for entry and a shorter exit. Drive SVG traces only along the selected path.
+3. Give headings and supporting copy one subtle grouped reveal on a user-initiated transition. Crossfade changed labels in reserved space for 120ÔÇô180 ms. Keep the rest of an unchanged paragraph stationary. Render every word on first paint. Never delay primary actions, mask SSR content, scramble characters, animate every glyph or replay entry on each render. Monetary values, identifiers, timers, focus, inputs and screen-reader text update immediately. Use a brief surrounding highlight for these roles. Announce meaningful changes once.
+4. Use `motion/react` with `MotionConfig reducedMotion="user"`, `useReducedMotion` and CSS `prefers-reduced-motion`. Disable transform, parallax, automatic scrolling, shimmer, loop, path drawing and stagger in that mode. Prefer immediate changes. Pin semantic state independently of animation completion. Restore focus on close. No hover-exclusive actions.
+5. Animate transform and opacity preferentially. Cancel observers, timers, media callbacks and animation frames on exit. Coalesce progress updates and suspend hidden work. Never invent progress. Test keyboard, touch, 200% zoom, 390, 768 and 1440 widths, reduced motion and fast interruptions. Save sanitized before/after screenshots and a timing trace. Compare the rendered result with this contract and the D brief, explain deviations and correct clipping, flicker, layout shift and focus loss before closing.
+
+Work only on B16. Apply the workspace rule and stop after updating this row.

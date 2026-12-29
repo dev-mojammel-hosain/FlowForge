@@ -1,0 +1,17 @@
+﻿
+> flowforge@0.0.0 verify
+> node scripts/verify.mjs B16
+
+PASS B16 run=cdb49c0c04d8a0d1 checks=11 tests=38 skipped=0
+  - migrations apply twice with question, answer and feedback tables: exit 0, 2 test(s), 2920 ms
+  - catalog isolation for question, answer and feedback tables: exit 0, 0 test(s), 3889 ms
+  - evidence review and clarification behaviour (F-016, F-020, F-087): exit 0, 0 test(s), 52236 ms
+  - OpenAPI snapshot and typed client match the review and answers routes: exit 0, 0 test(s), 2274 ms
+  - web production build with the evidence review surface: exit 0, 0 test(s), 4569 ms
+  - client bundle secret scan: exit 0, 0 test(s), 1323 ms
+  - evidence rules and motion inventory: exit 0, 13 test(s), 269 ms
+  - evidence review surface strict typecheck: exit 0, 0 test(s), 1518 ms
+  - evidence review browser proof on the live local stack: exit 0, 0 test(s), 26119 ms
+  - migration 18 upgrade path on disposable databases: exit 0, 0 test(s), 1502 ms
+  - session clock determinism and malformed CLI safety: exit 0, 23 test(s), 1696 ms
+Evidence: evidence/B16/verification.json

@@ -1,0 +1,190 @@
+{
+  "batch": "B04",
+  "generatedAt": "2026-12-17T13:13:21.852Z",
+  "host": "127.0.0.1",
+  "apiPort": 8010,
+  "migrations": [
+    "20261217120001_tenant_schemas_and_roles.sql",
+    "20261217120002_tenant_tables_identity.sql",
+    "20261217120003_tenant_tables_events.sql",
+    "20261217120004_tenant_functions_and_triggers.sql",
+    "20261217120005_tenant_rls_policies.sql",
+    "20261217120006_tenant_service_roles_and_grants.sql",
+    "20261217120007_tenant_session_fence_and_workspace_defaults.sql"
+  ],
+  "database": {
+    "started": false,
+    "detail": "gateway answered HTTP 200"
+  },
+  "signedInVia": "signup",
+  "attempts": [
+    {
+      "name": "admin bucket probe",
+      "status": 400,
+      "code": "NoSuchBucket",
+      "json": {
+        "statusCode": "404",
+        "error": "Bucket not found",
+        "message": "Bucket not found",
+        "code": "NoSuchBucket"
+      }
+    },
+    {
+      "name": "admin bucket create",
+      "status": 200,
+      "code": "no_code",
+      "json": {
+        "name": "private"
+      }
+    },
+    {
+      "name": "admin object upload",
+      "status": 200,
+      "code": "no_code",
+      "json": {
+        "Key": "private/probe.txt",
+        "Id": "d1f51253-38b3-491b-87b2-a43ce354ebbf",
+        "version": "ddaf0d9f-dd7b-4b80-9e67-5d69ce4afb70"
+      }
+    },
+    {
+      "name": "admin private object listing",
+      "status": 200,
+      "code": "no_code",
+      "json": [
+        {
+          "name": "probe.txt",
+          "id": "d1f51253-38b3-491b-87b2-a43ce354ebbf",
+          "updated_at": "2026-12-17T13:13:20.397Z",
+          "created_at": "2026-12-17T13:13:20.397Z",
+          "last_accessed_at": "2026-12-17T13:13:20.397Z",
+          "metadata": {
+            "eTag": "\"8da843ff65205a61374b09b81ed0fa35\"",
+            "size": 5,
+            "mimetype": "text/plain",
+            "cacheControl": "no-cache",
+            "lastModified": "2026-12-17T13:13:20.386Z",
+            "contentLength": 5,
+            "httpStatusCode": 200
+          },
+          "version": "ddaf0d9f-dd7b-4b80-9e67-5d69ce4afb70",
+          "archived_at": null,
+          "is_delete_marker": false,
+          "is_versioned": false
+        }
+      ]
+    },
+    {
+      "name": "anon direct schema read",
+      "status": 404,
+      "code": "PGRST205",
+      "json": {
+        "code": "PGRST205",
+        "details": null,
+        "hint": null,
+        "message": "Could not find the table 'public.app.workspaces' in the schema cache"
+      }
+    },
+    {
+      "name": "authenticated direct schema read",
+      "status": 404,
+      "code": "PGRST205",
+      "json": {
+        "code": "PGRST205",
+        "details": null,
+        "hint": null,
+        "message": "Could not find the table 'public.app.workspaces' in the schema cache"
+      }
+    },
+    {
+      "name": "authenticated direct membership write",
+      "status": 404,
+      "code": "PGRST205",
+      "json": {
+        "code": "PGRST205",
+        "details": null,
+        "hint": null,
+        "message": "Could not find the table 'public.app.memberships' in the schema cache"
+      }
+    },
+    {
+      "name": "authenticated public schema probe",
+      "status": 404,
+      "code": "PGRST205",
+      "json": {
+        "code": "PGRST205",
+        "details": null,
+        "hint": null,
+        "message": "Could not find the table 'public.workspaces' in the schema cache"
+      }
+    },
+    {
+      "name": "anon private object listing",
+      "status": 200,
+      "code": "no_code",
+      "json": []
+    },
+    {
+      "name": "authenticated private object listing",
+      "status": 200,
+      "code": "no_code",
+      "json": []
+    },
+    {
+      "name": "anon private object download",
+      "status": 400,
+      "code": "NoSuchKey",
+      "json": {
+        "statusCode": "404",
+        "error": "not_found",
+        "message": "Object not found",
+        "code": "NoSuchKey"
+      }
+    },
+    {
+      "name": "sanctioned API liveness",
+      "status": 0,
+      "code": "TypeError",
+      "json": null
+    },
+    {
+      "name": "sanctioned API liveness",
+      "status": 0,
+      "code": "TypeError",
+      "json": null
+    },
+    {
+      "name": "sanctioned API liveness",
+      "status": 0,
+      "code": "TypeError",
+      "json": null
+    },
+    {
+      "name": "sanctioned API liveness",
+      "status": 0,
+      "code": "TypeError",
+      "json": null
+    },
+    {
+      "name": "sanctioned API liveness",
+      "status": 0,
+      "code": "TypeError",
+      "json": null
+    },
+    {
+      "name": "sanctioned API liveness",
+      "status": 200,
+      "code": "no_code",
+      "json": {
+        "status": "ok",
+        "service": "flowforge-api",
+        "version": "0.1.0",
+        "request_id": "b04-direct-access"
+      }
+    }
+  ],
+  "positivePath": {
+    "name": "sanctioned API liveness",
+    "status": 200
+  }
+}

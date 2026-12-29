@@ -1,0 +1,7 @@
+﻿
+> flowforge@0.0.0 db:migrate
+> node scripts/db/migrations.mjs
+
+ok 1 - migrations apply twice with an identical catalog (18 files)
+ok 2 - catalog fingerprint covers 39 tables, 112 policies and 13 functions
+databases: ff_b04_37cdfbc291, ff_b04_77b18f91bd (created and dropped)

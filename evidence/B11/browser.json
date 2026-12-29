@@ -1,0 +1,82 @@
+{
+  "batch": "B11",
+  "generatedAt": "2026-12-17T19:40:09.951Z",
+  "checks": [
+    {
+      "name": "the workspace status is readable before importing",
+      "ok": true,
+      "detail": "200:ready"
+    },
+    {
+      "name": "the verified hash is the local file digest",
+      "ok": true
+    },
+    {
+      "name": "an interrupted part is retried inside the same import",
+      "ok": true,
+      "detail": "1 aborted"
+    },
+    {
+      "name": "the retry is visible in the live progress line",
+      "ok": true
+    },
+    {
+      "name": "every part goes through the same-origin proxy",
+      "ok": true,
+      "detail": "2 PUTs"
+    },
+    {
+      "name": "content is refused before approval",
+      "ok": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "name": "approval gates the player",
+      "ok": true
+    },
+    {
+      "name": "a byte range answers 206",
+      "ok": true,
+      "detail": "HTTP 206"
+    },
+    {
+      "name": "the range body is the exact window",
+      "ok": true
+    },
+    {
+      "name": "the read is private and never cached",
+      "ok": true,
+      "detail": "private, no-store, max-age=0"
+    },
+    {
+      "name": "a suffix range returns the final bytes",
+      "ok": true
+    },
+    {
+      "name": "an unsatisfiable range answers 416 with the real size",
+      "ok": true,
+      "detail": "416 bytes */327680"
+    },
+    {
+      "name": "analysis consent is granted and withdrawn as separate decisions",
+      "ok": true
+    },
+    {
+      "name": "discard journals the purge and removes the player",
+      "ok": true
+    },
+    {
+      "name": "the next read after discard is refused",
+      "ok": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "name": "no public or third-party media URL is used",
+      "ok": true
+    }
+  ],
+  "totals": {
+    "checks": 16,
+    "passed": 16
+  }
+}

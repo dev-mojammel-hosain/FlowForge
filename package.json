@@ -1,0 +1,49 @@
+{
+  "name": "flowforge",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Turn a screen recording into a workflow a person can inspect, correct and test. One verified batch at a time.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25.0.0",
+    "npm": ">=11.0.0 <12.0.0"
+  },
+  "workspaces": [
+    "apps/web",
+    "services/api",
+    "workers",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "check": "node scripts/verify.mjs --check",
+    "next": "node .flowforge/dispatch.mjs next",
+    "session": "node .flowforge/session-clock.mjs",
+    "test": "node --test",
+    "typecheck": "node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+    "doctor": "node scripts/local/doctor.mjs",
+    "offline:setup": "node scripts/local/offline-assets.mjs",
+    "services": "node scripts/local/services.mjs status",
+    "services:start": "node scripts/local/services.mjs start",
+    "services:stop": "node scripts/local/services.mjs stop",
+    "services:status": "node scripts/local/services.mjs status",
+    "api:dev": "node scripts/api/dev.mjs",
+    "api:test": "node scripts/api/run-tests.mjs",
+    "api:probe": "node scripts/api/live-probe.mjs",
+    "api:session-probe": "node scripts/api/session-probe.mjs",
+    "dev:web": "npm run dev -w @flowforge/web",
+    "build:web": "npm run build -w @flowforge/web",
+    "typecheck:web": "node node_modules/typescript/bin/tsc -p apps/web/tsconfig.json --noEmit",
+    "test:web": "npm run test:browser -w @flowforge/web",
+    "contracts:check": "node scripts/contracts/generate.mjs",
+    "contracts:generate": "node scripts/contracts/generate.mjs --write",
+    "db:migrate": "node scripts/db/migrations.mjs",
+    "db:tenant-tests": "node scripts/db/run-tenant-tests.mjs",
+    "db:direct-access": "node scripts/db/direct-access.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}

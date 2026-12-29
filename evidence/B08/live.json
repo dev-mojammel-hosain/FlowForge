@@ -1,0 +1,49 @@
+{
+  "batch": "B08",
+  "generatedAt": "2026-12-17T16:20:18.473Z",
+  "host": "127.0.0.1",
+  "apiPort": 8013,
+  "webPort": 3100,
+  "migrations": [
+    "20261217120001_tenant_schemas_and_roles.sql",
+    "20261217120002_tenant_tables_identity.sql",
+    "20261217120003_tenant_tables_events.sql",
+    "20261217120004_tenant_functions_and_triggers.sql",
+    "20261217120005_tenant_rls_policies.sql",
+    "20261217120006_tenant_service_roles_and_grants.sql",
+    "20261217120007_tenant_session_fence_and_workspace_defaults.sql",
+    "20261217120008_tenant_flows_and_drafts.sql"
+  ],
+  "database": {
+    "started": false,
+    "detail": "gateway answered HTTP 200"
+  },
+  "signedInVia": "local Supabase admin account + the real sign-in form server action",
+  "suite": "Playwright apps/web/tests (gallery + shell)",
+  "checks": [
+    {
+      "name": "the FastAPI boundary answers on loopback before the browser runs",
+      "ok": true,
+      "detail": "127.0.0.1:8013"
+    },
+    {
+      "name": "a synthetic local Supabase account exists for the proof",
+      "ok": true
+    },
+    {
+      "name": "the Playwright shell proof passed",
+      "ok": true,
+      "detail": "exit 0"
+    },
+    {
+      "name": "every browser assertion in the evidence report recorded a pass",
+      "ok": true,
+      "detail": "11 checks"
+    }
+  ],
+  "browserChecks": 11,
+  "totals": {
+    "checks": 4,
+    "passed": 4
+  }
+}

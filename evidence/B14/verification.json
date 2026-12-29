@@ -1,0 +1,114 @@
+{
+  "batch": "B14",
+  "run": "26a3b11d01966886",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-18T15:34:05.707Z",
+  "checks": [
+    {
+      "name": "capability retrieval and safe proposals (F-017, F-018, F-019, F-021, E16)",
+      "assertions": [
+        "F-017 observed facts, proposals, confirmed answers, variable sources, secret handles and questions stay distinct, one observed 1,250 example becomes a question rather than a threshold, a confirmed inclusive threshold is accepted, and a secret value is refused while the handle survives; F-018 only eligible latest card revisions are offered to a member, a foreign workspace is a neutral 404, a fabricated browser operation is unresolved, and a recorded action maps to its eligible card; F-019 the next invoice supplies its own id and amount, a connection supplies authorization as a handle, and draft candidates never become saved user revisions; F-021 two malformed shapes exhaust one repair into an editable partial, a single repair recovers, invalid money is never coerced, an invented citation is rejected and a malicious clip instruction stays evidence; E16 repeated malformed output and a provider outage or a missing provider leave needs-manual proposals with the timeline unchanged and no external write"
+      ],
+      "command": "node scripts/api/run-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 27046,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "tenant migrations apply twice with capability and proposal tables",
+      "assertions": [
+        "all fourteen migrations apply to two throwaway databases with identical catalogs covering versioned capabilities, catalog chunks and draft proposals"
+      ],
+      "command": "node scripts/db/migrations.mjs",
+      "exitCode": 0,
+      "testsRun": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2381,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "catalog isolation for capability and proposal tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including capabilities, catalog chunks and proposals"
+      ],
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 3814,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including the permitted catalog read"
+      ],
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1777,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "catalog surface strict typecheck",
+      "assertions": [
+        "the signed-in surfaces and the analysis event-stream route typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node node_modules/typescript/bin/tsc -p apps/web/tsconfig.json --noEmit",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1942,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "web production build",
+      "assertions": [
+        "next build compiles the guarded workspace routes on the Node runtime without errors"
+      ],
+      "command": "node scripts/web/build.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 4679,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node scripts/web/secret-scan.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1181,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 7,
+    "testsRun": 2,
+    "skipped": 0,
+    "durationMs": 42820
+  }
+}

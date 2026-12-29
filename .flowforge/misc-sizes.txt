@@ -1,0 +1,7 @@
+﻿=== services/api/app/routers/catalog.py 2957
+=== services/api/app/routers/analyses.py 13749
+=== services/api/app/routers/workspaces.py 8915
+=== services/api/app/routers/session.py 7655
+=== apps/web/src/components/shell/destinations.ts 1348
+=== apps/web/app/(app)/layout.tsx 1068
+=== apps/web/app/(app)/workspace/analyses/[analysisId]/review/actions.ts 2660

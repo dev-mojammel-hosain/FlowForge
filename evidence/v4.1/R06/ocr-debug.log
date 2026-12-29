@@ -1,0 +1,33 @@
+
+tests/test_observation.py::test_ocr_pipeline_masks_text 
+-------------------------------- live log call --------------------------------
+WARNING  flowforge.analysis:analysis.py:2045 analysis_pipeline_failed
+Traceback (most recent call last):
+  File "E:\workstation\Personal Projects\FlowForge\services\api\app\analysis.py", line 2031, in observe_with
+    result = await pipeline.process_window(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "E:\workstation\Personal Projects\FlowForge\services\api\app\observation.py", line 261, in process_window
+    return await _promote(
+           ^^^^^^^^^^^^^^^
+    ...<13 lines>...
+    )
+    ^
+  File "E:\workstation\Personal Projects\FlowForge\services\api\app\observation.py", line 343, in _promote
+    raw_file.write_text(raw_text[:10_000], encoding="utf-8")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 809, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\jisan\\AppData\\Local\\Temp\\pytest-of-jisan\\pytest-104\\test_ocr_pipeline_masks_text0\\media\\ws\\4f540db2-ee50-401b-8a7c-d82216cf73b0\\assets\\b1cb9d20-27a3-4830-a99d-08bcc7d63bf0\\gen1\\analysis\\644b4530-9019-54a1-8a3c-c79c9cf6ff6b\\window-0000\\frame-00.ocr.txt'
+WARNING  flowforge.analysis:analysis.py:1566 analysis_window_unavailable
+FAILED                                                                   [100%]
+
+=========================== short test summary info ===========================
+FAILED tests/test_observation.py::test_ocr_pipeline_masks_text - AssertionErr...
+====================== 1 failed, 5 deselected in 11.29s =======================

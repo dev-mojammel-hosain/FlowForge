@@ -1,0 +1,86 @@
+{
+  "batch": "B05",
+  "run": "5e3bc37a22b131e5",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-17T13:16:26.331Z",
+  "checks": [
+    {
+      "name": "verified session and workspace behavior",
+      "assertions": [
+        "F-065 proves a foreign-project token, a revoked session and a missing membership fail before workspace data; sessions fence replay; racing first sign-in creates one personal workspace; If-Match revisions and roles are enforced"
+      ],
+      "command": "node scripts/api/run-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 7327,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "tenant migrations apply twice in disposable databases",
+      "assertions": [
+        "all seven migrations apply to two throwaway databases and both catalogs are identical"
+      ],
+      "command": "node scripts/db/migrations.mjs",
+      "exitCode": 0,
+      "testsRun": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1320,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "catalog tenant isolation after the session fence",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, the new definer function is hardened, and constraints and role behavior still hold"
+      ],
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2665,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including the /api/v1 session and workspace routes"
+      ],
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1884,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "live verified session proof against local Supabase auth",
+      "assertions": [
+        "a real local sign-in opens a session, two racing first-workspace requests create one, revoke fences replay, an independent session survives, and foreign-project and expired tokens are refused"
+      ],
+      "command": "node scripts/api/session-probe.mjs",
+      "exitCode": 0,
+      "testsRun": 16,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 8086,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 5,
+    "testsRun": 18,
+    "skipped": 0,
+    "durationMs": 21282
+  }
+}

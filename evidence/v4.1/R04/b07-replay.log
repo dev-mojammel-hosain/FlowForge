@@ -1,0 +1,11 @@
+﻿
+> flowforge@0.0.0 check
+> node scripts/verify.mjs --check B07
+
+node.exe : FAIL B07: Check failed: signed-in shell browser proof (exit 1)
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FAIL B07: Check... proof (exit 1):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

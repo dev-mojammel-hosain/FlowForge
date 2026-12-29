@@ -1,0 +1,107 @@
+{
+  "batch": "B05",
+  "generatedAt": "2026-12-17T13:16:22.765Z",
+  "host": "127.0.0.1",
+  "primaryPort": 8011,
+  "inlinePort": 8012,
+  "migrations": [
+    "20261217120001_tenant_schemas_and_roles.sql",
+    "20261217120002_tenant_tables_identity.sql",
+    "20261217120003_tenant_tables_events.sql",
+    "20261217120004_tenant_functions_and_triggers.sql",
+    "20261217120005_tenant_rls_policies.sql",
+    "20261217120006_tenant_service_roles_and_grants.sql",
+    "20261217120007_tenant_session_fence_and_workspace_defaults.sql"
+  ],
+  "database": {
+    "started": false,
+    "detail": "gateway answered HTTP 200"
+  },
+  "signedInVia": "local Supabase admin user + password grant (two sessions)",
+  "checks": [
+    {
+      "name": "a real local sign-in opens an active application session",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "the account context starts with no memberships",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "two racing first-workspace requests create one personal workspace",
+      "ok": true,
+      "detail": "HTTP 201/200"
+    },
+    {
+      "name": "the account context lists exactly that workspace",
+      "ok": true,
+      "detail": "1 membership(s)"
+    },
+    {
+      "name": "a member reads the workspace revision",
+      "ok": true,
+      "detail": "HTTP 200, ETag \"1\""
+    },
+    {
+      "name": "an owner edit under If-Match advances the revision",
+      "ok": true,
+      "detail": "HTTP 200, ETag \"2\""
+    },
+    {
+      "name": "a stale If-Match is refused without writing",
+      "ok": true,
+      "detail": "HTTP 412"
+    },
+    {
+      "name": "revocation persists a fence on the session",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "a revoked replay is refused although the token is unexpired",
+      "ok": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "name": "a revoked session cannot be reopened by replay",
+      "ok": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "name": "the independent second session keeps its own memberships",
+      "ok": true,
+      "detail": "1 membership(s)"
+    },
+    {
+      "name": "a valid identity without membership reads no foreign workspace",
+      "ok": true,
+      "detail": "me HTTP 200, read HTTP 404"
+    },
+    {
+      "name": "a token from another project is refused",
+      "ok": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "name": "the pinned verifier accepts a correctly signed control token",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "an expired token is refused",
+      "ok": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "name": "a token from a foreign issuer is refused",
+      "ok": true,
+      "detail": "HTTP 401"
+    }
+  ],
+  "totals": {
+    "checks": 16,
+    "passed": 16
+  }
+}

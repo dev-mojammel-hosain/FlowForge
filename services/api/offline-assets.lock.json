@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "root": "data/offline",
+  "note": "Explicit local setup manifest. Nothing here is downloaded automatically. A digest is recorded only after the asset is provisioned on this host; until then the entry stays unpinned and reported as unavailable.",
+  "assets": [
+    {
+      "name": "ffmpeg",
+      "kind": "tool",
+      "path": "bin/ffmpeg.exe",
+      "sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+      "license": "LGPL-2.1-or-later",
+      "source": "https://ffmpeg.org/download.html via imageio-ffmpeg 0.6.0 (ffmpeg 7.1)",
+      "install": "Provided by imageio-ffmpeg==0.6.0 and copied to data/offline/bin/ffmpeg.exe; the digest above pins that build."
+    },
+    {
+      "name": "tesseract",
+      "kind": "tool",
+      "path": "bin/tesseract.exe",
+      "sha256": null,
+      "license": "Apache-2.0",
+      "source": "https://github.com/UB-Mannheim/tesseract",
+      "install": "Place a checksummed tesseract build at data/offline/bin/tesseract.exe, then record its SHA-256."
+    },
+    {
+      "name": "whisper-cpp",
+      "kind": "tool",
+      "path": "bin/whisper-cli.exe",
+      "sha256": null,
+      "license": "MIT",
+      "source": "https://github.com/ggerganov/whisper.cpp",
+      "install": "Place a checksummed whisper.cpp CLI at data/offline/bin/whisper-cli.exe, then record its SHA-256."
+    },
+    {
+      "name": "ollama-model",
+      "kind": "model",
+      "path": "models/observation-1.bin",
+      "sha256": null,
+      "license": "reviewed per manifest",
+      "source": "local Ollama import",
+      "install": "Import the chosen model into local Ollama, export its weights to data/offline/models/observation-1.bin and record the digest."
+    },
+    {
+      "name": "embedding-model",
+      "kind": "model",
+      "path": "models/embedding-1.bin",
+      "sha256": null,
+      "license": "reviewed per manifest",
+      "source": "local embedding asset",
+      "install": "Place the embedding asset at data/offline/models/embedding-1.bin and record the digest."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "batch": "B11",
+  "run": "be634a914dec1d8c",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-17T19:40:12.794Z",
+  "checks": [
+    {
+      "name": "guarded source fence, retry and private range behavior (F-085, F-086, F-091)",
+      "assertions": [
+        "F-085 approval is creator-only, digest- and generation-checked, consent is separate and needs a live approval, and discard revokes both and fences the next read; F-086 shuffled, withheld, repeated and conflicting parts seal one epoch only after the gap is filled, a replay keeps its receipt, and a suffix read returns the original tail; F-091 206, suffix, unsatisfiable 416, private no-store headers and a revoked session refusing the next read"
+      ],
+      "command": "node scripts/api/run-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 19216,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "bounded upload queue and retry rules",
+      "assertions": [
+        "parts tile the file with a bounded tail, impossible plans emit nothing, retry delays stop after four attempts, gaps map to the ordinals that cover them, and the codec label or progress never invents a value"
+      ],
+      "command": "node --test --test-reporter=tap apps/web/tests/upload-rules.test.mjs",
+      "exitCode": 0,
+      "testsRun": 6,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 193,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "tenant migrations apply twice with approval, consent and purge tables",
+      "assertions": [
+        "all ten migrations apply to two throwaway databases with identical catalogs covering preview approvals, consent grants and purge jobs"
+      ],
+      "command": "node scripts/db/migrations.mjs",
+      "exitCode": 0,
+      "testsRun": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2261,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "catalog isolation for decision tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including preview approvals, consent grants and purge jobs"
+      ],
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 3944,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "signed-in surface strict typecheck",
+      "assertions": [
+        "the upload client, the media proxy route, the import studio and its page typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node node_modules/typescript/bin/tsc -p apps/web/tsconfig.json --noEmit",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 10607,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "web production build with the upload and playback surface",
+      "assertions": [
+        "next build compiles the media proxy route, the upload island and the playback player on the Node runtime without errors"
+      ],
+      "command": "node scripts/web/build.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 20608,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including approval, consent, content and discard routes"
+      ],
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 10947,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node scripts/web/secret-scan.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1919,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "verified upload and private playback browser proof",
+      "assertions": [
+        "Playwright proves a sliced upload through the same-origin proxy, an interrupted part retried inside one import, the verified hash matching the local digest, 206 and suffix reads plus 416 with the real size, private no-store headers, approval gating playback, separate consent grant and withdrawal, and a discard that journals the purge and refuses the next read"
+      ],
+      "command": "node scripts/web/signin-proof.mjs B11",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 118093,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 9,
+    "testsRun": 8,
+    "skipped": 0,
+    "durationMs": 187788
+  }
+}

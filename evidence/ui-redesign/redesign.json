@@ -1,0 +1,40 @@
+{
+  "report": "ui-redesign",
+  "generatedAt": "2026-12-22",
+  "batch": null,
+  "note": "Owner-authorized one-time visual redesign. Not a batch run: no B or R item was started, marked or replayed. This file is not read by the batch controller or the verification runner.",
+  "reference": {
+    "library": "awesome-design-md",
+    "style": "linear.app",
+    "shortlist": ["linear.app", "supabase", "posthog"],
+    "reason": "Dense record editing with hairline structure, one scarce accent and tabular mono identifiers matches evidence review and incident triage."
+  },
+  "tokenSource": "apps/web/src/styles/tokens.css",
+  "designRows": { "total": 28, "bound": 28, "mode": "spec", "titlesUnchanged": true },
+  "ledger": {
+    "complete": 14,
+    "total": 66,
+    "head": "B15",
+    "bRowsHashIdentical": 66,
+    "repairsComplete": 0,
+    "repairsTotal": 8,
+    "controllerFilesUnchanged": true,
+    "historicalEvidenceFiles": 74,
+    "historicalEvidenceDrift": 0
+  },
+  "checks": [
+    { "name": "web strict typecheck", "command": "npm run typecheck:web", "exitCode": 0 },
+    { "name": "web production build", "command": "npm run build:web", "exitCode": 0, "detail": "Compiled successfully; 8 routes" },
+    { "name": "D01 token and inventory tests", "command": "node --test apps/web/tests/tokens.test.mjs apps/web/tests/inventory.test.mjs", "exitCode": 0, "tests": 13, "failed": 0 },
+    { "name": "auth guard and shell helper tests", "command": "node --test apps/web/tests/auth-guard.test.mjs", "exitCode": 0, "tests": 5, "failed": 0 },
+    { "name": "browser proof: gallery, design invariants, a11y, motion", "command": "playwright test gallery design-system a11y motion", "exitCode": 0, "tests": 33, "failed": 0 },
+    { "name": "controller fixture: single-design batch", "command": "node <temp>/controller-fixture.mjs (B17/D07)", "exitCode": 0, "detail": "head reported, 1 design line, MOTION printed, no design-service text" },
+    { "name": "controller fixture: multi-design batch", "command": "node <temp>/controller-fixture.mjs (B16/D05 D06)", "exitCode": 0, "detail": "head reported, 2 design lines, MOTION printed" },
+    { "name": "controller fixture: no-design batch", "command": "node <temp>/controller-fixture.mjs (B15)", "exitCode": 0, "detail": "head reported, no design lines, no MOTION" },
+    { "name": "registry dry run", "command": "bind D01..D28 spec on a disposable copy", "exitCode": 0, "detail": "only the 23 PENDING rows changed; 66 B rows identical" }
+  ],
+  "unverified": [
+    "D03 workspace and D04 import rendered states: local Supabase needs Docker, which is not installed on this machine",
+    "B07 and B09 historical browser proofs were not re-run for the same reason"
+  ]
+}

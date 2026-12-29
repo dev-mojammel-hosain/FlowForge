@@ -1,0 +1,142 @@
+{
+  "batch": "B17",
+  "run": "decdc2db35eaf1ab",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-24T09:08:35.909Z",
+  "checks": [
+    {
+      "name": "migrations apply twice with version, scenario and test report tables",
+      "assertions": [
+        "all twenty-one migrations apply to two throwaway databases with identical catalogs covering immutable versions, saved scenarios and test reports"
+      ],
+      "command": "node scripts/db/migrations.mjs",
+      "exitCode": 0,
+      "testsRun": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 3656,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "catalog isolation for version, scenario and test report tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including versions, scenarios and test reports, and the version mutation guard is not publicly executable"
+      ],
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 4695,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "saved scenarios, typed sample values and expected effects (B17)",
+      "assertions": [
+        "the boundary cases of the reference invoice expect one row below and one message only at equality, changing the operator moves only equality, a pasted expression, float, boolean, unknown field, bad currency or bad date is refused with its field, a mismatched or missing currency blocks before effects, a draft with money and no policy currency cannot save a scenario, the version envelope refuses an update, a viewer cannot write, a stale revision answers 412 with the current ETag and a foreign workspace stays 404"
+      ],
+      "command": "node scripts/api/run-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 64275,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "OpenAPI snapshot and typed client match the scenario routes",
+      "assertions": [
+        "the OpenAPI snapshot and generated client include the scenario list, preview, create, patch and delete routes and match the app"
+      ],
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 3316,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "web production build with the workflow editor",
+      "assertions": [
+        "next build compiles the guarded workflow editor page, its server actions and the workspace editor link on the Node runtime without errors"
+      ],
+      "command": "node scripts/web/build.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 5569,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node scripts/web/secret-scan.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1542,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "editor rules and motion inventory",
+      "assertions": [
+        "money parses from exact decimal text without a float conversion, pasted expressions are refused, a comparison keeps its target, only the equality boundary moves, variables and constants and secret handles and unresolved mappings read differently, undo and redo restore the graph while a stale decision stays stale, evidence links stay in the layout, typed scenario inputs refuse bad values; every editor component and text role has one inventory entry with a reduced equivalent"
+      ],
+      "command": "node --test --test-reporter=tap apps/web/tests/editor-rules.test.mjs apps/web/tests/inventory.test.mjs",
+      "exitCode": 0,
+      "testsRun": 19,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 648,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "workflow editor strict typecheck",
+      "assertions": [
+        "the editor page, the client island, the server actions, the scenario client, the editor rules and the shared API client typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node node_modules/typescript/bin/tsc -p apps/web/tsconfig.json --noEmit",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2327,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "workflow editor browser proof on the live local stack",
+      "assertions": [
+        "Playwright proves the readable step navigator and keyboard selection, the operator change that highlights only the equality row and keeps its target, the evidence drawer citation, saving by revision with a decision identity that clears on edit and survives undo and redo only after a fresh save, typed scenario creation with integer money, inline refusal of a third decimal and a pasted expression, a keyboard-only currency correction that blocks and recovers, a changed recipient that invalidates the identity, the boundary-case generator, scenario deletion, a stale save that recovers from the server revision, the 768 detail view that restores focus, 390 reflow without horizontal scrolling and the 1 ms reduced-motion token"
+      ],
+      "command": "node scripts/web/signin-proof.mjs B17 apps/web/tests/editor.spec.ts",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 30170,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 9,
+    "testsRun": 21,
+    "skipped": 0,
+    "durationMs": 116198
+  }
+}

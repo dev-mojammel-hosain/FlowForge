@@ -1,0 +1,15 @@
+﻿apps/web/tests/editor.spec.ts(185,26): error TS2339: Property 'toBeVisible' does not exist on type 'MakeMatchers<void, Promise<Locator>, {}>'.
+apps/web/tests/editor.spec.ts(186,25): error TS2339: Property 'getByTestId' does not exist on type 'Promise<Locator>'.
+apps/web/tests/editor.spec.ts(192,23): error TS2339: Property 'toBeVisible' does not exist on type 'MakeMatchers<void, Promise<Locator>, {}>'.
+apps/web/tests/editor.spec.ts(193,22): error TS2339: Property 'getByTestId' does not exist on type 'Promise<Locator>'.
+apps/web/tests/editor.spec.ts(208,15): error TS2339: Property 'getByTestId' does not exist on type 'Promise<Locator>'.
+apps/web/tests/editor.spec.ts(214,22): error TS2339: Property 'getByTestId' does not exist on type 'Promise<Locator>'.
+apps/web/tests/editor.spec.ts(216,15): error TS2339: Property 'getByTestId' does not exist on type 'Promise<Locator>'.
+apps/web/tests/editor.spec.ts(221,22): error TS2339: Property 'getByTestId' does not exist on type 'Promise<Locator>'.
+apps/web/tests/editor.spec.ts(250,55): error TS2339: Property 'toBeVisible' does not exist on type 'MakeMatchers<void, Promise<Locator>, {}>'.
+apps/web/tests/editor.spec.ts(251,54): error TS2339: Property 'getByTestId' does not exist on type 'Promise<Locator>'.
+apps/web/tests/editor.spec.ts(254,51): error TS2339: Property 'getByTestId' does not exist on type 'Promise<Locator>'.
+apps/web/tests/editor.spec.ts(257,54): error TS2339: Property 'getByTestId' does not exist on type 'Promise<Locator>'.
+apps/web/tests/editor.spec.ts(263,18): error TS2339: Property 'getByTestId' does not exist on type 'Promise<Locator>'.
+apps/web/tests/editor.spec.ts(264,18): error TS2339: Property 'getByTestId' does not exist on type 'Promise<Locator>'.
+apps/web/tests/editor.spec.ts(265,26): error TS2339: Property 'toHaveCount' does not exist on type 'MakeMatchers<void, Promise<Locator>, {}>'.

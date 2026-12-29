@@ -1,0 +1,8 @@
+﻿R01 A4-01 engine capability re-probe - disposable - 2026-12-23T15:52:19.4568536+06:00
+# 1. network options: {"com.docker.network.bridge.host_binding_ipv4":"127.0.0.1","com.docker.network.enable_ipv4":"true","com.docker.network.enable_ipv6":"false"}
+# 2. state: running
+# 3. empty HostIp on that network (expect 127.0.0.1 if the per-network default is honoured):
+{"5432/tcp":[{"HostIp":"0.0.0.0","HostPort":"54397"},{"HostIp":"::","HostPort":"54397"}]}
+# 4. control, explicit loopback mapping:
+{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"54396"}]}
+# 5. cleanup done

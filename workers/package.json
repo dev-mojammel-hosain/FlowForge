@@ -1,0 +1,8 @@
+{
+  "name": "@flowforge/workers",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Temporal worker workspace. Skeleton only until workflow batches.",
+  "type": "module",
+  "main": "src/index.ts"
+}

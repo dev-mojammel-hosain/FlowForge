@@ -1,0 +1,1271 @@
+{
+  "B01": [
+    {
+      "name": "repository layout and required files",
+      "assertions": [
+        "required workspace directories exist",
+        "ledger and controller stay tracked files",
+        "ignores cover caches, secrets and raw evidence but keep the ledger",
+        "README documents the verify, check and B02 extension commands"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/repo-layout.test.mjs"
+      ]
+    },
+    {
+      "name": "workspace package consistency",
+      "assertions": [
+        "root manifest is private, pins Node 24 and npm 11 and lists every workspace",
+        "each workspace manifest is private with a matching scoped name",
+        "lockfile records every workspace and an exact TypeScript pin",
+        "shared TypeScript config stays strict"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/package-consistency.test.mjs"
+      ]
+    },
+    {
+      "name": "verification runner protocol",
+      "assertions": [
+        "unknown batch ID fails",
+        "no registered checks fail",
+        "a nonzero child command fails without publishing evidence",
+        "a skipped required test fails without publishing evidence",
+        "a changed run token fails before publication",
+        "a check without required assertions fails",
+        "a valid ACTIVE batch publishes a run-bound report and leaves the ledger untouched"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/verify-runner.test.mjs"
+      ]
+    },
+    {
+      "name": "strict TypeScript project check",
+      "assertions": [
+        "every workspace source type-checks under the strict base config"
+      ],
+      "command": "node",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ]
+    }
+  ],
+  "B02": [
+    {
+      "name": "local service profile",
+      "assertions": [
+        "loopback-only hosts, distinct ports, private data directories, a secret-free environment sample and pinned core and deferred tool groups"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/local-profile.test.mjs"
+      ]
+    },
+    {
+      "name": "doctor preflight behavior",
+      "assertions": [
+        "actionable output for a missing core tool, a stopped Docker daemon, a busy port, an unavailable optional model, low or unmeasured disk and an outdated tool"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/local-doctor.test.mjs",
+        "tests/local-detect.test.mjs"
+      ]
+    },
+    {
+      "name": "local service lifecycle",
+      "assertions": [
+        "idempotent start, recorded-pid stop that preserves the dev database, restart persistence and actionable missing-tool failures"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/local-services.test.mjs"
+      ]
+    },
+    {
+      "name": "live local services readiness and restart probe",
+      "assertions": [
+        "Supabase and the persistent Temporal dev server answer after start and after a restart with the same non-empty dev database"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/local/verify-services.mjs"
+      ]
+    }
+  ],
+  "B03": [
+    {
+      "name": "FastAPI boundary unit checks",
+      "assertions": [
+        "typed envelopes, request ids, origin rejection, cancellation, isolated schemas, unavailable database and config validation"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/run-tests.mjs"
+      ]
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical from the app"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/contracts/generate.mjs"
+      ]
+    },
+    {
+      "name": "contracts client timeout abort and error handling",
+      "assertions": [
+        "typed success and error envelopes, timeout, caller abort, non-JSON responses and public server config separation"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/contracts-client.test.mjs"
+      ]
+    },
+    {
+      "name": "live API boundary probe",
+      "assertions": [
+        "success, malformed JSON, denied origin, cancellation with redacted logs and an unavailable database over real loopback HTTP"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/live-probe.mjs"
+      ]
+    }
+  ],
+  "B04": [
+    {
+      "name": "tenant migrations apply twice in disposable databases",
+      "assertions": [
+        "every migration applies to two throwaway databases and both catalogs are identical"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/migrations.mjs"
+      ]
+    },
+    {
+      "name": "catalog tenant isolation and F-066",
+      "assertions": [
+        "catalog discovery covers every app table with forced RLS and policies, no browser grants, no public functions, plus constraints and role behavior"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/run-tenant-tests.mjs"
+      ]
+    },
+    {
+      "name": "direct Supabase access matrix",
+      "assertions": [
+        "publishable key and a signed-in user cannot read or write tenant tables or list private objects, while the FastAPI path answers"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/direct-access.mjs"
+      ]
+    }
+  ],
+  "B05": [
+    {
+      "name": "verified session and workspace behavior",
+      "assertions": [
+        "F-065 proves a foreign-project token, a revoked session and a missing membership fail before workspace data; sessions fence replay; racing first sign-in creates one personal workspace; If-Match revisions and roles are enforced"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/run-tests.mjs"
+      ]
+    },
+    {
+      "name": "tenant migrations apply twice in disposable databases",
+      "assertions": [
+        "all seven migrations apply to two throwaway databases and both catalogs are identical"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/migrations.mjs"
+      ]
+    },
+    {
+      "name": "catalog tenant isolation after the session fence",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, the new definer function is hardened, and constraints and role behavior still hold"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/run-tenant-tests.mjs"
+      ]
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including the /api/v1 session and workspace routes"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/contracts/generate.mjs"
+      ]
+    },
+    {
+      "name": "live verified session proof against local Supabase auth",
+      "assertions": [
+        "a real local sign-in opens a session, two racing first-workspace requests create one, revoke fences replay, an independent session survives, and foreign-project and expired tokens are refused"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/session-probe.mjs"
+      ]
+    }
+  ],
+  "B06": [
+    {
+      "name": "D01 token and motion inventory",
+      "assertions": [
+        "every D01 colour, type, spacing and motion variable is mirrored exactly; every component file and text role has one inventory entry with trigger, tier, reduced fallback and a named browser test"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "apps/web/tests/inventory.test.mjs",
+        "apps/web/tests/tokens.test.mjs"
+      ]
+    },
+    {
+      "name": "web foundation strict typecheck",
+      "assertions": [
+        "the Next.js App Router app, primitives and browser tests typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "apps/web/tsconfig.json",
+        "--noEmit"
+      ]
+    },
+    {
+      "name": "web production build",
+      "assertions": [
+        "next build compiles the Node-runtime App Router foundation without errors and keeps the gallery development-only"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/build.mjs"
+      ]
+    },
+    {
+      "name": "component gallery browser proof",
+      "assertions": [
+        "Playwright visits every gallery variant with keyboard and touch sizes, proves no hydration error or invisible SSR text, checks tooltip, dialog focus, tabs, dropdown, rows, progress and reduced motion, compares light and dark screenshots and records sanitized traces"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/run-e2e.mjs"
+      ]
+    }
+  ],
+  "B07": [
+    {
+      "name": "auth guard and shell helper checks",
+      "assertions": [
+        "the return-path allowlist refuses schemes, protocol-relative hosts, userinfo and traversal; auth failures never enumerate accounts; the command list contains only implemented destinations; the cross-tab signal carries no identity"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "apps/web/tests/auth-guard.test.mjs"
+      ]
+    },
+    {
+      "name": "signed-in surface strict typecheck",
+      "assertions": [
+        "the sign-in page, callback route, guarded layout, shell islands and their tests typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "apps/web/tsconfig.json",
+        "--noEmit"
+      ]
+    },
+    {
+      "name": "web production build with product routes",
+      "assertions": [
+        "next build compiles the sign-in, callback, guarded workspace and status routes on the Node runtime without errors"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/build.mjs"
+      ]
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/secret-scan.mjs"
+      ]
+    },
+    {
+      "name": "signed-in shell browser proof",
+      "assertions": [
+        "Playwright proves deep-link sign-in, a rejected password with a focused summary, an expired callback, a second-tab sign-out, a slow read without layout shift, history back after logout, HttpOnly cookies with no token in storage or HTML, mobile focus restoration and the reduced-motion shell against local Supabase and FastAPI"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/signin-proof.mjs"
+      ]
+    }
+  ],
+  "B08": [
+    {
+      "name": "flows, drafts and sample behavior (F-001, F-002)",
+      "assertions": [
+        "F-001 a revoked session cannot read a draft with an unexpired token; F-002 reset restores the sample twice and keeps the user flow; a stale draft save writes nothing and answers 412 with the current revision; a viewer cannot write and a foreign workspace stays neutral 404"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/run-tests.mjs"
+      ]
+    },
+    {
+      "name": "tenant migrations apply twice with the new tables",
+      "assertions": [
+        "all eight migrations apply to two throwaway databases with identical catalogs including flows, drafts and draft ops"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/migrations.mjs"
+      ]
+    },
+    {
+      "name": "catalog isolation for flows and drafts",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including the three new tables"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/run-tenant-tests.mjs"
+      ]
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including the flow, draft and sample routes"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/contracts/generate.mjs"
+      ]
+    },
+    {
+      "name": "dashboard strict typecheck",
+      "assertions": [
+        "the workspace list, search, reset dialog and rename form typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "apps/web/tsconfig.json",
+        "--noEmit"
+      ]
+    },
+    {
+      "name": "web production build with the draft dashboard",
+      "assertions": [
+        "next build compiles the workspace list, search and command routes on the Node runtime without errors"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/build.mjs"
+      ]
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/secret-scan.mjs"
+      ]
+    },
+    {
+      "name": "draft dashboard browser proof",
+      "assertions": [
+        "Playwright proves the labelled non-executable sample, a real created draft, name search with a real no-match state, a stale rename refused without writing, two resets keeping the user flow, plus the full B07 shell regression suite"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/signin-proof.mjs",
+        "B08"
+      ]
+    }
+  ],
+  "B09": [
+    {
+      "name": "private import submission boundary (F-011)",
+      "assertions": [
+        "F-011 a discard sends nothing, an unauthorized send is refused, media and extra keys cannot enter, a viewer and a foreign identity are refused, and one authorized send records metadata only with inference not requested"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/run-tests.mjs"
+      ]
+    },
+    {
+      "name": "import acceptance and formatting rules",
+      "assertions": [
+        "only MP4, WebM and MOV are accepted, empty and oversized files are refused before a read, a refused file keeps the empty stage, and byte and duration formatting never invent a value"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "apps/web/tests/import-rules.test.mjs"
+      ]
+    },
+    {
+      "name": "signed-in surface strict typecheck",
+      "assertions": [
+        "the import studio, its page and the shell destinations typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "apps/web/tsconfig.json",
+        "--noEmit"
+      ]
+    },
+    {
+      "name": "web production build with the import surface",
+      "assertions": [
+        "next build compiles the guarded import page and the shell navigation on the Node runtime without errors"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/build.mjs"
+      ]
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including the import submission route"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/contracts/generate.mjs"
+      ]
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/secret-scan.mjs"
+      ]
+    },
+    {
+      "name": "device-only preview browser proof",
+      "assertions": [
+        "Playwright proves a local object URL preview, no API or media request while previewing, seeking, choosing or discarding, object URL revocation, focus return on discard, a refused unsupported type, a cancelled chooser, a send control that stays idle until it is pressed, and analysis consent that stays disabled until a preview is approved"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/signin-proof.mjs",
+        "B09"
+      ]
+    }
+  ],
+  "B10": [
+    {
+      "name": "bounded import behavior (F-067, F-074)",
+      "assertions": [
+        "F-067 a full declared volume refuses admission recoverably without an asset or reservation while unique paths are issued; F-074 out-of-order, repeated, conflicting, oversized, wrong-offset and missing parts produce one verified file with a manifest, exact source SHA-256, one charge per position and a stray staging file ignored"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/run-tests.mjs"
+      ]
+    },
+    {
+      "name": "tenant migrations apply twice with media tables",
+      "assertions": [
+        "all nine migrations apply to two throwaway databases with identical catalogs covering assets, epochs, parts, reservations, volumes, intents, redaction plans and leases"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/migrations.mjs"
+      ]
+    },
+    {
+      "name": "catalog isolation for media tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including the nine new media tables"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/run-tenant-tests.mjs"
+      ]
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including upload limits, assets, parts, close and complete routes"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/contracts/generate.mjs"
+      ]
+    }
+  ],
+  "B11": [
+    {
+      "name": "guarded source fence, retry and private range behavior (F-085, F-086, F-091)",
+      "assertions": [
+        "F-085 approval is creator-only, digest- and generation-checked, consent is separate and needs a live approval, and discard revokes both and fences the next read; F-086 shuffled, withheld, repeated and conflicting parts seal one epoch only after the gap is filled, a replay keeps its receipt, and a suffix read returns the original tail; F-091 206, suffix, unsatisfiable 416, private no-store headers and a revoked session refusing the next read"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/run-tests.mjs"
+      ]
+    },
+    {
+      "name": "bounded upload queue and retry rules",
+      "assertions": [
+        "parts tile the file with a bounded tail, impossible plans emit nothing, retry delays stop after four attempts, gaps map to the ordinals that cover them, and the codec label or progress never invents a value"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "apps/web/tests/upload-rules.test.mjs"
+      ]
+    },
+    {
+      "name": "tenant migrations apply twice with approval, consent and purge tables",
+      "assertions": [
+        "all ten migrations apply to two throwaway databases with identical catalogs covering preview approvals, consent grants and purge jobs"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/migrations.mjs"
+      ]
+    },
+    {
+      "name": "catalog isolation for decision tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including preview approvals, consent grants and purge jobs"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/run-tenant-tests.mjs"
+      ]
+    },
+    {
+      "name": "signed-in surface strict typecheck",
+      "assertions": [
+        "the upload client, the media proxy route, the import studio and its page typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "apps/web/tsconfig.json",
+        "--noEmit"
+      ]
+    },
+    {
+      "name": "web production build with the upload and playback surface",
+      "assertions": [
+        "next build compiles the media proxy route, the upload island and the playback player on the Node runtime without errors"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/build.mjs"
+      ]
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including approval, consent, content and discard routes"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/contracts/generate.mjs"
+      ]
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/secret-scan.mjs"
+      ]
+    },
+    {
+      "name": "verified upload and private playback browser proof",
+      "assertions": [
+        "Playwright proves a sliced upload through the same-origin proxy, an interrupted part retried inside one import, the verified hash matching the local digest, 206 and suffix reads plus 416 with the real size, private no-store headers, approval gating playback, separate consent grant and withdrawal, and a discard that journals the purge and refuses the next read"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/signin-proof.mjs",
+        "B11"
+      ]
+    }
+  ],
+  "B12": [
+    {
+      "name": "durable analysis jobs and F-081 offline behavior (F-081)",
+      "assertions": [
+        "F-081 with outbound network and name resolution blocked, a consented verified source is planned into disjoint 60-second cores with clipped context, the outbox leases one job through the dispatcher, the simulated workflow completes every window, progress and coverage match the stored rows, and no billable service or public provider is contacted; a restarted worker replays its checkpoint without duplicating it; a retry is scoped, idempotent and refused on a completed window; missing weights stop the job as unavailable with no fallback and a public provider is refused at configuration"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/run-tests.mjs"
+      ]
+    },
+    {
+      "name": "offline asset manifest and setup verification",
+      "assertions": [
+        "an exact digest is ready, a missing or unpinned asset stays unavailable, a mismatch blocks the profile, a path cannot escape the offline root, and the pinned manifest covers ffmpeg, tesseract, whisper.cpp, the local model and the embedding asset"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/offline-assets.test.mjs"
+      ]
+    },
+    {
+      "name": "tenant migrations apply twice with analysis, key and model tables",
+      "assertions": [
+        "all eleven migrations apply to two throwaway databases with identical catalogs covering analyses, windows, checkpoints, key versions, secret references and model manifests"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/migrations.mjs"
+      ]
+    },
+    {
+      "name": "catalog isolation for analysis tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including the six analysis, key and model tables, and the dispatcher function stays worker-only"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/run-tenant-tests.mjs"
+      ]
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including the analysis create, read, coverage and scoped retry routes"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/contracts/generate.mjs"
+      ]
+    },
+    {
+      "name": "analysis surface strict typecheck",
+      "assertions": [
+        "the analysis event-stream route and the existing signed-in surfaces typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "apps/web/tsconfig.json",
+        "--noEmit"
+      ]
+    },
+    {
+      "name": "web production build with the analysis event stream",
+      "assertions": [
+        "next build compiles the authenticated analysis event-stream route on the Node runtime without errors"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/build.mjs"
+      ]
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/secret-scan.mjs"
+      ]
+    }
+  ],
+  "B13": [
+    {
+      "name": "timestamped observation pipeline (F-015)",
+      "assertions": [
+        "F-015 a real silent clip is decoded with FFmpeg presentation timestamps and scene cuts plus regular anchors select bounded representative frames, ordered visual segments land within the source duration and near the hand-labeled 3 s and 6 s cuts, every frame reference exists on disk, a nine-second silent clip reports an empty speech track, a narrated clip reports speech unavailable without inventing narration, an audio-only source stops as unsupported_stream with no segments, an undecodable file is refused before a job, the timeline is guarded and paged, foreign scope is a neutral 404 and a withdrawn consent blocks the next read; a local OCR fixture proves masked text, raw references and text segments"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/run-tests.mjs"
+      ]
+    },
+    {
+      "name": "offline asset manifest keeps FFmpeg pinned",
+      "assertions": [
+        "the provisioned FFmpeg build carries an exact digest, a missing or unpinned asset stays unavailable, a mismatch blocks the profile and a path cannot escape the offline root"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/offline-assets.test.mjs"
+      ]
+    },
+    {
+      "name": "tenant migrations apply twice with segment and observation tables",
+      "assertions": [
+        "all twelve migrations apply to two throwaway databases with identical catalogs covering ordered segments, observations and the analysis model and availability columns"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/migrations.mjs"
+      ]
+    },
+    {
+      "name": "catalog isolation for observation tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including segments and observations, while the worker can read the source and both decisions"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/run-tenant-tests.mjs"
+      ]
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including the timeline and segment read routes"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/contracts/generate.mjs"
+      ]
+    },
+    {
+      "name": "observation surface strict typecheck",
+      "assertions": [
+        "the signed-in surfaces and the analysis event-stream route typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "apps/web/tsconfig.json",
+        "--noEmit"
+      ]
+    },
+    {
+      "name": "web production build",
+      "assertions": [
+        "next build compiles the guarded workspace routes and the analysis event stream on the Node runtime without errors"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/build.mjs"
+      ]
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/secret-scan.mjs"
+      ]
+    }
+  ],
+  "B14": [
+    {
+      "name": "capability retrieval and safe proposals (F-017, F-018, F-019, F-021, E16)",
+      "assertions": [
+        "F-017 observed facts, proposals, confirmed answers, variable sources, secret handles and questions stay distinct, one observed 1,250 example becomes a question rather than a threshold, a confirmed inclusive threshold is accepted, and a secret value is refused while the handle survives; F-018 only eligible latest card revisions are offered to a member, a foreign workspace is a neutral 404, a fabricated browser operation is unresolved, and a recorded action maps to its eligible card; F-019 the next invoice supplies its own id and amount, a connection supplies authorization as a handle, and draft candidates never become saved user revisions; F-021 two malformed shapes exhaust one repair into an editable partial, a single repair recovers, invalid money is never coerced, an invented citation is rejected and a malicious clip instruction stays evidence; E16 repeated malformed output and a provider outage or a missing provider leave needs-manual proposals with the timeline unchanged and no external write"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/run-tests.mjs"
+      ]
+    },
+    {
+      "name": "tenant migrations apply twice with capability and proposal tables",
+      "assertions": [
+        "all fourteen migrations apply to two throwaway databases with identical catalogs covering versioned capabilities, catalog chunks and draft proposals"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/migrations.mjs"
+      ]
+    },
+    {
+      "name": "catalog isolation for capability and proposal tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including capabilities, catalog chunks and proposals"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/run-tenant-tests.mjs"
+      ]
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including the permitted catalog read"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/contracts/generate.mjs"
+      ]
+    },
+    {
+      "name": "catalog surface strict typecheck",
+      "assertions": [
+        "the signed-in surfaces and the analysis event-stream route typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "apps/web/tsconfig.json",
+        "--noEmit"
+      ]
+    },
+    {
+      "name": "web production build",
+      "assertions": [
+        "next build compiles the guarded workspace routes on the Node runtime without errors"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/build.mjs"
+      ]
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/secret-scan.mjs"
+      ]
+    }
+  ],
+  "B15": [
+    {
+      "name": "generated TypeScript IR validator parity",
+      "assertions": [
+        "the generated TypeScript module reproduces the Python canonical bytes, decision identity and workflow identity for every shared vector, matches the Python structural code for each negative, and refuses floats and unsafe integers"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "tests/ir-parity.test.mjs"
+      ]
+    },
+    {
+      "name": "IR validator generation is deterministic",
+      "assertions": [
+        "the generated TypeScript validator matches the template and shared vectors byte for byte"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/contracts/generate-ir.mjs"
+      ]
+    },
+    {
+      "name": "typed IR compiler, identities, strict JSON and the validate route (F-028, F-090, E42)",
+      "assertions": [
+        "F-028 cycles, duplicate ids, incomplete branches, hidden references, unknown or legacy operations, missing arguments, wrong operand types, unconfirmed destinations and missing currency are blocking; F-090 canonical bytes and both identities are stable across key, node and edge reordering; E42 a renamed flow keeps its decision identity while a changed threshold, operator or recipient invalidates it; the validate route is builder-only, refuses stale revisions and scenario runs, stores an immutable projection once and refuses a conflicting re-approval"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/run-tests.mjs"
+      ]
+    },
+    {
+      "name": "migrations apply twice with IR revisions and immutable projections",
+      "assertions": [
+        "all seventeen migrations apply to two throwaway databases with identical catalogs covering the IR capability revisions and flow projections"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/migrations.mjs"
+      ]
+    },
+    {
+      "name": "catalog isolation for IR revisions and projections",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including flow projections"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/run-tenant-tests.mjs"
+      ]
+    },
+    {
+      "name": "OpenAPI snapshot and typed client match the validate route",
+      "assertions": [
+        "the OpenAPI snapshot and generated client include the validate route and match the app"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/contracts/generate.mjs"
+      ]
+    }
+  ],
+  "B16": [
+    {
+      "name": "migrations apply twice with question, answer and feedback tables",
+      "assertions": [
+        "all twenty migrations apply to two throwaway databases with identical catalogs covering questions, answers and feedback"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/migrations.mjs"
+      ]
+    },
+    {
+      "name": "catalog isolation for question, answer and feedback tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including questions, answers and feedback"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/run-tenant-tests.mjs"
+      ]
+    },
+    {
+      "name": "evidence review and clarification behaviour (F-016, F-020, F-087)",
+      "assertions": [
+        "F-016 links observations and citations to exact intervals and shows expired evidence; F-020 asks one targeted question only on competing claims, persists answers with author, evidence and revision and regenerates boundary rows where only equality changes; F-087 merges adjacent identical observations, keeps opposing claims, reports uncovered intervals and blocks approval; the protected exact read refuses anonymous, viewer answer and foreign workspace"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/run-tests.mjs"
+      ]
+    },
+    {
+      "name": "OpenAPI snapshot and typed client match the review and answers routes",
+      "assertions": [
+        "the OpenAPI snapshot and generated client include the review read and the answers command and match the app"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/contracts/generate.mjs"
+      ]
+    },
+    {
+      "name": "web production build with the evidence review surface",
+      "assertions": [
+        "next build compiles the guarded review page, the review proxy route and the analysis event stream on the Node runtime without errors"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/build.mjs"
+      ]
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/secret-scan.mjs"
+      ]
+    },
+    {
+      "name": "evidence rules and motion inventory",
+      "assertions": [
+        "timecodes, clamped seek, expired citations, boundary rows where only equality changes, ordered snapshots, the virtual window and SSE framing all hold; every component and text role has one inventory entry with a reduced equivalent"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "apps/web/tests/evidence-rules.test.mjs",
+        "apps/web/tests/inventory.test.mjs"
+      ]
+    },
+    {
+      "name": "evidence review surface strict typecheck",
+      "assertions": [
+        "the review page, the client studio, the answer action, the review proxy route, the shared payload parser and the rules module typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "apps/web/tsconfig.json",
+        "--noEmit"
+      ]
+    },
+    {
+      "name": "evidence review browser proof on the live local stack",
+      "assertions": [
+        "Playwright proves the ordered transcript with merged rows and gaps, seek from the entered total, the 01:53 correction and citation chips, keyboard ArrowRight and ArrowLeft, the unresolved equality row before a choice, a choice resolving only the equality row, strict greater-than changing only equality, the confirmed rule chip and regeneration diff, playhead preservation through a visibility refresh without duplicate rows, reload durability, 768 and 390 reflow without horizontal scrolling, and reduced motion at the 1 ms token"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/signin-proof.mjs",
+        "B16",
+        "apps/web/tests/review.spec.ts"
+      ]
+    },
+    {
+      "name": "migration 18 upgrade path on disposable databases",
+      "assertions": [
+        "a fresh install applies twice with identical catalogs, an upgrade from the populated previous schema preserves every session row, advances version by exactly one, backfills last_activity_at, keeps repeated execution unchanged and leaves the terminal and version triggers refusing"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/upgrade-proof.mjs"
+      ]
+    },
+    {
+      "name": "session clock determinism and malformed CLI safety",
+      "assertions": [
+        "the deterministic clock keeps its boundaries, timezone stability and expiry rules, and --help, an unknown command, an unknown flag or a missing value never creates, replaces or authorizes a session"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/session-clock.test.mjs"
+      ]
+    }
+  ],
+  "B17": [
+    {
+      "name": "migrations apply twice with version, scenario and test report tables",
+      "assertions": [
+        "all twenty-one migrations apply to two throwaway databases with identical catalogs covering immutable versions, saved scenarios and test reports"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/migrations.mjs"
+      ]
+    },
+    {
+      "name": "catalog isolation for version, scenario and test report tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including versions, scenarios and test reports, and the version mutation guard is not publicly executable"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/run-tenant-tests.mjs"
+      ]
+    },
+    {
+      "name": "saved scenarios, typed sample values and expected effects (B17)",
+      "assertions": [
+        "the boundary cases of the reference invoice expect one row below and one message only at equality, changing the operator moves only equality, a pasted expression, float, boolean, unknown field, bad currency or bad date is refused with its field, a mismatched or missing currency blocks before effects, a draft with money and no policy currency cannot save a scenario, the version envelope refuses an update, a viewer cannot write, a stale revision answers 412 with the current ETag and a foreign workspace stays 404"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/run-tests.mjs"
+      ]
+    },
+    {
+      "name": "OpenAPI snapshot and typed client match the scenario routes",
+      "assertions": [
+        "the OpenAPI snapshot and generated client include the scenario list, preview, create, patch and delete routes and match the app"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/contracts/generate.mjs"
+      ]
+    },
+    {
+      "name": "web production build with the workflow editor",
+      "assertions": [
+        "next build compiles the guarded workflow editor page, its server actions and the workspace editor link on the Node runtime without errors"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/build.mjs"
+      ]
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/secret-scan.mjs"
+      ]
+    },
+    {
+      "name": "editor rules and motion inventory",
+      "assertions": [
+        "money parses from exact decimal text without a float conversion, pasted expressions are refused, a comparison keeps its target, only the equality boundary moves, variables and constants and secret handles and unresolved mappings read differently, undo and redo restore the graph while a stale decision stays stale, evidence links stay in the layout, typed scenario inputs refuse bad values; every editor component and text role has one inventory entry with a reduced equivalent"
+      ],
+      "command": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "apps/web/tests/editor-rules.test.mjs",
+        "apps/web/tests/inventory.test.mjs"
+      ]
+    },
+    {
+      "name": "workflow editor strict typecheck",
+      "assertions": [
+        "the editor page, the client island, the server actions, the scenario client, the editor rules and the shared API client typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "apps/web/tsconfig.json",
+        "--noEmit"
+      ]
+    },
+    {
+      "name": "workflow editor browser proof on the live local stack",
+      "assertions": [
+        "Playwright proves the readable step navigator and keyboard selection, the operator change that highlights only the equality row and keeps its target, the evidence drawer citation, saving by revision with a decision identity that clears on edit and survives undo and redo only after a fresh save, typed scenario creation with integer money, inline refusal of a third decimal and a pasted expression, a keyboard-only currency correction that blocks and recovers, a changed recipient that invalidates the identity, the boundary-case generator, scenario deletion, a stale save that recovers from the server revision, the 768 detail view that restores focus, 390 reflow without horizontal scrolling and the 1 ms reduced-motion token"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/signin-proof.mjs",
+        "B17",
+        "apps/web/tests/editor.spec.ts"
+      ]
+    }
+  ],
+  "B18": [
+    {
+      "name": "simulation branch outputs, receipts and restart recovery (F-029, F-089)",
+      "assertions": [
+        "below, at and above the inclusive threshold give one row each and a message only at or above it; the strict comparator moves only equality; missing or mismatched currency stops before effects; the crash between the append commit and its receipt leaves one row that a restart verifies before the message; a repeated command returns the same report while a repeated business key dedupes or stops for review; a live target and a missing confirmation are refused; the report is member-scoped"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/run-tests.mjs",
+        "tests/test_simulation.py"
+      ]
+    },
+    {
+      "name": "API suite covering the simulation routes and the earlier batches",
+      "assertions": [
+        "every API test passes, including the simulate command, the immutable test report read and the earlier analysis, scenario and IR suites"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/api/run-tests.mjs"
+      ]
+    },
+    {
+      "name": "migrations apply twice with simulation, effect, attempt and claim tables",
+      "assertions": [
+        "all twenty-three migrations apply to two throwaway databases with identical catalogs covering simulations, effects, effect attempts, the provider substitute and business claims"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/migrations.mjs"
+      ]
+    },
+    {
+      "name": "catalog isolation for simulation tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including the new simulation tables"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/db/run-tenant-tests.mjs"
+      ]
+    },
+    {
+      "name": "OpenAPI snapshot and typed client match the simulation routes",
+      "assertions": [
+        "the OpenAPI snapshot and generated client include the simulate command and the test report read and match the app"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/contracts/generate.mjs"
+      ]
+    },
+    {
+      "name": "web strict typecheck against the regenerated contracts",
+      "assertions": [
+        "the web application still typechecks strictly after the contract regeneration"
+      ],
+      "command": "node",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "apps/web/tsconfig.json",
+        "--noEmit"
+      ]
+    },
+    {
+      "name": "web production build",
+      "assertions": [
+        "next build compiles the application on the Node runtime without errors"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/build.mjs"
+      ]
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node",
+      "args": [
+        "scripts/web/secret-scan.mjs"
+      ]
+    }
+  ]
+}

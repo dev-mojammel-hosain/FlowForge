@@ -1,0 +1,42 @@
+﻿;
+
+  /* Motion tiers */
+  --motion-control: 120ms;
+  --motion-state: 180ms;
+  --motion-panel: 240ms;
+  --motion-exit: 140ms;
+  --motion-travel: 4px;
+  --motion-travel-panel: 6px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Brief highlight for values that must update immediately */
+  --motion-highlight: color-mix(in srgb, var(--intent-media-accent) 38%, transparent);
+}
+
+/*
+ * The drawn reduced-motion variants: instant state, no transform, no shimmer,
+ * no loop, no path drawing or stagger. The gallery also exposes a live switch
+ * that sets the same attribute so the behaviour can be inspected on one screen.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-control: 1ms;
+    --motion-state: 1ms;
+    --motion-panel: 1ms;
+    --motion-exit: 1ms;
+    --motion-travel: 0px;
+    --motion-travel-panel: 0px;
+  }
+}
+
+[data-reduced-motion='true'] {
+  --motion-control: 1ms;
+  --motion-state: 1ms;
+  --motion-panel: 1ms;
+  --motion-exit: 1ms;
+  --motion-travel: 0px;
+  --motion-travel-panel: 0px;
+}
+
+

@@ -1,0 +1,128 @@
+{
+  "batch": "B18",
+  "run": "b2f6b9c14fc99264",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-28T13:12:55.215Z",
+  "checks": [
+    {
+      "name": "simulation branch outputs, receipts and restart recovery (F-029, F-089)",
+      "assertions": [
+        "below, at and above the inclusive threshold give one row each and a message only at or above it; the strict comparator moves only equality; missing or mismatched currency stops before effects; the crash between the append commit and its receipt leaves one row that a restart verifies before the message; a repeated command returns the same report while a repeated business key dedupes or stops for review; a live target and a missing confirmation are refused; the report is member-scoped"
+      ],
+      "command": "node scripts/api/run-tests.mjs tests/test_simulation.py",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 26650,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "API suite covering the simulation routes and the earlier batches",
+      "assertions": [
+        "every API test passes, including the simulate command, the immutable test report read and the earlier analysis, scenario and IR suites"
+      ],
+      "command": "node scripts/api/run-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 539280,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "migrations apply twice with simulation, effect, attempt and claim tables",
+      "assertions": [
+        "all twenty-three migrations apply to two throwaway databases with identical catalogs covering simulations, effects, effect attempts, the provider substitute and business claims"
+      ],
+      "command": "node scripts/db/migrations.mjs",
+      "exitCode": 0,
+      "testsRun": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 32106,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "catalog isolation for simulation tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including the new simulation tables"
+      ],
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 20730,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "OpenAPI snapshot and typed client match the simulation routes",
+      "assertions": [
+        "the OpenAPI snapshot and generated client include the simulate command and the test report read and match the app"
+      ],
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 9628,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "web strict typecheck against the regenerated contracts",
+      "assertions": [
+        "the web application still typechecks strictly after the contract regeneration"
+      ],
+      "command": "node node_modules/typescript/bin/tsc -p apps/web/tsconfig.json --noEmit",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 13421,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "web production build",
+      "assertions": [
+        "next build compiles the application on the Node runtime without errors"
+      ],
+      "command": "node scripts/web/build.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 57958,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node scripts/web/secret-scan.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1906,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 8,
+    "testsRun": 2,
+    "skipped": 0,
+    "durationMs": 701679
+  }
+}

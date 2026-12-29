@@ -1,0 +1,72 @@
+{
+  "batch": "B10",
+  "run": "135a517aad7a66ab",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-17T17:18:04.875Z",
+  "checks": [
+    {
+      "name": "bounded import behavior (F-067, F-074)",
+      "assertions": [
+        "F-067 a full declared volume refuses admission recoverably without an asset or reservation while unique paths are issued; F-074 out-of-order, repeated, conflicting, oversized, wrong-offset and missing parts produce one verified file with a manifest, exact source SHA-256, one charge per position and a stray staging file ignored"
+      ],
+      "command": "node scripts/api/run-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 12166,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "tenant migrations apply twice with media tables",
+      "assertions": [
+        "all nine migrations apply to two throwaway databases with identical catalogs covering assets, epochs, parts, reservations, volumes, intents, redaction plans and leases"
+      ],
+      "command": "node scripts/db/migrations.mjs",
+      "exitCode": 0,
+      "testsRun": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1814,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "catalog isolation for media tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including the nine new media tables"
+      ],
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 3455,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including upload limits, assets, parts, close and complete routes"
+      ],
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1959,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 4,
+    "testsRun": 2,
+    "skipped": 0,
+    "durationMs": 19394
+  }
+}

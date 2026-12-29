@@ -1,0 +1,15 @@
+﻿# Subtest: the first comparison is the one the boundary generator varies
+ok 12 - the first comparison is the one the boundary generator varies
+  ---
+  duration_ms: 0.2373
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 156.8456

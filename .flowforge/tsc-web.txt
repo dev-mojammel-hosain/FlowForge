@@ -1,0 +1,39 @@
+﻿apps/web/app/(app)/workspace/flows/[flowId]/edit/actions.ts(76,5): error TS2375: Type '{ draft?: { revision: number; graph: Record<string, unknown>; layout: Record<string, unknown>; }; status: "stale"; message: string; currentRevision: number | undefined; }' is not assignable to type 'SaveDraftState' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'currentRevision' are incompatible.
+    Type 'number | undefined' is not assignable to type 'number'.
+      Type 'undefined' is not assignable to type 'number'.
+apps/web/app/(app)/workspace/flows/[flowId]/edit/actions.ts(152,5): error TS2375: Type '{ status: "invalid" | "unavailable" | "denied" | "ok" | "stale"; message: string; issues: { field: string; message: string; }[]; scenarios: readonly ScenarioRecord[] | undefined; }' is not assignable to type 'ScenarioState' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'scenarios' are incompatible.
+    Type 'readonly ScenarioRecord[] | undefined' is not assignable to type 'readonly ScenarioRecord[]'.
+      Type 'undefined' is not assignable to type 'readonly ScenarioRecord[]'.
+apps/web/app/(app)/workspace/flows/[flowId]/edit/actions.ts(169,5): error TS2375: Type '{ status: "invalid" | "unavailable" | "denied" | "ok" | "stale"; message: string; issues: { field: string; message: string; }[]; scenarios: readonly ScenarioRecord[] | undefined; }' is not assignable to type 'ScenarioState' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'scenarios' are incompatible.
+    Type 'readonly ScenarioRecord[] | undefined' is not assignable to type 'readonly ScenarioRecord[]'.
+      Type 'undefined' is not assignable to type 'readonly ScenarioRecord[]'.
+apps/web/app/(app)/workspace/flows/[flowId]/edit/actions.ts(186,5): error TS2375: Type '{ status: "invalid" | "unavailable" | "denied" | "ok" | "stale"; message: string; issues: never[]; scenarios: readonly ScenarioRecord[] | undefined; }' is not assignable to type 'ScenarioState' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'scenarios' are incompatible.
+    Type 'readonly ScenarioRecord[] | undefined' is not assignable to type 'readonly ScenarioRecord[]'.
+      Type 'undefined' is not assignable to type 'readonly ScenarioRecord[]'.
+apps/web/app/(app)/workspace/flows/[flowId]/edit/actions.ts(223,44): error TS2375: Type '{ scenarios: readonly ScenarioRecord[] | undefined; status: "ok" | "stale" | "denied" | "invalid" | "unavailable" | null; message: string | null; issues: readonly { readonly field: string; readonly message: string; }[]; }' is not assignable to type 'ScenarioState' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'scenarios' are incompatible.
+    Type 'readonly ScenarioRecord[] | undefined' is not assignable to type 'readonly ScenarioRecord[]'.
+      Type 'undefined' is not assignable to type 'readonly ScenarioRecord[]'.
+apps/web/app/(app)/workspace/flows/[flowId]/edit/actions.ts(225,5): error TS2375: Type '{ status: "ok"; message: string; issues: never[]; scenarios: readonly ScenarioRecord[] | undefined; }' is not assignable to type 'ScenarioState' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'scenarios' are incompatible.
+    Type 'readonly ScenarioRecord[] | undefined' is not assignable to type 'readonly ScenarioRecord[]'.
+      Type 'undefined' is not assignable to type 'readonly ScenarioRecord[]'.
+apps/web/app/(app)/workspace/flows/[flowId]/edit/page.tsx(39,73): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+apps/web/app/(app)/workspace/flows/[flowId]/edit/page.tsx(74,17): error TS2367: This comparison appears to be unintentional because the types '"ready"' and '"unavailable"' have no overlap.
+apps/web/app/(app)/workspace/flows/[flowId]/edit/page.tsx(80,60): error TS2339: Property 'reason' does not exist on type 'never'.
+apps/web/app/(app)/workspace/flows/[flowId]/edit/page.tsx(105,11): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+apps/web/app/(app)/workspace/flows/[flowId]/edit/workflow-editor.tsx(94,3): error TS6133: 'workspaceId' is declared but its value is never read.
+apps/web/app/(app)/workspace/flows/[flowId]/edit/workflow-editor.tsx(142,10): error TS6133: 'highlight' is declared but its value is never read.
+apps/web/src/lib/api/scenarios.ts(163,38): error TS2532: Object is possibly 'undefined'.
+apps/web/src/lib/editor-rules.ts(71,3): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+apps/web/src/lib/editor-rules.ts(105,33): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+apps/web/src/lib/editor-rules.ts(203,9): error TS2488: Type '[string, unknown] | undefined' must have a '[Symbol.iterator]()' method that returns an iterator.
+apps/web/src/lib/editor-rules.ts(400,11): error TS18048: 'key' is possibly 'undefined'.

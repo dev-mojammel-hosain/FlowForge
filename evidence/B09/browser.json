@@ -1,0 +1,68 @@
+{
+  "batch": "B09",
+  "generatedAt": "2026-12-23T12:50:40.083Z",
+  "checks": [
+    {
+      "name": "the chosen file is previewed from a local object URL",
+      "ok": true
+    },
+    {
+      "name": "local seeking does not require the network",
+      "ok": true
+    },
+    {
+      "name": "no API request is made while previewing or seeking",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "discard clears the preview and returns focus to the chooser",
+      "ok": true
+    },
+    {
+      "name": "discard revokes the object URL",
+      "ok": true,
+      "detail": "1 revoked"
+    },
+    {
+      "name": "discard sends no media or derived thumbnail",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "an unsupported type is refused before any preview is created",
+      "ok": true
+    },
+    {
+      "name": "cancelling the chooser leaves the empty state",
+      "ok": true
+    },
+    {
+      "name": "no metadata was submitted for a refused or cancelled file",
+      "ok": true,
+      "detail": "0 call(s)"
+    },
+    {
+      "name": "sending is disabled until a recording is chosen",
+      "ok": true
+    },
+    {
+      "name": "choosing a file sends no bytes by itself",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "analysis consent stays disabled until a preview is approved",
+      "ok": true
+    },
+    {
+      "name": "the import steps reflow at 390 px without sideways scroll",
+      "ok": true,
+      "detail": "0 px"
+    }
+  ],
+  "totals": {
+    "checks": 13,
+    "passed": 13
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "batch": "B07",
+  "run": "ca0551489658b977",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-17T15:29:14.649Z",
+  "checks": [
+    {
+      "name": "auth guard and shell helper checks",
+      "assertions": [
+        "the return-path allowlist refuses schemes, protocol-relative hosts, userinfo and traversal; auth failures never enumerate accounts; the command list contains only implemented destinations; the cross-tab signal carries no identity"
+      ],
+      "command": "node --test --test-reporter=tap apps/web/tests/auth-guard.test.mjs",
+      "exitCode": 0,
+      "testsRun": 5,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 227,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "signed-in surface strict typecheck",
+      "assertions": [
+        "the sign-in page, callback route, guarded layout, shell islands and their tests typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node node_modules/typescript/bin/tsc -p apps/web/tsconfig.json --noEmit",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 3900,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "web production build with product routes",
+      "assertions": [
+        "next build compiles the sign-in, callback, guarded workspace and status routes on the Node runtime without errors"
+      ],
+      "command": "node scripts/web/build.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 6286,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node scripts/web/secret-scan.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1270,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "signed-in shell browser proof",
+      "assertions": [
+        "Playwright proves deep-link sign-in, a rejected password with a focused summary, an expired callback, a second-tab sign-out, a slow read without layout shift, history back after logout, HttpOnly cookies with no token in storage or HTML, mobile focus restoration and the reduced-motion shell against local Supabase and FastAPI"
+      ],
+      "command": "node scripts/web/signin-proof.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 60394,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 5,
+    "testsRun": 5,
+    "skipped": 0,
+    "durationMs": 72077
+  }
+}

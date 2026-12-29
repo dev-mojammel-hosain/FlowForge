@@ -1,0 +1,16 @@
+.reserved {
+  display: inline-grid;
+}
+
+.reserved > * {
+  grid-area: 1 / 1;
+}
+
+.highlight {
+  border-radius: 3px;
+  background: var(--motion-highlight);
+  box-shadow: 0 0 0 2px var(--motion-highlight);
+  transition:
+    background var(--motion-state) var(--ease-out),
+    box-shadow var(--motion-state) var(--ease-out);
+}

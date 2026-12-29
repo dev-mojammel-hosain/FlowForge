@@ -1,0 +1,65 @@
+{
+  "item": "R01",
+  "generatedAtUtc": "2026-12-23T12:12:54.964Z",
+  "generatedAtDhaka": "23/12/2026, 18:12:54",
+  "method": "re-derive every reported number from the captured artifacts; decode UTF-16LE tee logs by BOM",
+  "passed": true,
+  "checks": [
+    {
+      "name": "node suite totals",
+      "claimed": "132 passed, 0 failed",
+      "observed": "132 passed, 0 failed of 132",
+      "ok": true,
+      "note": "logs/attempt3-node-test.log"
+    },
+    {
+      "name": "provider origin suite",
+      "claimed": "77 passed",
+      "observed": "77 passed",
+      "ok": true,
+      "note": "logs/attempt3-origin-pytest.log"
+    },
+    {
+      "name": "B02 replay",
+      "claimed": "OK, 4 checks, 0 skipped",
+      "observed": "run=97cd20c1f77b7d1b checks=4 tests=44 skipped=0",
+      "ok": true,
+      "note": "logs/attempt3-b02-replay.log"
+    },
+    {
+      "name": "B14 replay",
+      "claimed": "OK, 7 checks, 0 skipped",
+      "observed": "run=26a3b11d01966886 checks=7 tests=2 skipped=0",
+      "ok": true,
+      "note": "logs/attempt3-b14-replay.log"
+    },
+    {
+      "name": "auth chain",
+      "claimed": "signup 200, grant 200, ES256, JWKS 200, PostgREST 200",
+      "observed": "all five markers present",
+      "ok": true,
+      "note": "logs/attempt3-auth-smoke.log"
+    },
+    {
+      "name": "disposable fresh volume",
+      "claimed": "bootstrap roles created, probe volume removed",
+      "observed": "roles=true, volume removed=true",
+      "ok": true,
+      "note": "logs/attempt3-disposable-volume.log"
+    },
+    {
+      "name": "checks.json manifest",
+      "claimed": "R01, exit 0, non-empty artifacts",
+      "observed": "7 entries, file+exit validation passed",
+      "ok": true,
+      "note": "checks.json"
+    },
+    {
+      "name": "bindings-live.json",
+      "claimed": "pass, 0 violations, 0 exposed",
+      "observed": "status=pass, violations=0, exposed=0",
+      "ok": true,
+      "note": "bindings-live.json"
+    }
+  ]
+}

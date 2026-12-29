@@ -1,0 +1,59 @@
+{
+  "item": "R02",
+  "checks": [
+    {
+      "name": "R02 focused capacity regression — floors, domains, boundary, sweep, renewal, commit/reclaim, concurrency and migrations",
+      "command": "services/api/.venv/Scripts/python.exe -m pytest tests/test_capacity.py -q (cwd services/api)",
+      "exitCode": 0,
+      "evidence": "logs/r02-focused-pytest.log"
+    },
+    {
+      "name": "B10 replay — bounded import F-067/F-074, migrations twice, tenant isolation and contract drift",
+      "command": "npm run check -- B10",
+      "exitCode": 0,
+      "evidence": "logs/b10-replay.log"
+    },
+    {
+      "name": "B11 upload rules — bounded queue, tail planning, retry and gap mapping",
+      "command": "node --test --test-reporter=tap apps/web/tests/upload-rules.test.mjs",
+      "exitCode": 0,
+      "evidence": "logs/b11-upload-rules.log"
+    },
+    {
+      "name": "B11 tenant migrations — 15 files apply twice with an identical catalog",
+      "command": "node scripts/db/migrations.mjs",
+      "exitCode": 0,
+      "evidence": "logs/b11-migrations.log"
+    },
+    {
+      "name": "B11 catalog isolation — tenant schema, constraints and role suites",
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "evidence": "logs/b11-tenant-isolation.log"
+    },
+    {
+      "name": "B11 web strict typecheck",
+      "command": "node node_modules/typescript/bin/tsc -p apps/web/tsconfig.json --noEmit",
+      "exitCode": 0,
+      "evidence": "logs/b11-typecheck-web.log"
+    },
+    {
+      "name": "B11 web production build",
+      "command": "node scripts/web/build.mjs",
+      "exitCode": 0,
+      "evidence": "logs/b11-web-build.log"
+    },
+    {
+      "name": "B11 OpenAPI snapshot and generated client drift",
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "evidence": "logs/b11-openapi.log"
+    },
+    {
+      "name": "B11 client bundle secret scan",
+      "command": "node scripts/web/secret-scan.mjs",
+      "exitCode": 0,
+      "evidence": "logs/b11-secret-scan.log"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+﻿ok - the FastAPI boundary answers on loopback before the browser runs (127.0.0.1:8013)
+ok - a synthetic local Supabase account exists for the proof
+
+Running 1 test using 1 worker
+
+  Ô£ô  1 apps\web\tests\review.spec.ts:71:1 ÔÇ║ evidence review renders ordered evidence, seeks, answers and survives refresh (12.4s)
+node : [WebServer] [browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For 
+more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled 
+(src/motion/provider.tsx:24:41)
+At line:1 char:1
++ node scripts/web/signin-proof.mjs B16 apps/web/tests/review.spec.ts 2 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] [br...ider.tsx:24:41):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+  1 passed (16.9s)
+ok - the requested Playwright slice passed (exit 0)
+ok - every browser assertion in the evidence report recorded a pass (19 checks)
+Evidence: evidence/B16/live.json and evidence/B16/browser.json
+SIGN-IN PROOF PASS: 4 orchestration facts, 19 browser checks

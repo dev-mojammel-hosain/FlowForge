@@ -1,0 +1,9 @@
+﻿ok - the FastAPI boundary answers on loopback before the browser runs (127.0.0.1:8013)
+ok - a synthetic local Supabase account exists for the proof
+    Error: the resaved graph compiles to the same decision identity
+    expect(received).toBe(expected) // Object.is equality
+    > 30 |   expect(ok, `${name}${detail === undefined ? '' : ` (${detail})`}`).toBe(true)
+        at record (E:\workstation\Personal Projects\FlowForge\apps\web\tests\editor.spec.ts:30:70)
+        at E:\workstation\Personal Projects\FlowForge\apps\web\tests\editor.spec.ts:169:3
+not ok - the requested Playwright slice passed (exit 1)
+SIGN-IN PROOF FAIL: the requested Playwright slice passed

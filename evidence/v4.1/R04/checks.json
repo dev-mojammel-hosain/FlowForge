@@ -1,0 +1,53 @@
+{
+  "item": "R04",
+  "checks": [
+    {
+      "name": "session lifetime regression (R04)",
+      "command": "services/api/.venv/Scripts/python.exe -m pytest tests/test_session_lifetime.py -q",
+      "exitCode": 0,
+      "evidence": "session-lifetime.log"
+    },
+    {
+      "name": "API suite covering B05 session tests and B12 analysis stream tests",
+      "command": "npm run api:test",
+      "exitCode": 0,
+      "evidence": "api-suite.log"
+    },
+    {
+      "name": "B05 replay: migrations apply twice",
+      "command": "npm run db:migrate",
+      "exitCode": 0,
+      "evidence": "migrations.log"
+    },
+    {
+      "name": "B05 replay: catalog tenant isolation",
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "evidence": "tenant-isolation.log"
+    },
+    {
+      "name": "B05 replay: OpenAPI snapshot and client drift",
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "evidence": "contracts.log"
+    },
+    {
+      "name": "B07 replay: auth guard tests",
+      "command": "node --test --test-reporter=tap apps/web/tests/auth-guard.test.mjs",
+      "exitCode": 0,
+      "evidence": "b07-auth-guard.log"
+    },
+    {
+      "name": "B07 replay: signed-in surface typecheck",
+      "command": "node node_modules/typescript/bin/tsc -p apps/web/tsconfig.json --noEmit",
+      "exitCode": 0,
+      "evidence": "b07-typecheck-web.log"
+    },
+    {
+      "name": "B12 replay: web production build with the analysis event stream",
+      "command": "node scripts/web/build.mjs",
+      "exitCode": 0,
+      "evidence": "b12-web-build.log"
+    }
+  ]
+}

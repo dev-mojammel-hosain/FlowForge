@@ -1,0 +1,92 @@
+{
+  "item": "R01",
+  "defect": "A4-01",
+  "generatedAt": "2026-12-23T10:34:27.725Z",
+  "profile": "LOCAL_ZERO",
+  "host": "127.0.0.1",
+  "projectId": "FlowForge",
+  "expectedPorts": [
+    "54321",
+    "54322",
+    "54324"
+  ],
+  "inspection": {
+    "status": "pass",
+    "reason": null,
+    "containers": 5,
+    "violations": [],
+    "missing": [],
+    "findings": [
+      {
+        "container": "supabase_kong_FlowForge",
+        "source": "8000/tcp",
+        "hostPort": "54321",
+        "address": "127.0.0.1",
+        "allowed": true
+      },
+      {
+        "container": "supabase_db_FlowForge",
+        "source": "5432/tcp",
+        "hostPort": "54322",
+        "address": "127.0.0.1",
+        "allowed": true
+      },
+      {
+        "container": "supabase_inbucket_FlowForge",
+        "source": "8025/tcp",
+        "hostPort": "54324",
+        "address": "127.0.0.1",
+        "allowed": true
+      }
+    ]
+  },
+  "loopbackGateway": {
+    "reachable": true,
+    "detail": "gateway answered HTTP 200"
+  },
+  "nonLoopbackAccess": {
+    "interfaces": [
+      "WiFi",
+      "vEthernet (WSL (Hyper-V firewall))"
+    ],
+    "probes": [
+      {
+        "via": "WiFi",
+        "address": "192.168.0.104",
+        "port": "54321",
+        "result": "timeout"
+      },
+      {
+        "via": "WiFi",
+        "address": "192.168.0.104",
+        "port": "54322",
+        "result": "timeout"
+      },
+      {
+        "via": "WiFi",
+        "address": "192.168.0.104",
+        "port": "54324",
+        "result": "timeout"
+      },
+      {
+        "via": "vEthernet (WSL (Hyper-V firewall))",
+        "address": "172.25.128.1",
+        "port": "54321",
+        "result": "timeout"
+      },
+      {
+        "via": "vEthernet (WSL (Hyper-V firewall))",
+        "address": "172.25.128.1",
+        "port": "54322",
+        "result": "timeout"
+      },
+      {
+        "via": "vEthernet (WSL (Hyper-V firewall))",
+        "address": "172.25.128.1",
+        "port": "54324",
+        "result": "timeout"
+      }
+    ],
+    "exposed": 0
+  }
+}

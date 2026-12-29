@@ -1,0 +1,128 @@
+{
+  "batch": "B12",
+  "run": "306b56caa453506d",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-18T15:00:53.013Z",
+  "checks": [
+    {
+      "name": "durable analysis jobs and F-081 offline behavior (F-081)",
+      "assertions": [
+        "F-081 with outbound network and name resolution blocked, a consented verified source is planned into disjoint 60-second cores with clipped context, the outbox leases one job through the dispatcher, the simulated workflow completes every window, progress and coverage match the stored rows, and no billable service or public provider is contacted; a restarted worker replays its checkpoint without duplicating it; a retry is scoped, idempotent and refused on a completed window; missing weights stop the job as unavailable with no fallback and a public provider is refused at configuration"
+      ],
+      "command": "node scripts/api/run-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 16982,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "offline asset manifest and setup verification",
+      "assertions": [
+        "an exact digest is ready, a missing or unpinned asset stays unavailable, a mismatch blocks the profile, a path cannot escape the offline root, and the pinned manifest covers ffmpeg, tesseract, whisper.cpp, the local model and the embedding asset"
+      ],
+      "command": "node --test --test-reporter=tap tests/offline-assets.test.mjs",
+      "exitCode": 0,
+      "testsRun": 5,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 166,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "tenant migrations apply twice with analysis, key and model tables",
+      "assertions": [
+        "all eleven migrations apply to two throwaway databases with identical catalogs covering analyses, windows, checkpoints, key versions, secret references and model manifests"
+      ],
+      "command": "node scripts/db/migrations.mjs",
+      "exitCode": 0,
+      "testsRun": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2222,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "catalog isolation for analysis tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including the six analysis, key and model tables, and the dispatcher function stays worker-only"
+      ],
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 4688,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "openapi snapshot and generated client drift",
+      "assertions": [
+        "the committed OpenAPI snapshot and typed client regenerate byte-identical including the analysis create, read, coverage and scoped retry routes"
+      ],
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1724,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "analysis surface strict typecheck",
+      "assertions": [
+        "the analysis event-stream route and the existing signed-in surfaces typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node node_modules/typescript/bin/tsc -p apps/web/tsconfig.json --noEmit",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1500,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "web production build with the analysis event stream",
+      "assertions": [
+        "next build compiles the authenticated analysis event-stream route on the Node runtime without errors"
+      ],
+      "command": "node scripts/web/build.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 4097,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node scripts/web/secret-scan.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1400,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 8,
+    "testsRun": 7,
+    "skipped": 0,
+    "durationMs": 32779
+  }
+}

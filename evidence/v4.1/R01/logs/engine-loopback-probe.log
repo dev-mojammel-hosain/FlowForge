@@ -1,0 +1,14 @@
+﻿R01 A4-01 engine capability probe · synthetic and disposable · 2026-12-18T23:38:07.5682346+06:00
+# 1. network created with com.docker.network.bridge.host_binding_ipv4=127.0.0.1
+{"com.docker.network.bridge.host_binding_ipv4":"127.0.0.1","com.docker.network.enable_ipv4":"true","com.docker.network.enable_ipv6":"false"}
+# 2. docker run -p 54397:5432 on that network (empty HostIp means the network default) -> expect 127.0.0.1 if honoured
+c06a3865a094cc2a6af66320278a9b796d4b0fddf7b701d065ab641e6df1717d
+{"5432/tcp":[{"HostIp":"0.0.0.0","HostPort":"54397"},{"HostIp":"::","HostPort":"54397"}]}
+# 3. control: docker run -p 127.0.0.1:54396:5432 (explicit loopback mapping)
+0f26d5952bf7a46604d6551b032e570e37126e491b56692359e7e24b379eba51
+{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"54396"}]}
+# 4. cleanup
+ff-r01-probe3
+ff-r01-probe4
+Error response from daemon: error while removing network: network flowforge-r01-probe has active endpoints (name:"ff-r01-probe" id:"396e8f04f1ce")
+exit status 1

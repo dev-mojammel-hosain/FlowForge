@@ -1,0 +1,74 @@
+﻿[ 'invoice.json', 'lead.json' ]
+{
+  "schema": "flowforge.ir/1",
+  "name": "Invoice intake",
+  "trigger": { "kind": "manual", "accept": ["upload_pdf", "drive_pdf"] },
+  "policy": {
+    "approval": "before_effects",
+    "business_key": ["bill.supplier_code", "bill.invoice_id"],
+    "on_missing": "request_correction",
+    "currency": "USD",
+    "allowed_targets": ["ledger", "finance"]
+  },
+  "nodes": [
+    { "id": "source", "op": "input.document@3", "args": {} },
+    {
+      "id": "bill",
+      "op": "invoice.extract@4",
+      "args": { "file": { "ref": "source.file" }, "schema": "usd_invoice/1" }
+    },
+    {
+      "id": "row",
+      "op": "sheets.append@3",
+      "args": {
+        "target": { "literal": "ledger" },
+        "fields": [
+          { "ref": "bill.supplier_code" },
+          { "ref": "bill.invoice_id" },
+          { "ref": "bill.issue_date" },
+          { "ref": "bill.currency" },
+          { "ref": "bill.amount_minor" }
+        ],
+        "row": {
+          "supplier_code": { "ref": "bill.supplier_code" },
+          "invoice_id": { "ref": "bill.invoice_id" },
+          "issue_date": { "ref": "bill.issue_date" },
+          "currency": { "ref": "bill.currency" },
+          "amount_minor": { "ref": "bill.amount_minor" }
+        }
+      }
+    },
+    {
+      "id": "large",
+      "op": "condition.if@3",
+      "args": {
+        "predicate": { "gte": [{ "ref": "bill.amount_minor" }, { "literal": 100000 }] }
+      }
+    },
+    {
+      "id": "message",
+      "op": "slack.post@3",
+      "args": {
+        "target": { "literal": "finance" },
+        "text": {
+          "concat": [
+            { "literal": "Review invoice " },
+            { "ref": "bill.invoice_id" },
+            { "literal": " for USD " },
+            { "money_2dp": { "ref": "bill.amount_minor" } }
+          ]
+        }
+      }
+    },
+    { "id": "end", "op": "finish@2", "args": {} }
+  ],
+  "edges": [
+    { "from": "source", "port": "next", "to": "bill" },
+    { "from": "bill", "port": "next", "to": "row" },
+    { "from": "row", "port": "next", "to": "large" },
+    { "from": "large", "port": "true", "to": "message" },
+    { "from": "large", "port": "false", "to": "end" },
+    { "from": "message", "port": "next", "to": "end" }
+  ]
+}
+

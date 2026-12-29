@@ -1,0 +1,97 @@
+﻿ok - the FastAPI boundary answers on loopback before the browser runs (127.0.0.1:8013)
+ok - a synthetic local Supabase account exists for the proof
+node : [WebServer] ÔÜá Slow filesystem detected. The benchmark took 510ms. If \\?\E:\workstation\Personal 
+Projects\FlowForge\apps\web\.next\dev is a network drive, consider moving it to a local folder.
+At line:1 char:1
++ node scripts/web/signin-proof.mjs B16 apps/web/tests/review.spec.ts 2 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] ÔÜá...a local folder.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] See more: https://nextjs.org/docs/app/guides/local-development
+
+Running 1 test using 1 worker
+
+  Ô£ÿ  1 apps\web\tests\review.spec.ts:71:1 ÔÇ║ evidence review renders ordered evidence, seeks, answers and survives refresh (30.1s)
+
+
+  1) apps\web\tests\review.spec.ts:71:1 ÔÇ║ evidence review renders ordered evidence, seeks, answers and survives refresh 
+
+    Error: adjacent identical observations merge and uncovered intervals appear as gaps (3 observations, 3 gaps)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      29 | function record(name: string, ok: boolean, detail?: string): void {
+      30 |   records.push({ name, ok, ...(detail === undefined ? {} : { detail }) })
+    > 31 |   expect(ok, `${name}${detail === undefined ? '' : ` (${detail})`}`).toBe(true)
+         |                                                                      ^
+      32 | }
+      33 |
+      34 | test.afterAll(() => {
+        at record (E:\workstation\Personal Projects\FlowForge\apps\web\tests\review.spec.ts:31:70)
+        at E:\workstation\Personal Projects\FlowForge\apps\web\tests\review.spec.ts:85:3
+
+    Error Context: apps\web\test-results\review-evidence-review-ren-103e2-nswers-and-survives-refresh\error-context.md
+
+    Error Context: apps\web\test-results\review-evidence-review-ren-103e2-nswers-and-survives-refresh\error-context.md
+
+  1 failed
+    apps\web\tests\review.spec.ts:71:1 ÔÇ║ evidence review renders ordered evidence, seeks, answers and survives refresh 
+not ok - the requested Playwright slice passed (exit 1)
+SIGN-IN PROOF FAIL: the requested Playwright slice passed
+api exitCode=n/a live failed: TypeError
+INFO:     Started server process [3800]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8013 (Press CTRL+C to quit)
+{"ts":1798044417.712,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"20e60486655f4027a2b3845772278caf","method":"GET","path":"/internal/health/live","status":200,"duration_ms":9.0,"has_q
+uery":false}
+{"ts":1798044466.369,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"5fe9baf9f58e4a9dbec8b936cea56491","method":"POST","path":"/api/v1/session/open","status":200,"duration_ms":4111.5,"ha
+s_query":false}
+{"ts":1798044466.401,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"97ff600d0fb54ddfab597dcfcc0b1b64","method":"GET","path":"/api/v1/me","status":200,"duration_ms":120.3,"has_query":fal
+se}
+{"ts":1798044466.575,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"94c706e15b604531ac5fc6f7101a6ed8","method":"POST","path":"/api/v1/workspaces","status":201,"duration_ms":140.5,"has_q
+uery":false}
+{"ts":1798044468.787,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"00eb912092f94d708203bea1a0c7060d","method":"GET","path":"/api/v1/me","status":200,"duration_ms":20.4,"has_query":fals
+e}
+{"ts":1798044468.808,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"a751f23c6b11453b9b4a08fb4372e721","method":"GET","path":"/api/v1/workspaces/ae10c871-5b50-4e37-9147-d5d301e65c41","st
+atus":200,"duration_ms":15.1,"has_query":false}
+{"ts":1798044468.864,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"648fea1ca18d4d8b9b1a506d559fda29","method":"GET","path":"/api/v1/workspaces/ae10c871-5b50-4e37-9147-d5d301e65c41/flow
+s","status":200,"duration_ms":44.9,"has_query":false}
+{"ts":1798044469.856,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"d860b79132d144b889719a44946a5a2f","method":"GET","path":"/api/v1/me","status":200,"duration_ms":18.7,"has_query":fals
+e}
+{"ts":1798044469.877,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"e9852841f2024b87baeec5988e9e05c1","method":"GET","path":"/api/v1/workspaces/ae10c871-5b50-4e37-9147-d5d301e65c41","st
+atus":200,"duration_ms":18.7,"has_query":false}
+{"ts":1798044487.312,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"7fbd259071c54b548bd864d42b1cc457","method":"GET","path":"/api/v1/me","status":200,"duration_ms":12.8,"has_query":fals
+e}
+{"ts":1798044487.33,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reques
+t_id":"60a2f026d6654c07ad560e79bf8b3cf1","method":"GET","path":"/api/v1/workspaces/ae10c871-5b50-4e37-9147-d5d301e65c41","sta
+tus":200,"duration_ms":12.7,"has_query":false}
+{"ts":1798044487.485,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"9a10f003eb9d4c549b71aef469942639","method":"GET","path":"/api/v1/workspaces/ae10c871-5b50-4e37-9147-d5d301e65c41/anal
+yses/25f5f94b-03b0-51c3-8797-5e223126ec88/review","status":200,"duration_ms":86.4,"has_query":false}
+{"ts":1798044487.889,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"f869cd7baca64b46875b8847b25f0576","method":"GET","path":"/api/v1/me","status":200,"duration_ms":17.9,"has_query":fals
+e}
+{"ts":1798044487.907,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"be95a3c69a7a40249aaf54bb807ab2ba","method":"GET","path":"/api/v1/workspaces/ae10c871-5b50-4e37-9147-d5d301e65c41","st
+atus":200,"duration_ms":15.9,"has_query":false}
+{"ts":1798044487.908,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"11fe9a75dcaf41048dcce881fbeb26cc","method":"GET","path":"/api/v1/me","status":200,"duration_ms":15.7,"has_query":fals
+e}
+{"ts":1798044487.924,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"9a8eca7e7f354e84be754d25ea203e19","method":"GET","path":"/api/v1/workspaces/ae10c871-5b50-4e37-9147-d5d301e65c41","st
+atus":200,"duration_ms":14.0,"has_query":false}

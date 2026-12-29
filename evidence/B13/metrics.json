@@ -1,0 +1,47 @@
+﻿{
+  "clip": "tmp-b13-luma.mp4",
+  "duration_ms": 9000,
+  "video_codec": "mpeg4",
+  "width": 320,
+  "height": 180,
+  "scene_cuts_ms": [
+    3000,
+    6000
+  ],
+  "planned_times_ms": [
+    0,
+    3000,
+    6000,
+    8700
+  ],
+  "frames": [
+    {
+      "requested_ms": 0,
+      "pts_ms": 0,
+      "bytes": 268,
+      "sha256": "f89b3fb6263daca6"
+    },
+    {
+      "requested_ms": 3000,
+      "pts_ms": 3000,
+      "bytes": 624,
+      "sha256": "f4936b0c92c04f65"
+    },
+    {
+      "requested_ms": 6000,
+      "pts_ms": 6000,
+      "bytes": 630,
+      "sha256": "4ed382ff04faa404"
+    },
+    {
+      "requested_ms": 8700,
+      "pts_ms": 8700,
+      "bytes": 630,
+      "sha256": "4ed382ff04faa404"
+    }
+  ],
+  "frame_bytes_total": 2152,
+  "decode_latency_ms": 163,
+  "model_identity": "none provisioned (deterministic FFmpeg frame evidence only)",
+  "simulated_outputs": 0
+}

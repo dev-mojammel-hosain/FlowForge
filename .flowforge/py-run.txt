@@ -1,0 +1,80 @@
+﻿node : file:///E:/workstation/Personal%20Projects/FlowForge/scripts/local/services.mjs:346
+At line:1 char:1
++ node scripts/api/run-tests.mjs 2>&1 | Out-File -Encoding utf8 -Append ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (file:///E:/work...ervices.mjs:346:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+      throw new Error(
+            ^
+
+Error: Docker daemon is not answering. Start Docker Desktop (or a compatible runtime), then re-run npm run services:start
+    at startServices (file:///E:/workstation/Personal%20Projects/FlowForge/scripts/local/services.mjs:346:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async ensureDatabase (file:///E:/workstation/Personal%20Projects/FlowForge/scripts/api/lib.mjs:39:3)
+    at async file:///E:/workstation/Personal%20Projects/FlowForge/scripts/api/run-tests.mjs:14:18
+
+Node.js v24.21.0
+local database already ready (gateway answered HTTP 200)
+node : method":"POST","path":"/api/v1/workspaces/3030f908-7ffd-4b53-9305-f166cd385cae/flows/26ed6040-4a51-421f-bc83-e610e0a8d
+ff2/scenarios","status":422,"duration_ms":48.0,"has_query":false}
+At line:1 char:1
++ node scripts/api/run-tests.mjs 2>&1 | Out-File -Encoding utf8 -Append ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (method":"POST",...s_query":false}:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{"ts":1798100923.249,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"5a876afdc2af4cd689435dac081eec47","method":"POST","path":"/api/v1/workspaces/3030f908-7ffd-4b53-9305-f166cd385cae/flo
+ws/26ed6040-4a51-421f-bc83-e610e0a8dff2/scenarios","status":422,"duration_ms":56.0,"has_query":false}
+{"ts":1798100923.302,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"8b6677f638a8421bbce0c99619941180","method":"POST","path":"/api/v1/workspaces/3030f908-7ffd-4b53-9305-f166cd385cae/flo
+ws/26ed6040-4a51-421f-bc83-e610e0a8dff2/scenarios","status":422,"duration_ms":51.6,"has_query":false}
+{"ts":1798100923.359,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"efc45033abe74f63bacd99ba1580a81c","method":"POST","path":"/api/v1/workspaces/3030f908-7ffd-4b53-9305-f166cd385cae/flo
+ws/26ed6040-4a51-421f-bc83-e610e0a8dff2/scenarios","status":422,"duration_ms":55.8,"has_query":false}
+{"ts":1798100923.418,"level":"INFO","logger":"flowforge.api","message":"request_completed","event":"request_completed","reque
+st_id":"d6ae0c65b72a44dfa61ddf2a951ea095","method":"POST","path":"/api/v1/workspaces/3030f908-7ffd-4b53-9305-f166cd385cae/flo
+ws/26ed6040-4a51-421f-bc83-e610e0a8dff2/scenarios","status":201,"duration_ms":58.0,"has_query":false}
+------------------------------ Captured log call ------------------------------
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+INFO     flowforge.api:middleware.py:159 request_completed
+_________________ test_functions_are_not_publicly_executable __________________
+
+tenant_db = 'postgresql://postgres:postgres@127.0.0.1:54322/ff_test_tenant_d6ea42de7e'
+
+    def test_functions_are_not_publicly_executable(tenant_db: str) -> None:
+        with psycopg.connect(tenant_db, autocommit=True) as connection:
+            rows = connection.execute(
+                """
+                SELECT p.proname,
+                       COALESCE((SELECT bool_or(g.grantee = 0) FROM aclexplode(p.proacl) g), p.proacl IS NULL),
+                       has_function_privilege('anon', p.oid, 'EXECUTE'),
+                       has_function_privilege('authenticated', p.oid, 'EXECUTE'),
+                       p.prosecdef,
+                       COALESCE(array_to_string(p.proconfig, ','), '')
+                FROM pg_proc p
+                JOIN pg_namespace n ON n.oid = p.pronamespace
+                WHERE n.nspname = 'app'
+                """
+            ).fetchall()
+            assert rows, "the tenant schema must define its guard functions"
+            for name, public_exec, anon_exec, auth_exec, security_definer, config in rows:
+>               assert not public_exec, f"PUBLIC must not execute app.{name}"
+E               AssertionError: PUBLIC must not execute app.reject_version_mutation
+E               assert not True
+
+tests\test_tenant_schema.py:115: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_scenarios.py::test_scenario_expectations_boundaries_and_operator_change
+FAILED tests/test_scenarios.py::test_scenario_typed_values_currency_and_immutable_version
+FAILED tests/test_tenant_schema.py::test_functions_are_not_publicly_executable
+3 failed, 202 passed in 81.04s (0:01:21)
+B03 FAIL: pytest exited 1

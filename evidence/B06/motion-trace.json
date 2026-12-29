@@ -1,0 +1,30 @@
+{
+  "batch": "B06",
+  "capturedAt": "2026-12-23T12:50:18.624Z",
+  "viewports": {
+    "wide": 1440,
+    "narrow": 390
+  },
+  "regular": {
+    "textTransitionDurationsMs": [
+      120,
+      120
+    ],
+    "toastDurationsMs": [
+      240,
+      240
+    ],
+    "tabIndicator": {
+      "present": true,
+      "note": "One shared indicator driven by Motion layout projection; declared tier is 180 ms."
+    }
+  },
+  "reduced": {
+    "durationsMs": [
+      1,
+      1,
+      1
+    ]
+  },
+  "note": "Sanitized animation durations read from Element.getAnimations() (WAAPI-backed Motion and CSS). Layout projection is reported separately; no tokens, secrets or private media."
+}

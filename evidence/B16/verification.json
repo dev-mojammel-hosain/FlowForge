@@ -1,0 +1,170 @@
+{
+  "batch": "B16",
+  "run": "cdb49c0c04d8a0d1",
+  "passed": true,
+  "state": "ACTIVE",
+  "mode": "verify",
+  "checkedAt": "2026-12-23T16:56:34.693Z",
+  "checks": [
+    {
+      "name": "migrations apply twice with question, answer and feedback tables",
+      "assertions": [
+        "all twenty migrations apply to two throwaway databases with identical catalogs covering questions, answers and feedback"
+      ],
+      "command": "node scripts/db/migrations.mjs",
+      "exitCode": 0,
+      "testsRun": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2920,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "catalog isolation for question, answer and feedback tables",
+      "assertions": [
+        "every app table stays forced-private with policies and no browser grants, including questions, answers and feedback"
+      ],
+      "command": "node scripts/db/run-tenant-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 3889,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "evidence review and clarification behaviour (F-016, F-020, F-087)",
+      "assertions": [
+        "F-016 links observations and citations to exact intervals and shows expired evidence; F-020 asks one targeted question only on competing claims, persists answers with author, evidence and revision and regenerates boundary rows where only equality changes; F-087 merges adjacent identical observations, keeps opposing claims, reports uncovered intervals and blocks approval; the protected exact read refuses anonymous, viewer answer and foreign workspace"
+      ],
+      "command": "node scripts/api/run-tests.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 52236,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "OpenAPI snapshot and typed client match the review and answers routes",
+      "assertions": [
+        "the OpenAPI snapshot and generated client include the review read and the answers command and match the app"
+      ],
+      "command": "node scripts/contracts/generate.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2274,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "web production build with the evidence review surface",
+      "assertions": [
+        "next build compiles the guarded review page, the review proxy route and the analysis event stream on the Node runtime without errors"
+      ],
+      "command": "node scripts/web/build.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 4569,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "client bundle secret scan",
+      "assertions": [
+        "the production client bundle still contains no service-role key, role name, tenant database URL, literal bearer token or private key"
+      ],
+      "command": "node scripts/web/secret-scan.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1323,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "evidence rules and motion inventory",
+      "assertions": [
+        "timecodes, clamped seek, expired citations, boundary rows where only equality changes, ordered snapshots, the virtual window and SSE framing all hold; every component and text role has one inventory entry with a reduced equivalent"
+      ],
+      "command": "node --test --test-reporter=tap apps/web/tests/evidence-rules.test.mjs apps/web/tests/inventory.test.mjs",
+      "exitCode": 0,
+      "testsRun": 13,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 269,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "evidence review surface strict typecheck",
+      "assertions": [
+        "the review page, the client studio, the answer action, the review proxy route, the shared payload parser and the rules module typecheck under the strict shared TypeScript base"
+      ],
+      "command": "node node_modules/typescript/bin/tsc -p apps/web/tsconfig.json --noEmit",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1518,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "evidence review browser proof on the live local stack",
+      "assertions": [
+        "Playwright proves the ordered transcript with merged rows and gaps, seek from the entered total, the 01:53 correction and citation chips, keyboard ArrowRight and ArrowLeft, the unresolved equality row before a choice, a choice resolving only the equality row, strict greater-than changing only equality, the confirmed rule chip and regeneration diff, playhead preservation through a visibility refresh without duplicate rows, reload durability, 768 and 390 reflow without horizontal scrolling, and reduced motion at the 1 ms token"
+      ],
+      "command": "node scripts/web/signin-proof.mjs B16 apps/web/tests/review.spec.ts",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 26119,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "migration 18 upgrade path on disposable databases",
+      "assertions": [
+        "a fresh install applies twice with identical catalogs, an upgrade from the populated previous schema preserves every session row, advances version by exactly one, backfills last_activity_at, keeps repeated execution unchanged and leaves the terminal and version triggers refusing"
+      ],
+      "command": "node scripts/db/upgrade-proof.mjs",
+      "exitCode": 0,
+      "testsRun": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1502,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "session clock determinism and malformed CLI safety",
+      "assertions": [
+        "the deterministic clock keeps its boundaries, timezone stability and expiry rules, and --help, an unknown command, an unknown flag or a missing value never creates, replaces or authorizes a session"
+      ],
+      "command": "node --test --test-reporter=tap tests/session-clock.test.mjs",
+      "exitCode": 0,
+      "testsRun": 23,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1696,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "totals": {
+    "checks": 11,
+    "testsRun": 38,
+    "skipped": 0,
+    "durationMs": 98315
+  }
+}

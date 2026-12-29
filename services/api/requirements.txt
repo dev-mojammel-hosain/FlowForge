@@ -1,0 +1,18 @@
+# FlowForge API runtime and test pins, inspected on this host on 17 Dec 2026.
+# Install into the locked environment documented in docs/api-setup.md:
+#   python -m venv services/api/.venv
+#   services/api/.venv/Scripts/python -m pip install -r services/api/requirements.txt
+# requirements.lock.txt holds the full transitive freeze for a reproducible install.
+fastapi==0.168.1
+uvicorn==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+psycopg[binary,pool]==3.3.10
+httpx==0.29.0
+PyJWT[crypto]==2.15.1
+cryptography==51.0.1
+temporalio==1.19.0
+
+# Test-only dependencies
+pytest==9.2.0
+pytest-asyncio==1.5.0
